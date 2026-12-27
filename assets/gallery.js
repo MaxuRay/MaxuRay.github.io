@@ -8,7 +8,7 @@ window.MAXR_GALLERY = {
         "Down the lane"
       ],
       "alt": [
-        "城市巷道与交错电线",
+        "一个穿红衣的人沿小巷迎面走来。近处的电线横跨街巷，远处的高楼从旧楼间露出来。",
         "A narrow street beneath tangled wires"
       ],
       "category": "city",
@@ -22,7 +22,7 @@ window.MAXR_GALLERY = {
         "In motion"
       ],
       "alt": [
-        "舞台上长发掠过脸庞的吉他手",
+        "黑白照片中，吉他手仰着脸，长发遮住眼睛。右下角露出一截琴颈和按弦的手。",
         "A guitarist caught in motion on stage"
       ],
       "category": "stage",
@@ -36,7 +36,7 @@ window.MAXR_GALLERY = {
         "Outside the window"
       ],
       "alt": [
-        "窗边洒落的阳光和一排红色消防栓",
+        "一个人低头坐在长凳的一端。落地窗外，阳光照着一排红色消防栓。",
         "Afternoon light on red hydrants beyond a window"
       ],
       "category": "city",
@@ -50,7 +50,7 @@ window.MAXR_GALLERY = {
         "Against the light"
       ],
       "alt": [
-        "在舞台灯光前走动的乐手剪影",
+        "两个人从白色的舞台大屏前走过，脚步一致。身后是架子鼓和吉他，地上散着线缆。",
         "Silhouettes crossing a backlit stage"
       ],
       "category": "stage",
@@ -64,7 +64,7 @@ window.MAXR_GALLERY = {
         "Rising skyline"
       ],
       "alt": [
-        "高楼之间的塔吊与施工现场",
+        "橙色塔吊横跨工地上空。工地和高楼之间，露出一座瓦顶的老房子。",
         "A crane above a construction site and city skyline"
       ],
       "category": "city",

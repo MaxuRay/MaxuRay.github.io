@@ -27,7 +27,7 @@
   function theme(){
     const dark=root.dataset.theme==='dark';
     $('meta[name="theme-color"]').content=dark?'#101114':'#ffffff';
-    setLabel(themeBtn,dark?pick('切换到浅色','Switch to light mode'):pick('切换到深色','Switch to dark mode'));
+    setLabel(themeBtn,dark?pick('切换至浅色模式','Switch to light mode'):pick('切换至深色模式','Switch to dark mode'));
     localLinks();
   }
   function translate(){
@@ -80,7 +80,7 @@
   async function copyLink(button){
     const d=button.closest('dialog')||document.body;
     const done=pick('链接已复制','Link copied');
-    const msg=local?pick('本地预览链接仅限本机使用','Local preview links only work on this computer'):done;
+    const msg=local?pick('链接已复制，仅在本机有效','Local preview links only work on this computer'):done;
     const label=button.querySelector('.copy-message');
     try{
       if(!navigator.clipboard)throw new Error('fallback');
@@ -92,7 +92,7 @@
       let copied=false;
       try{copied=document.execCommand('copy')}catch{}
       input.remove();button.focus({preventScroll:true});
-      if(!copied){window.prompt(pick('复制这个链接','Copy this link'),location.href);return}
+      if(!copied){window.prompt(pick('请手动复制下方链接','Copy this link'),location.href);return}
     }
     if(label){label.textContent=msg;label.classList.add('show');clearTimeout(button.timer);button.timer=setTimeout(()=>label.classList.remove('show'),2300)}
     else notice(msg);

@@ -142,3 +142,9 @@
 
 .equipment .equipment-link{margin-top:14px;font-size:14px;gap:6px}
 @media(max-width:760px){.equipment .equipment-link{margin-top:10px;font-size:13px}}
+
+#reel-verse{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:.045em;line-height:1.85;text-wrap:pretty}
+#reel-verse{margin:clamp(10px,1.6vh,22px) auto 0;font-size:clamp(17px,1.42vw,23px);text-align:center;text-wrap:balance}
+.equipment p{max-width:23em;line-height:1.85;text-wrap:pretty}
+@media(max-width:760px){#reel-verse{font-size:16px;max-width:20em;align-content:center;margin-top:12px}.reel-links{margin-top:20px}.equipment p{max-width:100%}}
+@media(max-height:510px) and (orientation:landscape){#reel-verse{min-height:0}}

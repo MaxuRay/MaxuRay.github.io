@@ -19,7 +19,7 @@
       const place=(n-selected+apps.length)%apps.length;
       el.dataset.slot=place;
       el.setAttribute('aria-pressed',String(!place));
-      setLabel(el,(place?pick('切换到','Show '):pick('查看详情 ','View details for '))+name(apps[n]));
+      setLabel(el,(place?pick('切换到','Show '):pick('查看软件详情，','View details for '))+name(apps[n]));
     });
     if(animate&&!quiet.matches)$('#hero-text').animate([{opacity:.28,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
   }
@@ -65,7 +65,7 @@
     const info=app.features.map(([title,body,en,detail])=>'<div><dt>'+esc(pick(title,en))+'</dt><dd>'+esc(pick(body,detail))+'</dd></div>').join('');
     const credit=app.id==='rayport'?$('.credit').outerHTML:'';
     $('#app-content').innerHTML='<div class="product-head">'+image(app)+'<div><h2 id="product-title">'+esc(name(app))+'</h2><p>'+esc(pick(...app.tag))+'　/　Windows　v'+esc(app.ver)+'</p></div></div>'+
-      '<dl class="functions">'+info+'</dl>'+credit+'<h3>'+pick('最近开发记录','Recent development')+'</h3><ol class="notes">'+notes+'</ol>';
+      '<dl class="functions">'+info+'</dl>'+credit+'<h3>'+pick('近期更新','Recent development')+'</h3><ol class="notes">'+notes+'</ol>';
     show(details);document.title=name(app)+' | Maxr';
     return true;
   });

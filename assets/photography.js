@@ -2,6 +2,14 @@
   'use strict';
   const {$,$$,pick,icon,htmlEsc:esc,setLabel,go,show,dismiss,routes,quiet}=Maxr;
   const items=MAXR_GALLERY.items;
+  const verses=new Map(Object.entries({
+  "lane": "楼那么高，电线垂得那么低。",
+  "guitar": "头发还没落下来。",
+  "sun": "窗边有一长条阴凉。",
+  "live": "两个人恰好走在同一拍上。",
+  "skyline": "塔吊底下，还有一角旧屋檐。"
+}));
+  const verse=item=>pick(verses.get(item.id)||'','');
   const topics={all:['全部','All'],city:['城市','City'],stage:['舞台','Stage'],life:['日常','Life'],nature:['自然','Nature'],travel:['旅行','Travel'],other:['其他','Other']};
   const available=Object.keys(topics).filter(key=>key==='all'||items.some(a=>a.category===key));
   const title=item=>pick(...item.title)||item.title[0];
@@ -38,7 +46,7 @@
       }
       b.dataset.offset=offset;b.firstElementChild.alt=description(item);
       b.setAttribute('aria-current',String(!offset));
-      b.setAttribute('aria-label',(offset?pick('切换到','Show '):pick('放大查看','Enlarge '))+title(item));
+      b.setAttribute('aria-label',(offset?pick('切换到','Show '):pick('查看大图，','Enlarge '))+title(item));
       b.tabIndex=offset===0?0:-1;
       b.style.order=offset;
       if(!b.isConnected)reel.append(b);
@@ -59,7 +67,9 @@
       }
     }
     if(restoreFocus)$('[aria-current=true]',reel).focus({preventScroll:true});
-    $('#reel-name').textContent=title(items[feature])+' · '+(feature+1)+' / '+items.length;
+    const poem=$('#reel-verse');
+    poem.textContent=verse(items[feature]);poem.hidden=!poem.textContent;
+    $('#reel-name').textContent=title(items[feature])+' · '+(feature+1)+' / '+items.length+(poem.textContent?'。'+poem.textContent:'');
     $$('.step').forEach(b=>b.hidden=items.length===1);
   }
   function shift(delta){feature=loop(feature+delta,items.length);drawReel(true)}
@@ -117,7 +127,7 @@
       for(const item of group){
         const b=document.createElement('button');b.className='print';b.dataset.id=item.id;
         b.style.setProperty('--ratio',item.width/item.height);
-        b.setAttribute('aria-label',pick('放大查看','Enlarge ')+title(item));
+        b.setAttribute('aria-label',pick('查看大图，','Enlarge ')+title(item));
         b.innerHTML='<span class="print-thumb">'+picture(item)+'</span><span class="print-title">'+esc(title(item))+'</span><span class="print-category">'+esc(topic(item))+'</span><span class="print-size">'+item.width+' × '+item.height+'</span>'+icon('ne');
         b.onclick=()=>openPhoto(item,shown);
         row.append(b);
@@ -163,7 +173,7 @@
     stage.classList.toggle('magnified',isZoom);
     if($('#zoom').dataset.active!==String(isZoom)){
       $('#zoom').dataset.active=String(isZoom);$('#zoom').innerHTML=icon(isZoom?'reduce':'zoom');
-      setLabel($('#zoom'),isZoom?pick('还原大小','Fit image'):pick('放大','Zoom in'));
+      setLabel($('#zoom'),isZoom?pick('适应窗口','Fit image'):pick('放大','Zoom in'));
       $('#zoom').setAttribute('aria-pressed',String(isZoom));
     }
   }

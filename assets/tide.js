@@ -29,11 +29,12 @@
     for(let j=0;j<count;j++){
       const t=j/(count-1);
       ctx.beginPath();
-      ctx.globalAlpha=.13+.49*Math.pow(t,3);
-      ctx.lineWidth=j===count-1?1.8:.92;
-      for(let x=0;x<=w+3;x+=2.4){
-        const r=x/w;
-        const envelope=Math.sin(Math.PI*r)**.75;
+      ctx.globalAlpha=.12+.47*Math.pow(t,3);
+      ctx.lineWidth=j===count-1?1.38:.84;
+      const steps=Math.ceil(w/2.4);
+        for(let i=0;i<=steps;i++){
+          const r=i/steps,x=w*r;
+        const envelope=Math.max(0,Math.sin(Math.PI*r))**.75;
         const crest=Math.sin(r*(8.8+4*position)-phase*1.5+t*3.2)*.8;
         const swell=Math.sin(7.1*r+phase*1.2-t*2.5)*.33;
         const detail=Math.cos(r*19-phase*.9+t*3)*.19;
@@ -44,6 +45,8 @@
     }
     ctx.globalAlpha=1;
   }
+
+
   function move(now){
     frame=0;
     const dt=Math.min(.04,(now-lastTime)/1000||.016);lastTime=now;
@@ -68,14 +71,14 @@
   function thumb(){rail.style.setProperty('--pct',Math.max(0,Math.min(1,position))*100+'%')}
   function update(){
     $('#level-name').textContent=levels[level];
-    $('#wave-state').textContent=playing?pick('自动演示','Auto demo'):hold?pick('保持一秒','Hold for one second'):ready?pick('松开进入持续模式','Release to enter Persistent'):pick('第 '+(level+1)+' 档，共 7 档','Level '+(level+1)+' of 7');
+    $('#wave-state').textContent=playing?pick('自动演示','Auto demo'):hold?pick('按住一秒','Hold for one second'):ready?pick('松手进入持续模式','Release to enter Persistent'):pick('第 '+(level+1)+' 档，共 7 档','Level '+(level+1)+' of 7');
     range.value=level;range.setAttribute('aria-valuetext',levels[level]);
     $$('.level-keys button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===level)));
     forever.setAttribute('aria-pressed',String(level===6));fast.setAttribute('aria-pressed',String(quick));
     theme.setAttribute('aria-pressed',String(light));
     lab.dataset.fast=String(quick);lab.dataset.light=String(light);
     auto.setAttribute('aria-pressed',String(playing));
-    auto.innerHTML=icon(playing?'pause':'play');setLabel(auto,playing?pick('暂停自动演示','Pause demo'):pick('自动演示','Play demo'));
+    auto.innerHTML=icon(playing?'pause':'play');setLabel(auto,playing?pick('暂停演示','Pause demo'):pick('自动演示','Play demo'));
     if(quiet.matches&&!playing){position=target;thumb();draw(0)}
   }
   function select(n){

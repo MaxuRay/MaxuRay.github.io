@@ -1,11 +1,235 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maxr · 照片管理器</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:#262532;font:16px/1.65 Arial,'Microsoft YaHei',sans-serif}.wrap{width:min(840px,92%);margin:38px auto 70px}header{padding:0 0 18px;border-bottom:1px solid #29253224;display:flex;justify-content:space-between;align-items:center}h1{font-size:clamp(28px,6vw,42px);margin:18px 0 4px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 8px}p{color:#615c68;margin:6px 0 14px}.panel{margin-top:22px;padding:22px;background:#fffefa;border:1px solid #28253125;border-radius:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick,button{font:inherit;cursor:pointer}.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:#282633;color:#fff;border:0;border-radius:13px}.pick:hover{background:#50456c}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.hint,.foot{font-size:14px;color:#625e69}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.item{position:relative;border:1px solid #dcd6df;border-radius:14px;overflow:hidden;background:#f2eef4}.item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.item input{width:100%;min-height:40px;border:0;border-top:1px solid #eee9f1;background:#fff;padding:5px 8px}.item .remove{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;border-radius:50%;background:#15151bd9;color:#fff;font-size:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{min-height:48px}.ghost{padding:0 17px;border:1px solid #cfc8d4;border-radius:13px;background:#fff}.foot{margin-top:13px}.status{min-height:26px;color:#6f41a0;font-size:14px}.error{color:#a13b35}@media(max-width:600px){.wrap{margin:22px auto}.panel{padding:17px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
-</style><main class="wrap"><header><b>MAXR / 照片管理</b><a href="./">返回个人主页 ↗</a></header><h1>整理摄影作品</h1><p>选择你电脑上最新的主页文件，加入照片并下载新的完整版本，再按指引发布。</p><section class="panel"><div class="row"><div><h2>第一步 · 打开主页文件</h2><p class="hint">选中你保存的个人网站 index.html。原文件不会被覆盖。</p></div><label class="pick" for="site">选择 index.html</label><input id="site" type="file" accept=".html,text/html"></div><div class="foot" id="siteName">尚未选择主页文件</div></section><section class="panel"><div class="row"><div><h2>第二步 · 添加摄影作品</h2><p class="hint">支持 JPG、PNG、WebP；建议一次加 1–6 张。图片在本地压缩为 WebP，并去除 EXIF 定位信息。</p></div><label class="pick" for="photos">选择照片</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><div class="gallery" id="gallery"></div><p class="foot">用键盘方向键可以重排卡片；点右上角 × 移除照片，标题可以直接编辑。</p><div class="actions"><button class="pick" id="build">生成新版 index.html</button><button class="ghost" id="clear">清空新选照片</button></div><div class="status" id="status" role="status"></div></section><section class="panel"><h2>第三步 · 更新线上网站</h2><p>下载新生成的 index.html 后，打开 <a href="https://github.com/MaxuRay/MaxuRay.github.io/upload/main">GitHub 上传页面</a>，上传并提交。main 分支更新后，GitHub Pages 会自动部署。</p><p class="foot">此工具仅在本地浏览器处理文件，不会自动上传照片或访问 GitHub。</p></section></main><script>
-const site=document.querySelector('#site'),photosInput=document.querySelector('#photos'),gallery=document.querySelector('#gallery'),status=document.querySelector('#status');let html='',items=[],existing=[];
-site.onchange=async()=>{if(!site.files[0])return;html=await site.files[0].text();const m=html.match(/window\.photoAssets=(\[[\s\S]*?\]);/);if(!m||!html.includes('function render(){')){html='';site.value='';status.className='status error';status.textContent='不是已发布格式的 Maxr 主页文件。';return}try{existing=JSON.parse(m[1]).map((url,i)=>({url,title:['演出现场','城市巷道','窗边','黑白人像','城市天际与塔吊'][i]||'摄影作品',keep:true}));items=[];document.querySelector('#siteName').textContent='已加载主页 · '+existing.length+' 张现有照片';draw();status.className='status';status.textContent='已读取相册，可继续新增、移除、重排或改标题。'}catch(e){status.className='status error';status.textContent='相册格式无法读取：'+e.message}};
-const safeTitle=n=>n.replace(/\.[^.]+$/,'').replace(/[<>&"']/g,'').slice(0,70)||'摄影作品';function draw(){gallery.innerHTML='';[...existing,...items].forEach(x=>{const c=document.createElement('article');c.className='item';c.tabIndex=0;c.innerHTML='<button class="remove" aria-label="移除照片">×</button><img alt=""><input aria-label="照片标题">';c.querySelector('img').src=x.url;c.querySelector('img').alt=x.title;c.querySelector('input').value=x.title;c.querySelector('input').oninput=e=>x.title=e.target.value.replace(/[<>]/g,'').slice(0,90);c.querySelector('.remove').onclick=()=>{if(x.keep)existing=existing.filter(y=>y!==x);else{URL.revokeObjectURL(x.url);items=items.filter(y=>y!==x)}draw()};c.onkeydown=e=>{const all=[...existing,...items],i=all.indexOf(x),j=e.key==='ArrowLeft'?i-1:e.key==='ArrowRight'?i+1:i;if(j!==i&&j>=0&&j<all.length){e.preventDefault();[all[i],all[j]]=[all[j],all[i]];existing=all.filter(y=>y.keep);items=all.filter(y=>!y.keep);draw();gallery.children[j].focus()}};gallery.append(c)})}
-photosInput.onchange=async()=>{let files=[...photosInput.files];for(const f of files.slice(0,Math.max(0,10-existing.length-items.length))){if(f.size>35*1024*1024){status.className='status error';status.textContent='单张照片超过 35 MB，已跳过：'+f.name;continue}try{const im=await createImageBitmap(f),scale=Math.min(1,2200/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);im.close();const blob=await new Promise(r=>cv.toBlob(r,'image/webp',.86));if(!blob)throw Error('encode');const bytes=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));items.push({url:URL.createObjectURL(blob),base64:btoa(bin),title:safeTitle(f.name)});status.className='status'}catch{status.className='status error';status.textContent='无法读取照片：'+f.name}}draw();status.textContent='已选 '+items.length+' 张新照片；标题可编辑。';photosInput.value=''};
-function update(input){const a=input.indexOf('window.photoAssets=['),b=input.indexOf('];',a)+2;if(a<0||b<2)throw Error('找不到相册图片列表');const all=[...existing,...items];if(!all.length)throw Error('至少保留一张照片');input=input.slice(0,a)+'window.photoAssets='+JSON.stringify(all.map(x=>x.keep?x.url:'data:image/webp;base64,'+x.base64))+';'+input.slice(b);const expr="(en?['Live performance in silhouette','A narrow city lane','Sunlight through a window','Monochrome musician portrait','City skyline and construction crane'][i]:['演出现场的黑白剪影','城市巷道与交错电线','窗边洒落的阳光','黑白人像与吉他','城市天际与塔吊'][i])";if(!input.includes(expr))throw Error('主页照片标题结构不匹配');const zh=all.map(x=>x.title.replace(/[<>]/g,'').slice(0,80)||'摄影作品');const en=['Live performance in silhouette','A narrow city lane','Sunlight through a window','Monochrome musician portrait','City skyline and tower crane'];for(let i=5;i<all.length;i++)en[i]=zh[i];return input.replace(expr,'(en?'+JSON.stringify(en.slice(0,all.length))+' : '+JSON.stringify(zh)+')[i]')}
-document.querySelector('#build').onclick=()=>{try{if(!html)throw Error('请先选择主页 index.html。');const out=update(html),blob=new Blob([out],{type:'text/html;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);status.className='status';status.textContent='新版 index.html 已生成；请上传到 GitHub Pages 的 main 分支。'}catch(e){status.className='status error';status.textContent=e.message}};document.querySelector('#clear').onclick=()=>{items.forEach(x=>URL.revokeObjectURL(x.url));items=[];draw();status.textContent='新选照片已清空。'};
+*{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:#262532;font:16px/1.65 Arial,'Microsoft YaHei',sans-serif}.wrap{width:min(840px,92%);margin:38px auto 70px}header{padding:0 0 18px;border-bottom:1px solid #29253224;display:flex;justify-content:space-between;align-items:center}h1{font-size:clamp(28px,6vw,42px);margin:18px 0 4px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 8px}p{color:#615c68;margin:6px 0 14px}.panel{margin-top:22px;padding:22px;background:#fffefa;border:1px solid #28253125;border-radius:20px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick,button{font:inherit;cursor:pointer}.pick{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;background:#282633;color:#fff;border:0;border-radius:13px}.pick:hover{background:#50456c}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.hint,.foot{font-size:14px;color:#625e69}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.item{position:relative;border:1px solid #dcd6df;border-radius:14px;overflow:hidden;background:#f2eef4}.item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.item input{width:100%;min-height:40px;border:0;border-top:1px solid #eee9f1;background:#fff;padding:5px 8px}.item .caption{display:block;font-size:12px;padding:5px 8px 0;color:#625e69;background:#fff}.item .order{display:flex;gap:6px;padding:6px;background:#fff}.item .order button{flex:1;min-height:33px;border:1px solid #cfc8d4;border-radius:8px;background:#fff}.item .order button:disabled{opacity:.4;cursor:default}.item .remove{position:absolute;right:6px;top:6px;width:34px;height:34px;border:0;border-radius:50%;background:#15151bd9;color:#fff;font-size:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{min-height:48px}.ghost{padding:0 17px;border:1px solid #cfc8d4;border-radius:13px;background:#fff}.foot{margin-top:13px}.status{min-height:26px;color:#6f41a0;font-size:14px}.error{color:#a13b35}@media(max-width:600px){.wrap{margin:22px auto}.panel{padding:17px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+</style><main class="wrap"><header><b>MAXR / 照片管理</b><a href="./">返回个人主页 ↗</a></header><h1>整理摄影作品</h1><p>选择你电脑上最新的主页文件，加入照片并下载新的完整版本，再按指引发布。</p><section class="panel"><div class="row"><div><h2>第一步 · 打开主页文件</h2><p class="hint">选中你保存的个人网站 index.html。原文件不会被覆盖。</p></div><label class="pick" for="site">选择 index.html</label><input id="site" type="file" accept=".html,text/html"></div><div class="foot" id="siteName">尚未选择主页文件</div></section><section class="panel"><div class="row"><div><h2>第二步 · 添加摄影作品</h2><p class="hint">支持 JPG、PNG、WebP；建议一次加 1–6 张。图片在本地压缩为 WebP，并去除 EXIF 定位信息。</p></div><label class="pick" for="photos">选择照片</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></div><div class="gallery" id="gallery"></div><p class="foot">用前移 / 后移按钮或选中卡片后按左右方向键重排；点右上角 × 移除照片，中英文标题可以分别编辑。</p><div class="actions"><button class="pick" id="build">生成新版 index.html</button><button class="ghost" id="clear">清空新选照片</button></div><div class="status" id="status" role="status"></div></section><section class="panel"><h2>第三步 · 更新线上网站</h2><p>下载新生成的 index.html 后，打开 <a href="https://github.com/MaxuRay/MaxuRay.github.io/upload/main">GitHub 上传页面</a>，上传并提交。main 分支更新后，GitHub Pages 会自动部署。</p><p class="foot">此工具仅在本地浏览器处理文件，不会自动上传照片或访问 GitHub。</p></section></main><script>
+const site=document.querySelector('#site'), photosInput=document.querySelector('#photos'), gallery=document.querySelector('#gallery'), status=document.querySelector('#status');
+const siteName=document.querySelector('#siteName');
+const captionMarker='/*MAXR_PHOTO_CAPTIONS_V1*/';
+let html='', photos=[], sourceVersion=0;
+
+function showStatus(message,error=false){
+  status.className=error?'status error':'status';
+  status.textContent=message;
+}
+function revokeNew(items){
+  for(const item of items) if(!item.keep) URL.revokeObjectURL(item.url);
+}
+function skipSpace(input,index){
+  while(index<input.length && /\s/.test(input[index])) index++;
+  return index;
+}
+// Locate an array without being confused by brackets or escaped quotes inside strings.
+function arrayAt(input,start){
+  start=skipSpace(input,start);
+  if(input[start]!=='[') throw Error('找不到照片数据列表');
+  let quote='',escaped=false;
+  for(let i=start+1;i<input.length;i++){
+    const c=input[i];
+    if(quote){
+      if(escaped) escaped=false;
+      else if(c==='\\') escaped=true;
+      else if(c===quote) quote='';
+    }else if(c==='"'||c==="'") quote=c;
+    else if(c===']') return {start,end:i+1,raw:input.slice(start,i+1)};
+  }
+  throw Error('照片数据列表不完整');
+}
+function stringArray(raw,allowLegacy=false){
+  let values;
+  try{values=JSON.parse(raw)}
+  catch(error){
+    if(!allowLegacy) throw error;
+    // The original homepage used JS single-quoted captions. Convert only string
+    // literals to JSON; never evaluate the contents of an uploaded HTML file.
+    const converted=raw.replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g,token=>{
+      if(token[0]==='"') return token;
+      return '"'+token.slice(1,-1).replace(/\\'|\\.|"/g,c=>c==="\\'"?"'":c==='"'?'\\"':c)+'"';
+    });
+    values=JSON.parse(converted);
+  }
+  if(!Array.isArray(values)||!values.every(value=>typeof value==='string')) throw Error('照片数据格式不正确');
+  return values;
+}
+function parseHomepage(input){
+  if(!input.includes('function render(){')) throw Error('不是已发布格式的 Maxr 主页文件。');
+  const assetPrefix='window.photoAssets=';
+  const assetStart=input.indexOf(assetPrefix);
+  if(assetStart<0) throw Error('找不到相册图片列表');
+  const assets=arrayAt(input,assetStart+assetPrefix.length);
+  if(input[skipSpace(input,assets.end)]!==';') throw Error('相册图片列表格式不匹配');
+  const urls=stringArray(assets.raw);
+
+  // The captions are part of the gallery image's alt expression. Accept the
+  // original positional arrays, the old export syntax, and our marked exports.
+  const galleryStart=input.indexOf('window.photoAssets.map((u,i)=>');
+  const marker="alt=\"'+";
+  const markerStart=input.indexOf(marker,galleryStart);
+  if(galleryStart<0||markerStart<0) throw Error('主页照片标题结构不匹配');
+  const captionStart=markerStart+marker.length;
+  let pos=captionStart;
+  const take=token=>{
+    pos=skipSpace(input,pos);
+    if(!input.startsWith(token,pos)) throw Error('主页照片标题结构不匹配');
+    pos+=token.length;
+  };
+  take('(');
+  pos=skipSpace(input,pos);
+  const encoded=input.startsWith(captionMarker,pos);
+  if(encoded) take(captionMarker);
+  take('en?');
+  const english=arrayAt(input,pos);
+  pos=skipSpace(input,english.end);
+  const originalStyle=input.startsWith('[i]',pos);
+  if(originalStyle) take('[i]');
+  take(':');
+  const chinese=arrayAt(input,pos);
+  pos=chinese.end;
+  if(originalStyle) take('[i]');
+  take(')');
+  if(!originalStyle) take('[i]');
+  const captionEnd=pos;
+  if(!input.startsWith("+'\"",skipSpace(input,captionEnd))) throw Error('主页照片标题结构不匹配');
+
+  const en=stringArray(english.raw,true);
+  const zh=stringArray(chinese.raw,true);
+  if(urls.length!==en.length||urls.length!==zh.length) throw Error('照片和中英文标题数量不一致');
+  return {assets,captionStart,captionEnd,photos:urls.map((url,i)=>({
+    url,keep:true,
+    titleZh:encoded?unescapeAttr(zh[i]):zh[i],
+    titleEn:encoded?unescapeAttr(en[i]):en[i]
+  }))};
+}
+const attrEntities={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const attrText={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"};
+const escapeAttr=value=>value.replace(/[&<>"']/g,c=>attrEntities[c]);
+const unescapeAttr=value=>value.replace(/&(?:amp|lt|gt|quot|#39);/g,c=>attrText[c]);
+const safeTitle=name=>name.replace(/\.[^.]+$/,'').replace(/[<>&"']/g,'').slice(0,70)||'摄影作品';
+const captionValue=(value,fallback)=>value.trim()||fallback;
+
+site.onchange=async()=>{
+  if(!site.files[0]) return;
+  const version=++sourceVersion;
+  const file=site.files[0];
+  try{
+    const nextHtml=await file.text();
+    const parsed=parseHomepage(nextHtml);
+    if(version!==sourceVersion) return;
+    revokeNew(photos);
+    html=nextHtml;
+    photos=parsed.photos;
+    siteName.textContent='已加载主页 · '+photos.length+' 张现有照片';
+    draw();
+    showStatus('已读取相册，可继续新增、移除、重排或改标题。');
+  }catch(error){
+    if(version!==sourceVersion) return;
+    revokeNew(photos);
+    html='';photos=[];site.value='';
+    siteName.textContent='尚未选择主页文件';
+    draw();
+    showStatus('相册格式无法读取：'+error.message,true);
+  }
+};
+
+function move(item,offset){
+  const i=photos.indexOf(item),j=i+offset;
+  if(i<0||j<0||j>=photos.length) return;
+  [photos[i],photos[j]]=[photos[j],photos[i]];
+  draw();
+  gallery.children[j].focus();
+}
+function draw(){
+  gallery.innerHTML='';
+  photos.forEach((item,i)=>{
+    const card=document.createElement('article');
+    card.className='item';card.tabIndex=0;
+    card.innerHTML='<button type="button" class="remove" aria-label="移除照片">×</button><img alt=""><label class="caption">中文标题<input data-lang="zh" aria-label="中文标题" placeholder="摄影作品" maxlength="90"></label><label class="caption">English caption<input data-lang="en" aria-label="英文标题" placeholder="Photograph" maxlength="90"></label><div class="order"><button type="button" data-move="-1" aria-label="前移照片">← 前移</button><button type="button" data-move="1" aria-label="后移照片">后移 →</button></div>';
+    const img=card.querySelector('img');
+    img.src=item.url;img.alt=item.titleZh;
+    const zh=card.querySelector('[data-lang="zh"]'),en=card.querySelector('[data-lang="en"]');
+    zh.value=item.titleZh;en.value=item.titleEn;
+    zh.oninput=e=>{item.titleZh=e.target.value;img.alt=item.titleZh};
+    en.oninput=e=>item.titleEn=e.target.value;
+    card.querySelector('.remove').onclick=()=>{
+      if(!item.keep) URL.revokeObjectURL(item.url);
+      photos=photos.filter(x=>x!==item);draw();
+    };
+    const prev=card.querySelector('[data-move="-1"]'),next=card.querySelector('[data-move="1"]');
+    prev.disabled=i===0;next.disabled=i===photos.length-1;
+    prev.onclick=()=>move(item,-1);next.onclick=()=>move(item,1);
+    // Arrow keys in a text field must still move the cursor, not the photo.
+    card.onkeydown=e=>{
+      if(e.target!==card) return;
+      const offset=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+      if(offset){e.preventDefault();move(item,offset)}
+    };
+    gallery.append(card);
+  });
+}
+
+photosInput.onchange=async()=>{
+  if(!html){photosInput.value='';showStatus('请先选择主页 index.html。',true);return}
+  const version=sourceVersion;
+  const files=[...photosInput.files];
+  photosInput.disabled=true;
+  const remaining=Math.max(0,10-photos.length);
+  const failures=[];
+  if(files.length>remaining) failures.push('相册最多保留 10 张照片，超出的照片未添加');
+  try{
+    for(const file of files.slice(0,remaining)){
+      if(version!==sourceVersion) break;
+      if(file.size>35*1024*1024){failures.push('单张超过 35 MB：'+file.name);continue}
+      try{
+        const im=await createImageBitmap(file);
+        const scale=Math.min(1,2200/Math.max(im.width,im.height)),canvas=document.createElement('canvas');
+        canvas.width=Math.round(im.width*scale);canvas.height=Math.round(im.height*scale);
+        canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);im.close();
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.86));
+        if(!blob) throw Error('encode');
+        const bytes=new Uint8Array(await blob.arrayBuffer());
+        let bin='';
+        for(let i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+        if(version!==sourceVersion) break;
+        if(photos.length>=10) break;
+        const title=safeTitle(file.name);
+        photos.push({url:URL.createObjectURL(blob),base64:btoa(bin),titleZh:title,titleEn:title,keep:false});
+      }catch{failures.push('无法读取照片：'+file.name)}
+    }
+    if(version===sourceVersion){
+      draw();
+      const message='已选 '+photos.filter(x=>!x.keep).length+' 张新照片；标题可编辑。';
+      showStatus([message,...failures].join(' '),failures.length>0);
+    }
+  }finally{photosInput.disabled=false;photosInput.value=''}
+};
+
+function update(input){
+  if(!photos.length) throw Error('至少保留一张照片');
+  const parsed=parseHomepage(input);
+  // Preserve the existing page and its gallery layout. The only generated
+  // changes are the image list and the two matching caption arrays.
+  const urls=photos.map(x=>x.keep?x.url:'data:image/webp;base64,'+x.base64);
+  const en=photos.map(x=>escapeAttr(captionValue(x.titleEn,'Photograph')));
+  const zh=photos.map(x=>escapeAttr(captionValue(x.titleZh,'摄影作品')));
+  const caption='('+captionMarker+'en?'+JSON.stringify(en)+' : '+JSON.stringify(zh)+')[i]';
+  const changes=[
+    {start:parsed.assets.start,end:parsed.assets.end,value:JSON.stringify(urls).replace(/</g,'\\u003c')},
+    {start:parsed.captionStart,end:parsed.captionEnd,value:caption}
+  ];
+  for(const change of changes.sort((a,b)=>b.start-a.start)) input=input.slice(0,change.start)+change.value+input.slice(change.end);
+  return input;
+}
+
+document.querySelector('#build').onclick=()=>{
+  try{
+    if(!html) throw Error('请先选择主页 index.html。');
+    const out=update(html),blob=new Blob([out],{type:'text/html;charset=utf-8'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='index.html';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    showStatus('新版 index.html 已生成；请上传到 GitHub Pages 的 main 分支。');
+  }catch(error){showStatus(error.message,true)}
+};
+document.querySelector('#clear').onclick=()=>{
+  revokeNew(photos);photos=photos.filter(x=>x.keep);draw();
+  showStatus('新选照片已清空。');
+};
 </script></html>

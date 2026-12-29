@@ -3213,7 +3213,7 @@ for(let [i,k] of sequence.entries()){
   branches.innerHTML='<time datetime="'+date+'">'+date.slice(5).replace('-','.')+'</time><div class="twigs"></div>';yr.append(branches);groupDate=date
  }
  let b=document.createElement('button');b.className='entry';b.dataset.key=k;
- b.innerHTML='<span>'+item.name.replace(' | Sports (Canon EF)',' | Sports (Canon EF)')+'</span>';b.setAttribute('aria-label',date+' '+item.brand+' '+item.kind+' '+item.name);b.onclick=()=>{jump(i,true);toggleTree(false)};
+ b.innerHTML='<span>'+item.name.replace(' | Sports (Canon EF)',' | Sports (Canon EF)')+'</span>';b.setAttribute('aria-label',date+' '+item.brand+' '+item.kind+' '+item.name);b.onclick=()=>{jump(i);toggleTree(false)};
  branches.lastElementChild.append(b);
  section.className='spread'+(lens?' lens':'');section.dataset.piece=k;section.setAttribute('aria-label',item.name);section.hidden=true;
  section.innerHTML='<div class="caption"><div class="overline"><b>'+item.brand.toUpperCase()+'</b><i></i>'+item.kind+(lens?'　/　'+tag:'')+'</div><h2 lang="en">'+title+'</h2><p class="spec">'+feature+'</p><p class="lead-note">'+catalogNotes[k][1]+'</p></div><div class="period"><span>'+(item.how==='借入'?'曾借用':item.end?'曾用':'在用')+'</span><div>'+date.replaceAll('-','.')+'<i></i><strong>'+(item.end?item.end.replaceAll('-','.'):'至今')+'</strong></div></div><div class="artwork"><div class="mainArt" role="group" aria-label="操作'+item.name+'"></div><div class="benchTools"></div></div><div class="pairing"><span>'+(lens?'配套机身':tag)+'</span>'+links.map(a=>'<button data-to="'+a+'" title="'+library[a].name+'">'+shorts[a]+'</button>').join('')+(k===0?'<a href="#camera">机身部件图</a>':'')+'</div>';
@@ -3229,7 +3229,7 @@ function follow(){
 }
 function toggleTree(on){
  on=on&&compact.matches;
- drawer.classList.toggle('visible',on);opener.setAttribute('aria-expanded',on);
+ if(on)window.GearLab?.pause();drawer.classList.toggle('visible',on);opener.setAttribute('aria-expanded',on);
  if(compact.matches){roll.inert=rail.inert=on;if(on){remember(pageNo);follow();entries[pageNo].focus({preventScroll:true})}else if(drawer.contains(document.activeElement))opener.focus()}
  else{roll.inert=rail.inert=false}
 }
@@ -3314,7 +3314,7 @@ function jump(i,force=false,wheel=false){
  $('#pick span').textContent=library[k].date.replaceAll('-','.')+'　/　'+titles[k];
  remember(i);
  if(old!==i){swap(old,i)}
- else if(force||!chapters.has(i)){
+ else if(force||sections[i].hidden){
   clearMotion();sections[i].hidden=false;animatePage(i);roll.scrollTop=0
  }
 }
@@ -3412,7 +3412,9 @@ function photo(n){
 
 }
 window.addEventListener('pageshow',e=>{if(e.persisted&&location.hash==='#works')photo(picNo)});
-$('#beforePic').onclick=()=>photo(picNo-1);$('#afterPic').onclick=()=>photo(picNo+1);$('#activePic').onclick=viewPhoto;$('#activePic').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();viewPhoto()}};
+$('#beforePic').onclick=()=>photo(picNo-1);$('#afterPic').onclick=()=>photo(picNo+1);$('#activePic').onclick=()=>{const a=$('#activePic');a.focus({preventScroll:true});viewPhoto()};$('#activePic').setAttribute('aria-haspopup','dialog');$('#activePic').setAttribute('aria-controls','zoomShot');
+ shot.setAttribute('aria-label',document.documentElement.lang==='en'?'Full-size photograph':'大图浏览');
+ $('#activePic').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();viewPhoto()}};
 shot.onclick=()=>shot.close();
 $('#activePic').onerror=()=>{
  if(location.hash==='#works')bookTitle(true);
@@ -3420,18 +3422,31 @@ $('#activePic').onerror=()=>{
  $('#activePic').setAttribute('aria-label','重新加载这张照片');
 };
 loadCollection();
-let down;for(let img of [$('#prints figure'),shot]){img.ontouchstart=e=>{down=e.touches[0].clientX};img.ontouchend=e=>{let dx=e.changedTouches[0].clientX-down;if(Math.abs(dx)>50){e.preventDefault();photo(picNo+(dx<0?1:-1))}}}
+for(const img of [$('#prints figure'),shot]){
+   let start;
+   img.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+   img.ontouchcancel=()=>{start=null};
+   img.ontouchend=e=>{
+     const prev=start;start=null;
+     if(!prev||e.touches.length||window.visualViewport?.scale>1.01)return;
+     const end=e.changedTouches[0],dx=end.clientX-prev.clientX,dy=end.clientY-prev.clientY;
+     if(Math.abs(dx)>Math.max(50,Math.abs(dy)*1.35)){
+       if(e.cancelable)e.preventDefault();
+       photo(picNo+(dx<0?1:-1))
+     }
+   }
+ }
 function bookRoute(){clearTimeout(wheelTimer);
  let h=location.hash,show=!['#camera','#works'].includes(h);
  if(shot.open)shot.close();if(!show)window.GearLab.leave();document.body.classList.toggle('showcase',show);document.body.classList.toggle('portfolio',h==='#works');
  $('#lookbook').hidden=!show;$('#prints').hidden=h!=='#works';
- document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.hash===(show?'#equipment':h)));
+ document.querySelectorAll('header nav a').forEach(a=>{const here=a.hash===(show||h==='#camera'?'#equipment':h);a.classList.toggle('active',here);if(here)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  toggleTree(false);
  if(show){
   clearTimeout(wheelTimer);navigating=true;
   const target=gearLookup.get(h.toLowerCase());
   if(target!==undefined&&currentOnly&&library[target].end)filterList(false);
-  jump(target===undefined?sequence.indexOf(0):sequence.indexOf(target),true);navigating=false
+  jump(target===undefined?(h==='#equipment'?pageNo:sequence.indexOf(0)):sequence.indexOf(target),true);navigating=false
  }
  if(h==='#works')photo(picNo);
  if(h==='#camera'){bookTitle(false);notes(true);document.querySelector('header nav a[href="#equipment"]').classList.add('active')}
@@ -3916,6 +3931,37 @@ svg :is(.pickPart.turnable,.controlUnit .switchCover){pointer-events:all}
 :is(#roll,#folio) .driveFly .curtainOption{font-size:11.6px;justify-content:center;white-space:normal;text-align:center;min-height:31px;flex:1 0 auto;padding:5px 3px;width:auto}
 :is(#roll,#folio) .driveNote{font:11.5px/1.5 "Microsoft YaHei",system-ui,sans-serif;white-space:normal;margin:9px 3px 0;color:#666968}
 @media (pointer:coarse){:is(#roll,#folio) .driveFly button{min-height:41px}:is(#roll,#folio) .driveFly .curtainOption{min-height:38px}}
+/* A top-layer popover does not inherit the paper's inversion filter. */
+:is(#roll,#folio) .driveFly{
+ --fly-paper:hsl(46 42% 98%);--fly-ink:hsl(145 7% 16%);--fly-muted:hsl(145 3% 36%);
+ --fly-active:hsl(12 54% 34%);--fly-tint:hsl(24 45% 93%);--fly-line:hsl(40 10% 81%);--fly-over:hsl(48 12% 92%);
+ background:var(--fly-paper);color:var(--fly-ink);border-color:var(--fly-line);scroll-padding:7px;
+ box-shadow:0 2px 6px rgb(0 0 0 / .07),0 12px 30px rgb(0 0 0 / .14)
+}
+html[data-theme=dark] :is(#roll,#folio) .driveFly:popover-open{
+ --fly-paper:hsl(42 7% 11%);--fly-ink:hsl(38 20% 93%);--fly-muted:hsl(42 6% 73%);
+ --fly-active:hsl(17 74% 78%);--fly-tint:hsl(19 18% 20%);--fly-line:hsl(41 4% 29%);--fly-over:hsl(40 5% 19%);color-scheme:dark
+}
+:is(#roll,#folio) .driveFly :is(.driveUnit,.driveNote){color:var(--fly-muted)}
+:is(#roll,#folio) .driveFly .shutterChoices{border-color:var(--fly-line)}
+:is(#roll,#folio) .driveFly button:is(:hover,:focus-visible){background:var(--fly-over);color:var(--fly-ink)}
+:is(#roll,#folio) .driveFly button[aria-pressed=true]{background:var(--fly-tint);color:var(--fly-active);font-weight:600}
+:is(#roll,#folio) .driveFly button.driveOption[aria-pressed=true]{box-shadow:inset 2px 0 var(--fly-active)}
+:is(#roll,#folio) .driveFly button.curtainOption[aria-pressed=true]{box-shadow:inset 0 -2px var(--fly-active)}
+:is(#roll,#folio) .driveFly button:focus-visible{outline:1.5px solid var(--fly-active);outline-offset:-2px}
+@media(max-height:433px) and (min-width:444px){
+ :is(#roll,#folio) .driveFly:popover-open:has(.shutterChoices:not([hidden])){
+  display:grid;grid-template:25px auto 1fr / minmax(166px,1.2fr) minmax(123px,1fr);gap:0 12px;
+  width:min(369px,calc(100vw - 18px));padding:12px;font-size:12px
+ }
+ .driveFly .driveChoices{grid-area:2/1/4/2}
+ :is(#roll,#folio) .driveFly .shutterChoices:not([hidden]){
+  flex-direction:column;grid-area:1/2/3/3;margin:0;padding:0 0 0 12px;border-top:0;border-left:1px solid var(--fly-line)}
+ :is(#roll,#folio) .driveFly .driveNote{grid-area:3/2/4/3;margin:0;padding:8px 1px 0 13px;font-size:11px;line-height:1.4}
+ :is(#roll,#folio) .driveFly button{min-height:clamp(32px,11.8dvh,40px)}
+ :is(#roll,#folio) .driveFly .curtainOption{min-height:clamp(30px,11.4dvh,37px)}
+ :is(#roll,#folio) .driveFly .driveTitle{padding-bottom:4px}
+}
 
 /* Mechanical feedback is local. Do not tween directly dragged coordinates. */
 .cameraLCD text,.modeRotor text,.enamelType text,.model text{font-variant-numeric:tabular-nums;text-rendering:geometricPrecision}
@@ -4206,6 +4252,60 @@ body.showcase{--red:#97432f}
 #roll .mountWait{position:absolute;left:0;top:0;contain:strict;opacity:.001;overflow:hidden;pointer-events:none;transform:translateZ(0)}
 #roll .mountWait>svg{position:absolute;inset:0 1%;width:98%;height:100%;overflow:hidden}
 #roll .mountWait *{pointer-events:none!important}
+/* Keep the single visible vector rig on its layer when the initial
+   dissolve ends. The canvas path and the detached drawings stay as-is. */
+@media (any-pointer:coarse) and (prefers-reduced-motion:no-preference){
+ #roll .mainArt[data-view=kit]>svg.mountedRig:not([data-paper]){will-change:transform}
+}
+#folio #dateSource{min-height:25px;align-items:center}
+:is(#roll,#folio) .benchTools .meterLine [hidden]{display:none!important}
+:is(#roll,#folio) .benchTools .meterLine button:is(.older,.newer){
+ font:20px/1 Georgia;min-width:30px!important
+}
+:is(#roll,#folio) .meterLine .phoneIndex{font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(#roll,#folio) .benchTools .meterLine .powerState{display:none}
+:is(#roll,#folio) .benchTools .meterLine.powerOff .powerState{display:inline-block}
+:is(#roll,#folio) .benchTools .meterLine.powerOff>:not(.powerState,.shotKey,[data-action=flipScreen],[data-action=fitParked]){display:none!important}
+:is(#roll,#folio) .benchTools .meterLine.powerOff .shotKey{font-size:12px!important;min-width:54px}
+:is(#roll,#folio) .benchTools .meterLine.powerOff .shotKey:before{background:transparent;box-shadow:none;border-style:dashed;margin-right:5px!important}
+/* Use the space between labels as part of the control. Preserve the
+   drawing and the lens edges used by horizontal/vertical touch gestures. */
+:is(#roll,#folio) .benchTools :is(.lookAngles,.meterLine,.monitorKeys) button,
+#roll .pairing.joinChoices .pairChoice button.goPiece{min-inline-size:24px}
+:is(#roll,#folio) .benchTools :is(.meterLine,.monitorKeys,.lookAngles) button{min-width:24px!important}
+:is(#roll,#folio) .benchTools .meterLine .bareNote{font:12px/1.35 "Microsoft YaHei",sans-serif;white-space:nowrap}
+:is(#roll,#folio) .benchTools .meterLine [disabled]{opacity:.62;cursor:default}
+@media(any-pointer:coarse) and (min-width:375px) and (min-height:511px){
+ :is(#roll,#folio) .benchTools :is(.meterLine,.monitorKeys) button{min-inline-size:27px}
+ #roll .pairing.joinChoices .pairChoice button.goPiece{min-inline-size:28px}
+}
+@media(max-width:380px) and (min-height:511px){
+ :is(#roll,#folio) .benchTools .meterLine:has(.flipScreen,.sceneKey){column-gap:4px}
+}
+@media(min-width:550px) and (max-height:510px){
+ #roll .benchTools .meterLine{gap:0 6px}
+ #roll .benchTools .meterLine:has(.sceneKey) .isoValue{display:none}
+ #roll .benchTools .meterLine .shotKey{white-space:nowrap}
+ #roll .pairing.joinChoices .pairChoice button.goPiece{padding-inline:1px}
+}
+@media(min-width:550px) and (max-width:730px) and (max-height:510px){
+ #roll .spread .benchTools{gap:0 3px}
+ #roll .spread .benchTools .meterLine{flex-wrap:nowrap;gap:0 4px}
+ #roll .spread .benchTools .meterLine .shotKey{font-size:0;min-width:25px;justify-content:center}
+ #roll .spread .benchTools .meterLine .shotKey::before{margin:0;width:12px;height:12px}
+ #roll .spread .benchTools .meterLine .isoValue,#roll .spread .benchTools .meterLine:has(.sceneKey) .modeValue{display:none}
+ #roll .spread .benchTools .lookAngles{flex-wrap:nowrap;gap:0 5px}
+ #roll .spread .benchTools .monitorKeys{gap:0 2px}
+ #roll .spread .benchTools .monitorKeys button{font-size:11px}
+ #roll .spread .benchTools .meterLine:has(.sceneKey){justify-content:space-between}
+ #roll .spread .pairing.joinChoices{gap:0 3px}
+}
+@media(min-width:550px) and (max-width:730px) and (max-height:350px){
+ #roll .spread .benchTools :is(.lookAngles,.meterLine,.monitorKeys) button,#roll .spread .benchTools .openStudy{min-height:28px}
+ #roll .spread .caption h2{margin:0;line-height:1.07}
+ #roll .spread .pairing.joinChoices .pairChoice button{min-height:24px}
+ #roll .spread:has(.monitorKeys) .caption .spec{display:none}
+}
 
 </style>
 <script id="gearLab">
@@ -4216,8 +4316,15 @@ body.showcase{--red:#97432f}
 const NS='http://www.w3.org/2000/svg',q=(n,s)=>n.querySelector(s),qa=(n,s)=>[...n.querySelectorAll(s)];
 const limit=(n,min,max)=>Math.min(max,Math.max(min,n)),num=n=>Math.round(n*1000)/1000;
 const wrap=(i,n)=>((i%n)+n)%n, bodyKey=k=>k===0||k===8||k===14;
-const word=(node,text)=>{if(node.textContent!==String(text))node.textContent=text};
-const attrs=(node,obj)=>{for(const [k,v] of Object.entries(obj))if(node.getAttribute(k)!==String(v))node.setAttribute(k,v);return node};
+const spoken=v=>typeof v==='string'&&window.GearLab?.english&&/[一-龥]/.test(v)?window.GearLab.english(v):v;
+const word=(node,text)=>{
+ if(node.namespaceURI!==NS||typeof text==='string'&&/[一-龥]/.test(text)&&node.closest('.cameraLCD'))text=spoken(text);
+ if(node.textContent!==String(text))node.textContent=text
+};
+const attrs=(node,obj)=>{for(const [k,raw] of Object.entries(obj)){
+ const v=k==='aria-label'||k==='aria-valuetext'||k==='title'?spoken(raw):raw;
+ if(node.getAttribute(k)!==String(v))node.setAttribute(k,v)
+}return node};
 function svgEl(parent,tag,attr={},txt){const node=document.createElementNS(NS,tag);attrs(node,attr);if(txt!=null)word(node,txt);parent.append(node);return node}
 function htmlEl(parent,tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt!=null)word(node,txt);parent.append(node);return node}
 const xy=(node,e)=>{let m=node.getScreenCTM();return m?new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()):new DOMPoint()};
@@ -4227,7 +4334,7 @@ const shift=(node,x,y=0)=>node?.setAttribute('transform','translate('+num(x)+' '
 const setting=(v,...args)=>typeof v==='function'?v(...args):v;
 const modelName=i=>titles[i].replace('EOS ','');
 const views=new Map(), pointers=new WeakMap();
-let serial=0,main=null,detail=null,heldPair=null;
+let serial=0,main=null,detail=null,heldPair=null,studyOwner=null,studyView=null;
 const active=()=>folio.open?detail:main;
 function enableRotation(action,plane,x,y,degrees=15,dead=12,orientation=1){
  // Use the rim for a true circular sweep. A press near the spindle is a
@@ -4299,6 +4406,18 @@ function archiveMovement(b){
    }
  };
  return {ms:effectSpan(k)/1.26,pose:t=>{effect(parts,t,k,false);if(b.photo&&!b.isBody)restoreWitness(parts,k);b.reframe?.()},restore}
+}
+// Leaving a surface releases inputs. Never discard already exposed frames.
+function pauseInput(b){
+ if(!b?.alive)return;
+ if(b.k===5)pauseClock(b);
+ dropContact(b);b.closeDrive?.();endSequence(b);stopRings(b);b.cancel();
+ if(b.photo){
+   cancelCountdown(b);
+   if(b.rig)b.rig.onSeat=null;
+   b.camera.half=false
+ }
+ b.clearHint();b.wheelState=null
 }
 class Bench{
  constructor(k,large=false){
@@ -4420,9 +4539,9 @@ class Bench{
    this.standalone=this.hood=this.rig=this.face=this.rearKeys=this.backLCD=null;this.fineLines=[];this.reframe=this.reseat=this.sleeve=this.turnTracks=null;
    this.watchers=[];this.actions=[];this.aborter=new AbortController();
    this.tickGoal=null;this.intro=false;this.drawing=false;this.pressure=null;this.demo=null;this.focused=null;this.cut=null;this.locked=false;this.isBusy=false;this.running=false;
-   this.counter=0;this.noSwipe=0;this.box.classList.remove('studyPan');this.syncHand=null;this.updateDevice=null;this.layout=null;this.finishBuild=null;this.powerButton=null;
+   this.menuCursor=null;this.counter=0;this.noSwipe=0;this.box.classList.remove('studyPan');this.syncHand=null;this.updateDevice=null;this.layout=null;this.finishBuild=null;this.powerButton=null;
  }
- destroy(){this.reset();this.alive=false;this.aborter.abort()}
+ destroy(keepMenu=false){if(this.k===5)pauseClock(this);this.reset();if(this.photo&&!keepMenu)abandonEdit(this);this.alive=false;this.aborter.abort()}
  show(view='main',opts={}){
    if(!this.alive)return;
    // An angle switch can finish an automatic fit or reveal an exposure
@@ -4434,11 +4553,11 @@ class Bench{
      this.camera.lens=this.lens;this.camera.attached=!this.camera.ringOnly||!!opts.fit
    }
    const oldFocus=document.activeElement;
-   const backTo=oldFocus&&oldFocus.matches(':focus-visible')&&this.bar.contains(oldFocus)&&oldFocus.dataset.view;
+   const backTo=oldFocus?.matches(':focus-visible')&&(this.bar.contains(oldFocus)||this.box.contains(oldFocus))?{...oldFocus.dataset}:null;
    const entry=view==='kit'?this.readyMount?.get(this.lens):null;
    const warm=entry?.stage?null:entry;
    if(this.photo&&this.view&&this.view!==view&&view!=='back'){
-     this.camera.menu='';this.camera.play=-1;this.camera.size=1;this.camera.half=false;
+     abandonEdit(this);this.camera.play=-1;this.camera.size=1;this.camera.half=false;
    }
    this.reset();this.view=view;
    // A first tap on a body may arrive before the idle work. Assemble its
@@ -4528,7 +4647,13 @@ class Bench{
      if(view==='finder')svg.animate([{opacity:.08,transform:'scale(.83)'},{opacity:1,transform:'scale(1)'}],{duration:385,easing:'cubic-bezier(.2,.65,.23,1)'});
      else svg.animate([{opacity:.15},{opacity:1}],{duration:254,easing:'cubic-bezier(.25,.1,.24,1)'})
    }
-   if(backTo)q(this.bar,'[data-view="'+view+'"]')?.focus({preventScroll:true});
+   if(backTo){
+     let target;
+     if(backTo.control)target=q(this.bar,'[data-control="'+backTo.control+'"]');
+     if(backTo.action)target=q(this.bar,'[data-action="'+backTo.action+'"]')||q(this.box,'[data-action="'+backTo.action+'"]');
+     if(!target?.getClientRects().length)target=q(this.bar,'[data-view="'+view+'"]')||q(this.bar,'[data-control="finder"]');
+     target?.focus({preventScroll:true})
+   }
    if(this.large){configureLoupe(this);if(this.cut){const z=$('#enlarge');z.dataset.base=z.textContent;z.textContent='缩回';z.setAttribute('aria-pressed','true')}this.syncHand?.()}
    if(this.photo)markPair(this);
    if(view==='kit')moveRig(this,opts);
@@ -4625,7 +4750,7 @@ class Bench{
    if(mark)t.style.setProperty('--ring-pos',num(mark.value()*100)+'%')
  }
  hint(node,act,e){
-   if(!node||!act||this.locked||!this.tip||!this.message.hidden)return;
+   if(!node||!act||this.locked||!this.tip||!this.message.hidden||node.getAttribute('aria-expanded')==='true')return;
    const t=this.tip,bb=this.box.getBoundingClientRect(),rect=node.getBoundingClientRect();
    this.pointed=node;this.refreshHint(node,act);t.hidden=false;
    if((this.pointer?.contact||this.grip?.held)&&act.ring){
@@ -4676,7 +4801,7 @@ class Bench{
  }
  lift(e){
    const p=this.pointer,act=p.act;this.release();
-   if(act.up)act.up(e,p);else if(!p.moved)this.command(act,'tap',e);
+   if(act.up)act.up(e,p);else if(!p.moved)this.command(act,'tap',e);else if(act.swipe)swipeReview(act,p,e);
    this.paint();
    if(this.current&&p.node.isConnected&&p.kind==='mouse'&&p.node.matches(':hover'))this.hint(p.node,act,e)
  }
@@ -4720,7 +4845,7 @@ class Bench{
      this.listen(c,'pointercancel',interrupt);
      this.listen(c,'pointerleave',()=>{if(!this.pointer)this.clearHint()});
      this.listen(c,'focusin',e=>{const n=handle(e);if(n&&n.matches(':focus-visible'))this.hint(n,pointers.get(n))});
-     this.listen(c,'focusout',()=>{if(!this.pointer)this.clearHint()});
+     this.listen(c,'focusout',()=>{this.menuCursor=null;if(!this.pointer)this.clearHint()});
      this.listen(c,'wheel',e=>{
        const n=handle(e),act=pointers.get(n);
        if(!act||e.ctrlKey||e.metaKey||(!act.get&&!act.wheel))return;
@@ -4752,7 +4877,7 @@ class Bench{
        if(n.isConnected)this.hint(n,act)
      })
    }
-   this.listen(window,'blur',()=>{dropContact(this);this.closeDrive?.();endSequence(this);stopRings(this);this.cancel();this.wheelState=null});
+   this.listen(window,'blur',()=>{if(this.current)pauseInput(this)});
  }
  command(act,step,e){
    if(step!=='tap'){this.stop('zoomTick');this.tickGoal=null}
@@ -4825,7 +4950,7 @@ function zoomBench(b,slot='main'){
   word(z,b.cut===type?'缩回':z.dataset.base);z.setAttribute('aria-pressed',String(b.cut===type))
  }
  b.syncHand?.();
- b.motion('zoom',480,u=>svg.setAttribute('viewBox',to.map((x,i)=>num(old[i]+(x-old[i])*slow(u))).join(' ')))
+ b.motion('zoom',480,u=>svg.setAttribute('viewBox',to.map((x,i)=>num(old[i]+(x-old[i])*slow(u))).join(' ')),()=>syncCrop(b))
 }
 // Opening a catalogue item always shows its reference elevation. The
 // magnifier still follows an explicit angle, e.g. a rear-panel inspection.
@@ -4833,11 +4958,11 @@ const entryView=k=>bodyKey(k)||k===5||perspective(k)?'main':views.get(k)||'main'
 function clearPage(){main?.destroy();main=null;heldPair?.end?.(false);splash.style.opacity=0}
 function loadPage(i,manual=false,quick=false){
  const k=sequence[i],same=main?.k===k;
- const view=manual&&same?main.view:entryView(k);
+ const returning=studyView?.k===k,view=returning?studyView.view:manual&&same?main.view:entryView(k);
  if(main)views.set(main.k,main.view);
  clearPage();
  main=new Bench(k);
- if(!manual&&main.photo)Object.assign(main.camera,{menu:'',play:-1,half:false,focused:false,size:1});
+ if(!manual&&!returning&&main.photo)Object.assign(main.camera,{menu:'',play:-1,half:false,focused:false,size:1});
  main.show(view,{ink:view==='main',manual,quick,instant:!manual,fit:view==='kit'&&manual});
 }
 function selectDetail(k,view){
@@ -4847,7 +4972,7 @@ function selectDetail(k,view){
  word($('#modelTitle'),item.name);
  word($('#modelMeta'),item.kind+'　 /　'+item.date.replaceAll('-','.')+' '+(item.how==='换机'?'换入':item.how)+'　—　'+(item.end?item.end.replaceAll('-','.')+' '+(item.out==='换机'?'换出':item.out):'至今'));
  word(q(folio,'.count'),two(order.indexOf(k)+1)+' / '+two(order.length));
- if(!folio.open){if(main)dropContact(main);main?.settle();main?.cancel();main?.clearHint();folio.showModal()}
+ if(!folio.open){studyOwner=main;main?.settle();pauseInput(main);if(main?.locked)main.stop('fitting');folio.showModal()}
  detail?.destroy();detail=new Bench(k,true);
  detail.show(view||'main',{instant:false});
 }
@@ -4858,7 +4983,7 @@ function switchDetail(dir){
 }
 function startLab(){
  catalogueTouch();
- window.GearLab={page:loadPage,open:k=>selectDetail(k,main?.k===k?main.view:entryView(k)),
+ window.GearLab={page:loadPage,pause:()=>pauseInput(active()),open:k=>selectDetail(k,main?.k===k?main.view:entryView(k)),
    photosReady:()=>{const b=active();if(b?.current&&b.photo&&!b.intro)b.paint()},
    leave:()=>{if(folio.open)folio.close();clearPage()},
    motion:()=>{for(let b of [main,detail])if(b&&b.current)b.show(b.view,{instant:true})}};
@@ -4866,11 +4991,16 @@ function startLab(){
  $('#closeF').onclick=()=>folio.close();$('#prevF').onclick=()=>switchDetail(-1);$('#nextF').onclick=()=>switchDetail(1);
  folio.addEventListener('close',()=>{
    if(folio.open)return;
-   const v=detail?.view||'main';views.set(chosen,v);detail?.destroy();detail=null;
+   const v=detail?.view||'main',returning=!!main&&studyOwner===main;
+   studyOwner=null;views.set(chosen,v);detail?.destroy(returning);detail=null;
    artSpace.replaceChildren();$('#detailTools').replaceChildren();halo.style.opacity=0;
-   if(!document.body.classList.contains('showcase'))return;
-   if(activeKeys().includes(chosen)&&chosen!==sequence[pageNo])jump(sequence.indexOf(chosen));
-   else if(main)main.show(v,{instant:true})
+   if(!returning||!document.body.classList.contains('showcase'))return;
+   if(activeKeys().includes(chosen)&&chosen!==sequence[pageNo]){
+     studyView={k:chosen,view:v};
+     try{jump(sequence.indexOf(chosen))}finally{studyView=null}
+   }
+   else if(main)main.show(v,{instant:true});
+   if(main?.current&&main.k===chosen)q(main.bar,'.openStudy')?.focus({preventScroll:true})
  });
  folio.onclick=e=>{if(e.target===folio){const r=folio.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)folio.close()}};
  let touch;
@@ -4880,6 +5010,18 @@ function startLab(){
    if(Math.abs(dx)>Math.max(56,1.5*Math.abs(dy)))switchDetail(dx<0?1:-1);touch=null};
  document.addEventListener('keydown',e=>{
    const b=active();if(!b?.current||e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;
+   if(drawer.classList.contains('visible'))return;
+   // Navigation owns its own keys. Escape may still cancel a shot or back
+   // out of the monitor after the compact timeline has been dismissed.
+   if(e.key!=='Escape'&&e.target.closest?.('header,#timeline,#pick,#rail'))return;
+   if(e.key==='Tab'&&b.cut)syncCrop(b);
+   if(e.key==='Escape'&&b.locked&&b.rig?.onSeat){
+     e.preventDefault();e.stopImmediatePropagation();b.rig.onSeat=null;
+     b.tell(gearText('已取消拍摄','Shot cancelled'),950);return
+   }
+   if(isPhone(b.k)&&!b.pointer&&!b.locked&&!drawer.classList.contains('visible')&&phoneKeys(b,e)){
+     e.preventDefault();e.stopImmediatePropagation();return
+   }
    if(b.photo&&!b.pointer&&!b.locked&&!drawer.classList.contains('visible')&&driveKeyboard(b,e)){
      e.preventDefault();e.stopImmediatePropagation();return
    }
@@ -4888,16 +5030,17 @@ function startLab(){
      e.preventDefault();e.stopImmediatePropagation();b.paint();return
    }
    if(e.key==='Escape'&&(b.pointer||b.grip||b.cut||heldPair)){e.preventDefault();e.stopPropagation();if(heldPair)heldPair.end(false);else if(b.grip)dropContact(b);else if(b.pointer)b.cancel();else zoomBench(b,b.cut);return}
-   if(e.target.closest?.('[data-action]'))return;
+   if(e.target.closest?.('[data-action],input,textarea,select,[contenteditable],.driveFly'))return;
    if(folio.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();switchDetail(e.key==='ArrowLeft'?-1:1);return}
    if(e.code==='Space'&&!e.repeat&&!b.locked&&!e.target.closest?.('button,a,input,textarea,select')&&!drawer.classList.contains('visible')){
-    e.preventDefault();b.settle();if(b.photo)takePhoto(b);else primaryDevice(b)
+    e.preventDefault();if(b.photo&&(!hasCamera(b)||b.camera.menu))return;
+    b.settle();if(b.photo)takePhoto(b);else primaryDevice(b)
    }
  },true);
  window.addEventListener('hashchange',()=>{if(folio.open)folio.close()});
  document.addEventListener('visibilitychange',()=>{
    const b=active();if(!b?.current)return;
-   if(document.hidden){dropContact(b);b.closeDrive?.();endSequence(b);b.cancel();heldPair?.end(false);b.clearHint();b.settle()}
+   if(document.hidden){pauseInput(b);heldPair?.end(false);b.settle()}
    else if(isDrone(b.k)&&b.view==='main')startFlight(b,false)
  });
  $('#repeatArt').onclick=()=>{if(main?.view==='kit'){if(!main.locked)main.show('kit',{fit:!main.camera.ringOnly})}else loadPage(pageNo,true)};
@@ -4948,9 +5091,14 @@ function moveContact(b,e,native){
    // Don't act on the first near-diagonal sample. A vertical drag and a
    // horizontal turn must never both fire on the same finger.
    if(dx<12&&dy<12&&Math.abs(dx-dy)<2.5)return;
-   if(!g.a.get||b.locked||zoomedPage()||(!g.held&&dx<dy*1.10)){g.role='page';b.clearHint();return}
-   takeDial(b,g)
+   if(b.locked||zoomedPage()||(!g.held&&dx<dy*1.10)){g.role='page';b.clearHint();return}
+   if(g.a.swipe&&g.a.canSwipe?.()&&dx>dy*1.4)g.role='photo';
+   else if(!g.a.get){g.role='page';b.clearHint();return}
+   else takeDial(b,g)
  }
+ // Claim only a confirmed horizontal drag. Waiting until touchend can
+ // leave an elastic overscroll offset even though scrollLeft stays zero.
+ if(g.role==='photo'){if(native?.cancelable)native.preventDefault();return}
  if(g.role!=='dial'||!b.pointer)return;
  if(native?.cancelable)native.preventDefault();
  b.travel(e)
@@ -4987,15 +5135,27 @@ function catalogueTouch(){
    else turnPageFrom(s.x,s.y,s.time,contactPoint(e,t,t.identifier),s.edge)
  }
 }
+// Keep a photo swipe local to the viewfinder. This is also used by
+// the mouse and by the magnified study. Never override pinch-to-zoom.
+function swipeReview(act,p,e){
+ if(!act.swipe||zoomedPage())return false;
+ const dx=e.clientX-p.x,dy=e.clientY-p.y;
+ return Math.abs(dx)>Math.max(26,Math.abs(dy)*1.4)&&act.swipe(dx<0?1:-1)
+}
 function endContact(b,e,native){
  const g=b.grip;if(!g)return;
  clearTimeout(g.hold);
  const x=e.clientX-g.x,y=e.clientY-g.y,dx=Math.abs(x),dy=Math.abs(y);
  if(g.role==='waiting'&&Math.hypot(dx,dy)>=6)moveContact(b,e,native);
  b.grip=null;
+ if(g.role==='photo'){
+    if(native?.cancelable)native.preventDefault();
+    if(b.current&&g.node.isConnected)swipeReview(g.a,g,e);
+    return
+ }
  if(g.role==='page'){
-   if(b.current&&g.node.isConnected)turnPageFrom(g.x,g.y,g.t,e,g.edge);
-   return
+    if(b.current&&g.node.isConnected)turnPageFrom(g.x,g.y,g.t,e,g.edge);
+    return
  }
  if(g.role==='ignore')return;
  if(native?.cancelable)native.preventDefault();
@@ -7888,7 +8048,11 @@ function focusText(l){
  return l.focus>=.985?'∞':(d<1?d.toFixed(2):d.toFixed(1))+' m'
 }
 function changeOptics(b){
- const c=b.camera;if(b.lens===c.lens||!b.isBody){c.exposureHold=null;c.play=-1;c.focused=false;c.menu='';c.size=1}
+ const c=b.camera;
+ if(b.lens===c.lens||!b.isBody){
+   interruptExposure(b);c.exposureHold=null;c.play=-1;c.focused=false;c.size=1;
+   if(!(c.menu==='q'&&c.pending)&&!b.anims.has('zoomTick'))c.menu=''
+ }
 }
 // RF16–28 uses a detent *before* the 16 mm mark, not a lock switch.
 // Keep travel from the park dot separate from the optical focal length.
@@ -7933,7 +8097,7 @@ function rackLens(b,to){
     applyPosition(b,x);b.paint()
  },()=>{
     applyPosition(b,target);b.tickGoal=null;b.paint();
-    if(park||from<16)b.tell(park?gearText('镜头已收回','Lens retracted'):gearText(target+' mm　已到拍摄位置',target+' mm · Ready to shoot'),860,b.view==='finder'||b.view==='back')
+    if(!b.camera.menu&&(park||from<16))b.tell(park?gearText('镜头已收回','Lens retracted'):gearText(target+' mm　已到拍摄位置',target+' mm · Ready to shoot'),860,b.view==='finder'||b.view==='back')
  })
 }
 function turnOut(b){rackLens(b,rfStart)}
@@ -8288,7 +8452,7 @@ const driveChoice=(c,d)=>!d?gearText('单拍','Single'):d===driveNames(c).length
 const driveInfo=(b)=>{
  const c=b.camera;
  if(c.id===14)return gearText('机械快门 · 按住快门连续拍摄','Mechanical · Hold to shoot');
- if(b.body===8&&b.lens!==10)return gearText('机身上限 · 转接镜头实速可能降低','Body limits · Adapted lenses may be slower');
+ if(b.body===8)return gearText('机身上限 · 转接镜头实速可能降低','Body limits · Adapted lenses may be slower');
  if(exposure(b).speed<(isElectric(c)?(c.id===8?30:250):1000))return gearText('机身上限 · 慢快门会降低连拍速度','Slower exposures may limit the rate');
  return gearText('标称最高速度 · 按住快门连拍','Maximum rates · Hold to shoot')
 };
@@ -8321,8 +8485,10 @@ function bindDrive(b){
  let popup=null;
  function close(restore=false){
    if(!popup)return;
-   const old=popup;popup=null;if(old.hidePopover&&old.matches(':popover-open'))old.hidePopover();old.remove();
-   attrs(button,{'aria-expanded':'false'});if(restore)button.focus({preventScroll:true})
+   const old=popup;popup=null;
+   if(old.hidePopover&&old.matches(':popover-open'))old.hidePopover();
+   old.remove();button.removeAttribute('aria-controls');attrs(button,{'aria-expanded':'false'});
+   if(restore&&button.isConnected)button.focus({preventScroll:true})
  }
  function place(){
    if(!popup)return;
@@ -8331,13 +8497,21 @@ function bindDrive(b){
    popup.style.left=limit(r.right-w+7,7,Math.max(7,innerWidth-w-7))+'px';
    popup.style.top=top+'px'
  }
+ function reveal(node){
+   if(!popup||!node)return;
+   node.focus({preventScroll:true});
+   const r=node.getBoundingClientRect(),p=popup.getBoundingClientRect(),margin=7;
+   if(r.top<p.top+margin)popup.scrollTop+=r.top-p.top-margin;
+   else if(r.bottom>p.bottom-margin)popup.scrollTop+=r.bottom-p.bottom+margin
+ }
  function toggle(){
    if(popup){close();return}
    if(!c.power)return b.tell('请先开启相机');
    if(c.lock)return b.tell('拨盘已锁定');
-   cancelCountdown(b);b.stop('review');b.clearHint();b.tell('');
+   interruptExposure(b);cancelCountdown(b);b.clearHint();b.tell('');
    const panel=popup=htmlEl(b.box,'div','driveFly');
-   attrs(panel,{role:'dialog','aria-label':gearText('驱动模式','Drive mode')});
+   attrs(panel,{id:b.uid+'drive',role:'dialog','aria-label':gearText('驱动模式','Drive mode')});
+   attrs(button,{'aria-controls':panel.id});
    if(panel.showPopover){panel.setAttribute('popover','manual');panel.showPopover()}
    for(const key of ['pointerdown','pointerup','click','touchstart','touchend','wheel'])panel.addEventListener(key,e=>e.stopPropagation());
    const legend=htmlEl(panel,'div','driveTitle',gearText('驱动模式','Drive mode'));
@@ -8351,8 +8525,8 @@ function bindDrive(b){
      const speed=htmlEl(el,'span','driveRate');
      el.onclick=()=>{
        if(!c.power||b.locked)return close();
-       if(c.menu||c.play>=0){c.menu='';c.play=-1;c.pending=null;c.nav.draft=null}
-       c.drive=i;close(el.matches(':focus-visible'));b.paint();
+       if(c.menu||c.play>=0){abandonEdit(b);c.play=-1;b.stop('review')}
+       c.drive=i;close(true);b.paint();
        if(continuousMode(c))b.tell(gearText('按住快门连拍，松开停止','Hold shutter to shoot, release to stop'),1250);
      };
      return {el,speed}
@@ -8360,7 +8534,7 @@ function bindDrive(b){
    const types=htmlEl(panel,'div','shutterChoices');
    const toggles=(c.id===14?[]:shutterNames).map((t,i)=>{
      const el=htmlEl(types,'button','curtainOption',gearText(t,['Mechanical','1st curtain','Electronic'][i]));
-     attrs(el,{type:'button','data-curtain':i});el.onclick=()=>{c.curtain=i;redraw();b.paint()};return el
+     attrs(el,{type:'button','data-curtain':i});el.onclick=()=>{if(!c.power||b.locked)return close();c.curtain=i;redraw();reveal(el);b.paint()};return el
    });
    types.hidden=!toggles.length;
    const note=htmlEl(panel,'p','driveNote');
@@ -8370,12 +8544,12 @@ function bindDrive(b){
      word(note,driveInfo(b));place()
    }
    attrs(button,{'aria-expanded':'true'});redraw();
-   if(button.matches(':focus-visible'))rows[c.drive].el.focus({preventScroll:true})
+   reveal(rows[c.drive].el)
  }
  b.closeDrive=close;
  b.listen(document,'pointerdown',e=>{if(popup&&!popup.contains(e.target)&&!button.contains(e.target))close()},{capture:true});
  b.listen(document,'focusin',e=>{if(popup&&!popup.contains(e.target)&&e.target!==button)close()});
- b.listen(window,'resize',place);
+ b.listen(window,'resize',()=>{place();if(popup?.contains(document.activeElement))reveal(document.activeElement)});
  b.listen(window,'keydown',e=>{
    if(!popup)return;
    if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close(true);return}
@@ -8383,9 +8557,17 @@ function bindDrive(b){
    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
      e.preventDefault();e.stopImmediatePropagation();
      const dir=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
-     opts[e.key==='Home'?0:e.key==='End'?opts.length-1:wrap(opts.indexOf(document.activeElement)+dir,opts.length)].focus({preventScroll:true})
+     reveal(opts[e.key==='Home'?0:e.key==='End'?opts.length-1:wrap(opts.indexOf(document.activeElement)+dir,opts.length)]);
+     return
    }
-   if(e.code==='Space'||e.key==='Enter'||e.key==='Tab')e.stopPropagation()
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   // The popover owns hotkeys until it closes. Preserve native button activation.
+   if(e.key==='Tab'){
+     const i=opts.indexOf(document.activeElement),next=i+(e.shiftKey?-1:1);
+     if(next<0||next>=opts.length){close(true);return}
+     e.preventDefault();reveal(opts[next])
+   }
+   e.stopPropagation()
  },{capture:true});
  b.watch(()=>{
    const live=b.sequence;
@@ -8419,6 +8601,7 @@ function endSequence(b,how='cancel'){
  const h=b.sequence;if(!h)return false;
  const c=b.camera,okay=how==='up'&&b.current&&!b.locked&&c.power&&!document.hidden;
  if(okay&&h.t0)runExposures(b,h,performance.now());
+ if(h.waiting&&b.rig)b.rig.onSeat=null;
  b.sequence=null;b.stop('armShutter');b.stop('rapid');h.abort.abort();
  c.half=false;c.focused=false;c.pulse=0;
  if(how==='reset')return true;
@@ -8427,7 +8610,7 @@ function endSequence(b,how='cancel'){
    reviewCaptured(b,h.last,change);
    b.tell(gearText('连拍 '+h.n+' 张','Burst · '+h.n+(h.n===1?' frame':' frames'))+'　'+h.rate+' fps',1450,b.view==='finder'&&!throughGlass(b))
  }else if(okay&&!h.waiting)takePhoto(b);
- else if(b.current){b.tell('');b.paint()}
+ else if(b.current){b.tell(okay&&h.waiting?gearText('装好后按住快门连拍','Hold shutter after mounting'):'',1080);b.paint()}
  return true
 }
 function holdShutter(b,e,p){
@@ -8491,17 +8674,19 @@ function holdShutter(b,e,p){
  return true
 }
 function driveKeyboard(b,e){
- if(!b?.photo||b.locked||b.pointer||b.view==='rear'||b.view==='glass'||!b.isBody&&b.view==='main')return false;
+ if(!b||!hasCamera(b)||b.locked||b.pointer)return false;
  const t=e.target,control=t.closest?.('[data-action]');
  if(!b.camera.power||t.closest?.('input,select,textarea,[contenteditable],.driveFly'))return false;
  if(e.key.toLowerCase()==='h'&&!b.camera.menu&&!e.repeat&&!b.sequence&&!adapterOnly(b)){
-   const c=b.camera;c.drive=c.drive===1?0:1;c.play=-1;
+   const c=b.camera;
+   if(c.lock){b.tell('拨盘已锁定');return true}
+   cancelCountdown(b);c.drive=c.drive===1?0:1;c.play=-1;
    b.tell(c.drive?gearText('按住空格或快门连拍','Hold Space or the shutter'):gearText('单拍','Single shot'),1000);b.paint();return true
  }
  const shutter=['shotKey','shutter'].includes(control?.dataset.action);
  if(e.code!=='Space'&&!(shutter&&e.key==='Enter'))return false;
  if(!shutter&&t.closest?.('a,button,[role=slider],[data-action]'))return false;
- if(!continuousMode(b.camera)||b.counter)return false;
+ if(!continuousMode(b.camera)||b.counter||b.camera.menu&&!shutter)return false;
  return e.repeat||holdShutter(b,e,null)
 }
 function outsideShutter(e,p){
@@ -8547,7 +8732,14 @@ function frameOf(b){
  return {...exp,mm:l.mm,lens:b.lens,mode:c.mode,skiff:c.skiff||0,drive:c.drive,tone:c.tone,afMode:c.afMode,ev:c.ev,wb:c.wb,focus:l.focus,mf:l.mf,depth:c.focusDepth,
   x:c.x,y:c.y,z,fx:c.fx,fy:c.fy,src:source?.src||'',title:source?.title[0]||'湖上',number:c.count,id:source?.id||'ink'}
 }
+function interruptExposure(b){
+ if(!b?.photo||!b.anims.has('expose'))return;
+ // addCapture already committed the frame. Only cancel the scheduled review.
+ b.stop('expose');b.camera.pulse=0;b.camera.focused=false;
+ if(b.isBody&&b.view==='main')effect(b.fx,730,b.body,false)
+}
 function nextScene(b){
+ interruptExposure(b);
  const c=b.camera;if(!c.power)return b.tell('请先开启相机');
  cancelCountdown(b);b.stop('review');
  const options=[...photos.map(p=>p.id),'ink'];c.liveView=!throughGlass(b);c.scene=options[wrap(options.indexOf(c.scene)+1,options.length)];
@@ -8557,12 +8749,23 @@ function nextScene(b){
 const adapterOnly=b=>!!b.camera?.ringOnly&&(b.isBody||['kit','top','back','finder'].includes(b.view));
 function cameraStrip(b){
  const c=b.camera,l=b.optics,v=b.view,isBarrel=!b.isBody&&['main','glass','rear'].includes(v);
+ if(!isBarrel){
+    b.meter('OFF',null,'powerState');
+    b.watch(()=>b.readout.classList.toggle('powerOff',!c.power))
+ }
  const displayControl=()=>b.meter(()=>c.flipped?'收屏':'翻屏',{key:'flipScreen',label:()=>c.flipped?'收起显示屏':'翻开显示屏',tap:()=>v==='kit'?swingDisplay(b,!c.flipped):b.backLCD.swivel(!c.flipped),pressed:()=>c.flipped},'sceneKey');
  if(adapterOnly(b)&&v!=='kit'){
     if(v==='back')displayControl();
     b.meter('EF-EOS R　F —',null,'focalValue');
     b.meter('装回镜头',{key:'fitParked',label:()=>shorts[b.lens],tap:()=>fit(b,b.lens)},'sceneKey');
     return
+ }
+ const bare=()=>!c.attached||c.lens!==b.lens;
+ if(b.isBody&&v==='main'&&bare()){
+   b.meter(()=>c.power?gearText('未装镜头','No lens'):'OFF',null,'bareNote');
+   bindDrive(b);
+   b.meter(()=>c.power?gearText('装镜试拍','Fit & shoot'):'开机',{...releaseAction(b),key:'shotKey'},'shotKey');
+   return
  }
  const z=l.k!==10?zoomAction(b):null;
  if(l.k===1)bindRetraction(b);
@@ -8582,14 +8785,14 @@ function cameraStrip(b){
    if(v==='finder'&&l.mf)b.meter(()=>focusText(l),{...focusAction(b),key:'focusValue'},'focusValue');
    else if(v==='top'||v==='back'||v==='kit'||v==='finder')b.meter(()=>c.mode,modeAction(b),'modeValue');
    b.meter(()=>c.power?'1/'+exposure(b).speed:'OFF',speedAction(b),'timeValue');
-   b.meter(()=>c.power?'ISO '+isoList[c.iso]:'',isoAction(b),'isoValue');
+   b.meter(()=>'ISO '+isoList[c.iso],isoAction(b),'isoValue');
    if(v==='kit'||v==='back')displayControl();
    if(v==='kit'||v==='back'||v==='finder'){
     const scene=b.meter('换景',{key:'scene',label:'换取景画面',tap:()=>nextScene(b)},'sceneKey');
     if(v==='kit')b.watch(()=>scene.style.display=c.flipped&&!b.rig?.parked?'':'none')
    }
    bindDrive(b);
-   b.meter(()=>c.power?'快门':'开机',{...releaseAction(b),key:'shotKey'},'shotKey');
+   b.meter(()=>!c.power?'开机':bare()?gearText('装镜试拍','Fit & shoot'):'快门',{...releaseAction(b),key:'shotKey'},'shotKey');
  }
 }
 function dial(b,key,label,get,min,max,set,value,px=13){
@@ -8651,7 +8854,7 @@ function touchMenu(b,x,y){
     return
  }
  if(c.menu==='bin'){
-   if(x>120&&y>=81&&y<=111)removeShot(b);
+   if(x>120&&y>=81&&y<=111)removeShot(b,true);
    else if(y>=81&&y<=111)c.menu='';
    return
  }
@@ -8689,11 +8892,11 @@ function mainWheel(b,rear=false){
 }
 function wake(b,on=!b.camera.power){
  endSequence(b);b.closeDrive?.();
- cancelCountdown(b);const c=b.camera;c.power=on;c.exposureHold=null;c.half=false;c.focused=false;c.pulse=0;c.menu='';c.play=-1;c.lock=false;
+ cancelCountdown(b);const c=b.camera;abandonEdit(b);c.power=on;c.exposureHold=null;c.half=false;c.focused=false;c.pulse=0;c.menu='';c.play=-1;c.lock=false;
  b.stop('expose');b.stop('release');b.stop('bodyMove');b.paint();b.tell(on?'已开机':'已关机',850)
 }
 function focusHere(b,x,y){
- const c=b.camera;if(!c.power||adapterOnly(b)||lensParked(b))return;
+ interruptExposure(b);const c=b.camera;if(!c.power||adapterOnly(b)||lensParked(b))return;
  c.play=-1;c.menu='';c.size=1;
  c.fx=limit(x??c.fx,.075,.925);c.fy=limit(y??c.fy,.13,.84);
  if(throughGlass(b)){
@@ -8712,7 +8915,9 @@ function halfPress(b){
 function cancelHalf(b){const c=b.camera;c.half=false;c.focused=false;b.paint()}
 function releaseAction(b){
  const c=b.camera;
- return {key:'shutter',label:()=>c.power?'快门':'开机',hint:()=>!c.power?'点按开机':lensParked(b)?gearText('转到 16 mm 后拍摄','Extend to 16 mm'):b.sequence?.n?gearText('松开停止','Release to stop'):continuousMode(c)?gearText('按住快门连拍','Hold for continuous shooting'):c.half?(b.optics.mf?'手动对焦':'已合焦')+' · 松开拍照':'按住对焦，松开拍照',
+ const pending=()=>!c.attached||c.lens!==b.lens;
+ const intent=()=>gearText('装上 ','Fit ')+shorts[b.lens]+gearText(' 后试拍',' and shoot');
+ return {key:'shutter',label:()=>!c.power?'开机':pending()?intent():'快门',hint:()=>!c.power?'点按开机':pending()?intent():lensParked(b)?gearText('转到 16 mm 后拍摄','Extend to 16 mm'):b.sequence?.n?gearText('松开停止','Release to stop'):continuousMode(c)?gearText('按住快门连拍','Hold for continuous shooting'):c.half?(b.optics.mf?'手动对焦':'已合焦')+' · 松开拍照':'按住对焦，松开拍照',
   down(e,p){if(!holdShutter(b,e,p))halfPress(b)},
   drag(e,p){if(b.sequence&&outsideShutter(e,p)){p.suppress=true;endSequence(b);b.tell(gearText('连拍已停止','Continuous shooting stopped'),760)}},
   up(e,p){
@@ -8738,7 +8943,7 @@ function selfTimer(b){
  tick(2)
 }
 function takePhoto(b,timed=false){
- if(!b.current||b.locked)return;
+ if(!b.current||b.locked||!hasCamera(b))return;
  b.settle();
  const c=b.camera;
  if(!c.power){wake(b,true);return}
@@ -8773,21 +8978,22 @@ function reviewCaptured(b,snap,change=false){
  if(ms)b.after('review',ms,()=>{if(c.shots[c.play]===snap&&!c.menu){c.play=-1;b.paint()}})
 }
 function review(b,delta=0){
- cancelCountdown(b);
+ interruptExposure(b);cancelCountdown(b);
  const c=b.camera;if(!c.power)return;
  b.stop('review');c.menu='';c.size=1;
  if(!c.shots.length){b.tell('还没有照片，按快门试拍');return}
  c.play=delta?wrap((c.play<0?c.shots.length-1:c.play)+delta,c.shots.length):c.play<0?c.shots.length-1:-1;
  b.paint()
 }
-function removeShot(b){
+function removeShot(b,confirmed=false){
  const c=b.camera;b.stop('review');
  if(c.play<0)return b.tell('先按回放键选择照片');
  if(c.menu!=='bin'){c.menu='bin';c.erase=0;return}
+ if(!confirmed&&!c.erase)return b.tell(gearText('选择删除后按 SET','Select Delete, then SET'),920);
  c.shots.splice(c.play,1);c.menu='';c.size=1;c.play=Math.min(c.play,c.shots.length-1);b.tell('已删除这张试拍',930)
 }
 function menu(b,which){
- cancelCountdown(b);
+ interruptExposure(b);cancelCountdown(b);
  const c=b.camera;if(!c.power)return;
  b.stop('review');
  if(which==='menu'){
@@ -8807,7 +9013,7 @@ function menu(b,which){
  b.paint()
 }
 function tapInfo(b){
- const c=b.camera;if(!c.power)return;
+ interruptExposure(b);const c=b.camera;if(!c.power)return;
  if(c.menu==='menu'){groupMenu(b);b.paint();return}
  if(b.body===14&&c.play<0&&!c.liveView&&!c.menu){menu(b,'status');return}
  if(c.menu==='status'){c.menu='';b.paint();return}
@@ -8861,7 +9067,7 @@ function slrPanel(b,root,rect,label){
    attrs(s,{display:show?'inline':'none'});
    if(!show)return;
    word(mode,f.mode);word(time,'1/'+f.speed);word(av,'F'+f.av);word(iso,f.iso);
-   word(wb,wbNames[f.wb]);word(foc,f.mf?'MF':c.half?'AF ●':f.afMode?'AI SERVO':'ONE SHOT');
+   word(wb,gearText(wbNames[f.wb],['AWB','Daylight','Cloud','Tung.'][f.wb]));word(foc,f.mf?'MF':c.half?'AF ●':f.afMode?'AI SERVO':'ONE SHOT');
    attrs(drive,{display:timedMode(c)?'inline':'none'});attrs(stack,{display:continuousMode(c)?'inline':'none'});attrs(mono,{display:c.tone?'inline':'none'});
    word(focal,f.mm+' mm');word(m,b.sequence?.n?(b.sequence.writing?'BUSY':'× '+b.sequence.n):c.half?(f.mf?'MF':'AF  ●'):'JPEG  L');word(n,'[ '+remainingFrames(c)+' ]');
    word(isoComp,'±0');shift(pip,limit(f.ev*19/3,-57,57))
@@ -8874,7 +9080,7 @@ function screenOf(b,parent,x,y,w,small=false){
  svgEl(clip,'rect',{width:240,height:160,rx:1.8});
  const content=svgEl(shell,'g',{'clip-path':'url(#'+id+')'});
  const rect=(p,x,y,width,height,fill,rx=0)=>svgEl(p,'rect',{x,y,width,height,fill,rx});
- const label=(p,x,y,t,size=10,anchor='start',color='#2b2e2e')=>svgEl(p,'text',{x,y,fill:color,'font-size':size,'font-weight':'550','text-anchor':anchor,stroke:'none'},t);
+ const label=(p,x,y,t,size=10,anchor='start',color='#2b2e2e')=>svgEl(p,'text',{x,y,fill:color,'font-size':size,'font-weight':'550','text-anchor':anchor,stroke:'none'},spoken(setting(t)));
  const layer=svgEl(content,'g',{'class':'cameraImage'});
  const frame=svgEl(layer,'g',{class:'frameCrop'});
  const fallback=svgEl(frame,'g',{stroke:'#545756','stroke-width':.65,fill:'none'});
@@ -8957,7 +9163,7 @@ function screenOf(b,parent,x,y,w,small=false){
  const setPoint=(e)=>{let a=xy(shell,e);focusHere(b,a.x/240,a.y/160)};
  const touch={key:'display',label:'取景屏',hint:()=>c.menu==='menu'?'选项目，SET 确认，MENU 返回':c.menu==='q'?'点选参数，滚轮调节':slrChoices[c.menu]||c.menu==='wb'?'点选项目，SET 确认':c.menu?'点按返回取景':c.play>=0?'回看 · 点按返回':'点按对焦，拖动画面',tap(e){
     if(!c.power)return wake(b,true);
-    if(c.menu){const p=e?.clientX?xy(shell,e):{x:0,y:0};touchMenu(b,p.x,p.y);b.paint();return}
+    if(c.menu){if(e&&Number.isFinite(e.clientX)&&e.clientX>0){const p=xy(shell,e);touchMenu(b,p.x,p.y)}else cameraSet(b);b.paint();return}
     if(c.play>=0)return review(b);
     if(lensParked(b)){turnOut(b);return}
     if(adapterOnly(b)){if(b.view!=='kit')b.show('kit');return}
@@ -9074,7 +9280,7 @@ function screenOf(b,parent,x,y,w,small=false){
      if(c.menu==='bin'){
        txt(120,59,'删除这张试拍？',13,'middle');
        button(11,81,105,30,'取消',!c.erase);button(124,81,105,30,'删除',!!c.erase);
-       footer('SET   '+(c.erase?'删除':'取消'),'再次按删除键确认');return
+       footer('SET   '+(c.erase?'删除':'取消'),'移到删除后按 SET');return
      }
      if(option||c.menu==='wb'||c.menu==='iso'){
        const choices=option?option.slice(1):c.menu==='wb'?wbNames:isoList;
@@ -9161,7 +9367,7 @@ function wireMonitor(b){
    if(!b.current||b.view!=='back'||b.locked)return;
    const from=unit.t,to=Number(on);c.flipped=on;b.stop('zoom');b.stop('swivel');b.clearHint();b.tell('');
    const crop=b.cut?readBounds(root):null;
-   if(b.cut){b.cut=null;if(b.large)configureLoupe(b)}
+   if(b.cut){b.cut=null;syncCrop(b);if(b.large)configureLoupe(b)}
    if(c.play>=0){b.stop('review');b.after('review',3900,()=>{c.play=-1;b.paint()})}
    b.paint();
    b.motion('swivel',Math.abs(to-from)*(on?1930:1760),u=>{
@@ -9181,7 +9387,7 @@ function controlAt(b,parent,x,y,rx,ry,key,label,tap,more={}){
 function wireCamera(b){
  const c=b.camera,k=b.body,l=b.optics,root=b.svg,v=b.view;
  const R5=k===0,R7=k===8,six=k===14,inst=b.fx.instrument||{};
- const af=()=>{if(adapterOnly(b))return b.tell('请先装上镜头');focusHere(b);b.tell(l.mf?'镜头处于手动对焦':'已合焦',800)};
+ const af=()=>{if(!c.power)return b.tell('请先开启相机');if(adapterOnly(b))return b.tell('请先装上镜头');focusHere(b);b.tell(l.mf?'镜头处于手动对焦':'已合焦',800)};
  const exposureKey=()=>{if(!c.power||c.menu)return;c.exposureHold=null;c.ev=c.ev===0?2:0;b.tell('曝光补偿　'+evText(c))};
  const wheel=mainWheel(b);
  const opened=()=>{if(c.power)menu(b,'menu')};
@@ -9203,7 +9409,8 @@ function wireCamera(b){
    const push=(key,label,tap,more={})=>bind({key,label,tap,...more});
    bind(releaseAction(b));bind(wheel);
    if(v==='main'){
-     push('bayonet','装上 '+shorts[l.k],()=>fit(b,l.k),{hint:()=>'装上 '+shorts[l.k]+(R7?' · EF-EOS R':'')});
+     const socket=()=>c.ringOnly?gearText('查看转接环','View adapter'):(c.attached?gearText('查看组合 · ','View kit · '):gearText('装上 ','Fit '))+shorts[l.k]+(R7?' · EF-EOS R':'');
+     push('bayonet',socket,()=>c.attached||c.ringOnly?b.show('kit'):fit(b,l.k),{hint:socket});
      push('releaseLens','镜头释放按钮',()=>{
         if(c.ringOnly){b.show('kit');unmount(b);return}
         if(!c.attached)return b.tell('可点卡口或下方镜头名装机');
@@ -9286,6 +9493,7 @@ function wireCamera(b){
          if(['menu','q','bin'].includes(c.menu))return cameraDirection(b,dx,dy);
          if(slrChoices[c.menu]){c[c.menu]=wrap(c[c.menu]+dir,slrChoices[c.menu].length-1);return}
          if(c.menu==='wb'){c.wb=wrap(c.wb+dir,wbNames.length);return}
+         if(c.menu==='iso')return cameraDirection(b,dx,dy);
          if(c.play>=0)return review(b,dir);
          if(six)return menu(b,['','afMode','tone','drive'][i]);
          focusHere(b,c.fx+.09*dx,c.fy+.09*dy)
@@ -9564,10 +9772,11 @@ function menuState(b){
 function jumpMenu(b,to){
  const {n,pages}=menuState(b);n.draft=null;n.page=wrap(to,pages.length)
 }
-function groupMenu(b){
+function groupMenu(b,dir=1){
  const {n,pages,tab,editing}=menuState(b);
  if(editing)return;
- let i=n.page;do{i=wrap(i+1,pages.length)}while(pages[i].icon===tab.icon);
+ let i=n.page;do{i=wrap(i+dir,pages.length)}while(pages[i].icon===tab.icon);
+ if(dir<0)while(i>0&&pages[i-1].icon===pages[i].icon)i--;
  jumpMenu(b,i)
 }
 function closeSettings(b){
@@ -9695,7 +9904,10 @@ function cameraDirection(b,dx,dy){
  if(c.menu==='menu'){
    if(c.nav.draft!==null&&dy){
       const {n,item}=menuState(b),length=item.values.length,cols=length===5?3:length>4?4:2;
-      if(length>cols){const i=n.draft+dy*cols;n.draft=limit(n.draft>=cols?n.draft-cols:n.draft+cols,0,length-1);return}
+      if(length>cols){
+        const row=wrap(Math.floor(n.draft/cols)+dy,Math.ceil(length/cols));
+        n.draft=Math.min(row*cols+n.draft%cols,length-1);return
+      }
    }
    return settingsTurn(b,dx,dy)
  }
@@ -9730,12 +9942,13 @@ function rememberQuick(b){
  c.pending={
    lens:b.lens,
    camera:snapshot(c,['mode','iso','speed','drive','afMode','ev','tone','wb','exposureHold','clicks']),
-   glass:snapshot(l,['mm','focus','requested'])
+   glass:snapshot(l,['mm','focus','requested','extended','detent'])
  }
 }
 function undoQuick(b){
  const c=b.camera,prior=c.pending;c.pending=null;
  if(!prior||prior.lens!==b.lens)return;
+ b.stop('zoomTick');b.tickGoal=null;stopRings(b);b.tell('');
  Object.assign(c,prior.camera);Object.assign(b.optics,prior.glass)
 }
 function cameraBack(b){
@@ -9748,21 +9961,43 @@ function cameraBack(b){
  else if(b.counter)cancelCountdown(b);
  else if(c.play>=0)review(b)
 }
+function hasCamera(b){
+ return b.photo&&(b.isBody||['kit','top','back','finder'].includes(b.view))
+}
+function abandonEdit(b){
+ const c=b.camera;if(!c)return;
+ if(c.pending&&c.menu)undoQuick(b);
+ c.menu='';c.pending=null;c.nav.draft=null;c.nav.returnTo=-1;c.erase=0
+}
 function cameraKeys(b,e){
  const c=b.camera;
- if(e.target.closest?.('input,select,textarea,[contenteditable]'))return false;
- if(e.key==='Escape'&&(c.menu||b.counter)){cameraBack(b);return true}
+ if(!hasCamera(b)||e.target.closest?.('input,select,textarea,[contenteditable],.driveFly'))return false;
+ if(e.key==='Escape'&&(c.menu||b.counter||c.play>=0&&(b.view!=='kit'||c.flipped))){if(!e.repeat)cameraBack(b);return true}
  if(finderCommands(b,e))return true;
- if(b.view!=='back'&&b.view!=='finder')return false;
+ const visible=b.view==='back'||b.view==='finder'||b.view==='kit'&&c.flipped;
+ if(!visible)return false;
  const key=e.key.toLowerCase(),arrow={arrowleft:[-1,0],arrowright:[1,0],arrowdown:[0,1],arrowup:[0,-1]}[key];
- if(c.menu&&arrow){cameraDirection(b,...arrow);return true}
+ const target=e.target.closest?.('[data-action],[data-control],button,a');
+ const part=target?.dataset.action||target?.dataset.control;
+ const slider=target?.getAttribute('role')==='slider';
+ const localDial=['rearDial','mainDial'].includes(part);
+ if(arrow&&(c.menu||c.play>=0)&&(!slider||localDial)){
+    cameraDirection(b,...arrow);
+    if(c.menu)b.menuCursor=e.target;
+    return true
+ }
+ if(!c.menu&&key==='p'){if(!e.repeat)review(b);return true}
+ if(c.menu&&key==='enter'&&(!target||target===b.menuCursor||['menu','quick','display','set','delete'].includes(part))){
+    if(!e.repeat)cameraSet(b);return true
+ }
+ if(!c.menu&&c.play>=0&&['enter','backspace'].includes(key)&&!target){if(!e.repeat)review(b);return true}
+ if(b.view==='kit'&&!c.menu)return false;
  if(c.menu==='q'&&['-','=','+'].includes(key)){quickTurn(b,key==='-'?-1:1);return true}
- if(c.menu==='menu'&&['pageup','pagedown'].includes(key)){groupMenu(b);return true}
- if(e.repeat)return false;
+ if(c.menu==='menu'&&['pageup','pagedown'].includes(key)){groupMenu(b,key==='pageup'?-1:1);return true}
+ if(e.repeat)return ['m','q','i','delete','backspace'].includes(key);
  if(key==='m'){menu(b,'menu');return true}
  if(key==='q'){menu(b,'q');return true}
  if(key==='i'){tapInfo(b);return true}
- if(key==='enter'&&c.menu&&!e.target.closest?.('button,a,[data-action]')){cameraSet(b);return true}
  if(key==='backspace'&&c.menu){cameraBack(b);return true}
  if(c.play>=0&&!c.menu&&key==='delete'){removeShot(b);return true}
  return false
@@ -9798,7 +10033,44 @@ function chooseFocusArea(b){
 
 // Compact equivalents of the small physical buttons. No second LCD and
 // no independent copy of the menu state, including when the screen is out.
+// Zoom changes the SVG viewBox, not DOM visibility. Remove only the
+// cropped hit zones from keyboard order. Preserve focusable toolbar twins.
+function syncCrop(b){
+ if(!b.current||!b.svg)return;
+ if(!b.cut){
+   for(const n of qa(b.svg,'[data-clipped-key]')){
+     n.removeAttribute('data-clipped-key');n.setAttribute('tabindex','0')
+   }
+   return
+ }
+ const a=b.box.getBoundingClientRect(),v=b.svg.getBoundingClientRect();
+ const left=Math.max(0,a.left,v.left),right=Math.min(innerWidth,a.right,v.right),
+       top=Math.max(0,a.top,v.top),bottom=Math.min(innerHeight,a.bottom,v.bottom);
+ const changes=[];
+ for(const n of qa(b.svg,'[data-action][tabindex="0"],[data-clipped-key]')){
+   const r=n.getBoundingClientRect();
+   if(!r.width||!r.height)continue;
+   const x=Math.max(r.left,left),y=Math.max(r.top,top),
+         w=Math.min(r.right,right)-x,h=Math.min(r.bottom,bottom)-y;
+   let visible=w>=Math.min(9,r.width*.45)&&h>=Math.min(9,r.height*.45);
+   if(visible&&(w<r.width-.5||h<r.height-.5)){
+     visible=[[.5,.5],[.25,.5],[.75,.5],[.5,.25],[.5,.75]].some(([u,t])=>{
+       const hit=document.elementFromPoint(x+u*w,y+t*h);
+       return hit&&(hit===n||n.contains(hit))
+     })
+   }
+   if(n.hasAttribute('data-clipped-key')===visible)changes.push([n,visible])
+ }
+ for(const [n,visible] of changes){
+    n.toggleAttribute('data-clipped-key',!visible);n.setAttribute('tabindex',visible?'0':'-1');
+    if(!visible&&n===document.activeElement){
+       const target=q(b.bar,'[data-control="lcd"]:not([hidden])')||(b.large?$('#enlarge'):q(b.bar,'[aria-pressed="true"]'));
+       target?.focus({preventScroll:true})
+    }
+ }
+}
 function adaptBench(b){
+ b.listen(window,'resize',()=>{if(b.cut)b.after('cropKeys',80,()=>syncCrop(b))});
  const bar=b.bar,viewing=b.view==='finder',prism=throughGlass(b);
  if(b.large)studyGestures(b);
  bar.dataset.view=viewing?'back':b.view;bar.classList.toggle('atEye',viewing);bar.dataset.kind=b.isBody?'camera':perspective(b.k)?'lens':'other';
@@ -9842,7 +10114,7 @@ function adaptBench(b){
    const opened=c.power&&!!c.menu;
    if(opened!==lastMenu){
      lastMenu=opened;
-     const small=matchMedia('(max-width:650px) and (min-height:511px)').matches;
+     const small=matchMedia('(max-width:650px), (max-height:450px) and (max-width:960px)').matches;
      if(opened&&small&&!viewing&&!b.cut&&!b.anims.has('swivel')){
         autoCrop=true;zoomBench(b)
      }else if(!opened&&autoCrop){
@@ -9922,7 +10194,7 @@ function studyGestures(b){
    const left=limit(pt.x-w*.5-(x-rect.x-rect.width*.5)/s,base[0],base[0]+base[2]-w);
    const top=limit(pt.y-h*.5-(y-rect.y-rect.height*.5)/s,base[1],base[1]+base[3]-h);
    attrs(svg,{viewBox:cut?[left,top,w,h].map(num).join(' '):b.base,'data-study-scale':num(gain)});
-   b.cut=cut?'main':null;b.syncHand?.();
+   b.cut=cut?'main':null;b.syncHand?.();b.after('cropKeys',88,()=>syncCrop(b));
    if(button.getAttribute('aria-pressed')!=='true')button.dataset.base=button.textContent;
    word(button,cut?'缩回':button.dataset.base);attrs(button,{'aria-pressed':String(cut)});
    const foot=$('#studyFoot');
@@ -9933,7 +10205,7 @@ function studyGestures(b){
    points.delete(e.pointerId);
    if(panning){
      b.noSwipe=performance.now()+350;start=points.size?begin(span()):null;
-     if(!points.size){panning=false;box.classList.remove('studyPan')}
+     if(!points.size){panning=false;box.classList.remove('studyPan');syncCrop(b)}
      e.stopPropagation()
    }
  }
@@ -12052,7 +12324,7 @@ function moveRig(b,opts){
 }
 function unmount(b,next){
  if(!b?.alive||b.view!=='kit'||!b.rig)return;
- const R=b.rig;cancelCountdown(b);b.hood?.settle();b.stop('swivel');b.stop('recentre');R.next=next;
+ const R=b.rig;cancelCountdown(b);abandonEdit(b);b.hood?.settle();b.stop('swivel');b.stop('recentre');R.next=next;
  if(b.removing){b.tell(next?.park?'解锁镜头':next?'换上 '+shorts[next.lens]:'释放卡口',0);return}
  if(R.parked)R.exchange=false;
  else if(!b.locked&&next)R.exchange=true;
@@ -12063,7 +12335,7 @@ function unmount(b,next){
 }
 function fit(b,lens,after){
  if(!b?.photo||!meta[b.body][3].includes(lens))return;
- const c=b.camera;
+ const c=b.camera;cancelCountdown(b);abandonEdit(b);
  const go=(exchange=null)=>{
    b.hood?.settle();const ontoBody=!b.isBody&&b.view==='main'&&!b.cut;
    const fromLens=ontoBody?readBounds(b.svg):null;
@@ -12146,7 +12418,10 @@ function markPair(b){
  }
  for(const node of qa(b.section,'[data-pair]')){
   const on=b.camera.attached&&b.camera.lens===Number(node.dataset.pair);
-  attrs(node,{'aria-pressed':String(on)});node.classList.toggle('isMounted',on)
+  const name=shorts[Number(node.dataset.to)]+(b.body===8?' · EF-EOS R':'');
+  const op=on?(b.view==='kit'?gearText('拆下 ','Detach '):gearText('查看组合 · ','View kit · ')):gearText('装上 ','Fit ');
+  attrs(node,{'aria-pressed':String(on),'aria-label':op+name,title:on?op+name:gearText('点击或拖到器材上，装上 ','Click or drag to fit ')+name});
+  node.classList.toggle('isMounted',on)
  }
 }
 function preparePairing(section,k){
@@ -12164,6 +12439,7 @@ function preparePairing(section,k){
    const select=()=>{
     if(!main?.current||main.k!==k)return;
     if(main.view==='kit'&&main.lens===lens&&!main.removing&&!main.rig.parked){if(!main.locked)unmount(main)}
+    else if(main.view!=='kit'&&main.camera.attached&&main.camera.lens===lens)main.show('kit');
     else fit(main,lens)
    };
    let skip=0;
@@ -12510,9 +12786,9 @@ function wireTail(b){
  }};
  b.hit(root,'rect',[-20,-19.7,40,25,4.2],power);
  const fold={key:'aftFold',label:'收放后桨',get:()=>d.propPos||0,min:0,max:1,value:()=>Math.round((d.propPos||0)*100)+'%',stepBy:.16,continuous:true,
-   set(i){b.stop('fold');d.propPos=bound(i);d.fold=d.propPos>.5},
+   set(i){b.stop('fold');d.propPos=bound(i);d.fold=d.propPos>.5;if(i>0)stopForFold(b,d)},
    tap(){
-     const from=d.propPos||0;d.fold=!d.fold;
+     const from=d.propPos||0;d.fold=!d.fold;if(d.fold)stopForFold(b,d);
      b.motion('fold',632,t=>{d.propPos=from+(+d.fold-from)*slow(t);b.paint()})
    }};
  for(const n of qa(root,'.armDrive').slice(-2))b.hit(n,'ellipse',[0,1,20,13.6],fold);
@@ -12529,23 +12805,33 @@ function wireTail(b){
 
 const handheld=new Map();
 function instrument(k){
- if(!handheld.has(k))handheld.set(k,{k,count:0,z:0,tilt:0,power:true,flight:true,pitch:0,yaw:0,stopped:false,timer:0,mode:0,f:0,ev:0});
+ if(!handheld.has(k))handheld.set(k,{k,count:0,z:0,tilt:0,manual:3,power:true,flight:true,pitch:0,yaw:0,stopped:false,timer:0,mode:0,f:0,ev:0});
  return handheld.get(k)
 }
 function deviceStrip(b){
  const d=instrument(b.k);
  const key=(txt,label,fn,cls='')=>b.meter(txt,{key:cls||'alternate',label,tap:fn},cls);
  if(isPhone(b.k)){
-  key(()=>d.count?'回看 '+d.count:'相册','回看试拍',()=>phoneReview(b),'album');
+  const album=key(()=>d.replay?gearText('返回取景','Live view'):d.count?gearText('回看 ','Review ')+d.count:'相册',()=>d.replay?'返回取景':'回看试拍',()=>phoneReview(b),'album');
+  const older=key('‹','上一张',()=>phoneReview(b,-1),'older');
+  const index=b.meter(()=>d.replay?(d.pos+1)+' / '+d.frames.length:'',null,'phoneIndex');
+  const newer=key('›','下一张',()=>phoneReview(b,1),'newer');
+  b.watch(()=>{
+    attrs(album,{'aria-pressed':String(!!d.replay)});
+    const hide=!d.replay||d.frames.length<2;
+    if(hide&&(document.activeElement===older||document.activeElement===newer))album.focus({preventScroll:true});
+    for(const n of [older,newer,index])n.hidden=hide
+  });
   key('快门','拍照',()=>phoneShot(b),'shotKey')
  }else if(isDrone(b.k)){
-  if(b.view==='main'){key(()=>d.flight?'悬停':'起飞','起飞或停桨',()=>toggleFlight(b),'flight');key('云台回中','云台回中',()=>{d.pitch=0;d.yaw=0;b.paint()})}
+  if(b.view==='main'){const fly=()=>d.flight?gearText('降落','Land'):gearText('起飞','Take off');key(fly,fly,()=>toggleFlight(b),'flight');key('云台回中','云台回中',()=>{d.pitch=0;d.yaw=0;b.paint()})}
   else b.meter(b.view==='top'?'按电源键查看电量':b.view==='tail'?'点电源键查看电量，点桨毂收桨':'点桨毂收放桨叶',null,'deviceHint')
  }else if(b.k===6){
-  key(()=>d.power?'试闪':'开机','试闪',()=>flashNow(b),'shotKey');
-  b.meter(()=>flashEv(d)+' EV',null,'statusFlash')
+  key(()=>d.power?'试闪':'开机',()=>d.power?'试闪':'开机',()=>flashNow(b),'shotKey');
+  b.meter(()=>d.power?(d.mode?'M　'+flashLevel(d):'TTL　'+flashEv(d)+' EV'):'OFF',null,'statusFlash')
  }else{
-  key(()=>d.mode?'拍照':d.stopped?'继续':'录制','操作快门',()=>pressAction(b),'shotKey');
+  const release=()=>d.mode?'拍照':d.recording?gearText('暂停','Pause'):d.stopped?gearText('继续','Resume'):'录制';
+  key(release,release,()=>pressAction(b),'shotKey');
   key(()=>d.mode?'照片':'录像','切换拍摄模式',()=>actionMode(b),'actionMode')
  }
 }
@@ -12554,19 +12840,44 @@ function wireAccessory(b){if(isPhone(b.k))wirePhone(b);else if(isDrone(b.k))wire
 
 function phoneShot(b){
  if(b.view==='phoneback'){b.show('screen')}
- const d=instrument(b.k);d.replay=false;d.saved={z:d.z,focus:d.focus?[...d.focus]:null,reverse:d.reverse};d.count++;
+ const d=instrument(b.k);d.replay=false;d.count++;
+ d.frames??=[];d.frames.push({z:d.z,focus:d.focus?[...d.focus]:null,reverse:!!d.reverse,number:d.count});
+ if(d.frames.length>albumLimit)d.frames.shift();d.pos=d.frames.length-1;
  b.motion('phonePulse',290,u=>{d.pulse=Math.sin(u*Math.PI);b.paint()},()=>{d.pulse=0;b.paint()});
  b.tell('已拍下第 '+d.count+' 张',960)
 }
-function phoneReview(b){
+function phoneReview(b,by=0){
  const d=instrument(b.k);
- if(!d.saved)return b.tell('轻点手机上的快门试拍');
+ if(!d.frames?.length)return b.tell('轻点手机上的快门试拍');
  if(b.view==='phoneback')b.show('screen');
- d.replay=!d.replay;b.paint();b.tell(d.replay?'第 '+d.count+' 张　·　点取景框返回':'继续取景',900)
+ if(by)d.pos=wrap(d.pos+by,d.frames.length);else d.pos=d.frames.length-1;
+ d.replay=by?true:!d.replay;d.focus=null;b.stop('phoneFocus');b.paint();
+ const hint=d.replay&&d.frames.length>1;
+ const browse=onTouchGlass()?gearText('左右滑动翻看　·　点画面返回','Swipe to browse · Tap to return'):gearText('左右拖动翻看　·　点击画面返回','Drag to browse · Click to return');
+ b.tell(!d.replay?'继续取景':hint?browse:gearText('第 '+d.frames[d.pos].number+' 张　·　点画面返回','Shot '+d.frames[d.pos].number+' · '+(onTouchGlass()?'Tap':'Click')+' to return'),980)
+}
+function phoneKeys(b,e){
+ const d=instrument(b.k);
+ if(e.target.closest?.('input,textarea,select,[role=slider],[contenteditable]'))return false;
+ if(e.key.toLowerCase()==='p'&&!e.repeat){phoneReview(b);return true}
+ if(!d.replay||b.view==='phoneback')return false;
+ if(e.key==='Escape'){phoneReview(b);return true}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){phoneReview(b,e.key==='ArrowRight'?1:-1);return true}
+ return false
 }
 const phoneScale=z=>.77+.55*Math.log2(1+z)-.55*Math.log2(1.5);
 function wirePhone(b){
  const d=instrument(b.k),key=b.k,k=key-16,ios=k===1,pro=k===3,root=b.svg,fx=b.fx,screen=q(root,'.phoneFront');
+ // Localize only the phone's software. Physical rear engravings stay intact.
+ if(enGear()&&screen){
+   const modes={'夜景':'Night','人像':'Portrait','拍照':'Photo','录像':'Video','专业':'Pro','闪拍':'Snap','电影':'Movie','电影效果':'Cinematic','视频':'Video','照片':'Photo','全景':'Pano','原色':'Original'};
+   for(const t of qa(screen,'text')){
+     const key=t.textContent.trim();if(!Object.hasOwn(modes,key))continue;
+     word(t,modes[key]);
+     attrs(t,{'font-size':key==='原色'?8.3:ios?9.25:10.15,'letter-spacing':0});
+     if(key==='原色')attrs(t,{textLength:27,lengthAdjust:'spacingAndGlyphs'})
+   }
+ }
  // Keep the three-line optical engraving inside the centre disc.
  for(const stamp of qa(root,'.phoneBack text')){
     const t=stamp.textContent;
@@ -12610,7 +12921,7 @@ function wirePhone(b){
   }
   b.watch(()=>attrs(root,{'data-zoom':d.z,'data-shots':d.count,'data-active-glass':d.reverse?'front':groups.find(v=>chosen(v[3]))?.[3]??1}))
  }
- if(b.view==='phoneback')return;
+ if(b.view==='phoneback'){d.replay=false;return}
  const pane=fx.scene[0],target=fx.focusBox[0],btn=fx.phoneShutter[0],blink=fx.captureVeil[0],stops=fx.zoomStop;
  const cx=[5.85,-4.76,-18.25,-60.155][k],cy=47*[.95,1.08,1.25,1.49][k]-(pro?16:0);
  const preview=svgEl(screen,'g',{class:'lastPicture','pointer-events':'none'});
@@ -12618,9 +12929,11 @@ function wirePhone(b){
  svgEl(thumb,'rect',{x:-14,y:-14,width:28,height:28,rx:ios?3:14,fill:'#f1f1ef',stroke:'#676969','stroke-width':1.2});
  svgEl(thumb,'path',{d:'M-12 4L-5 -5L0 0L4 -3L12 5M-7 8H6',stroke:'#5c5f5f','stroke-width':1.15,fill:'none'});
  svgEl(thumb,'circle',{cx:4,cy:-7,r:2.7,fill:'#696b6b'});
- const top=svgEl(preview,'text',{x:-104,y:-151,fill:'#535656','font-size':11.5,'font-family':'Arial','font-weight':600});
- b.hit(screen,'rect',[-118,-173,236,327,6],{key:'tapFocus',label:'点按取景对焦',wheel:s=>act.set(act.get()+s),
-  tap(e){if(d.replay){d.replay=false;return}const a=e?.clientX?xy(screen,e):{x:cx,y:cy};d.focus=[limit(a.x,-89,ios?75:89),limit(a.y,-140,93)];b.paint();
+ const top=svgEl(preview,'text',{x:-103,y:-148,fill:'#292c2b','font-size':14,'font-family':'Arial','font-weight':600});
+ b.hit(screen,'rect',[-118,-173,236,327,6],{key:'tapFocus',label:()=>d.replay?gearText('返回取景','Live view'):'点按取景对焦',wheel:s=>d.replay?phoneReview(b,s):act.set(act.get()+s),
+  canSwipe:()=>!!d.replay&&d.frames.length>1,
+  swipe(by){if(!this.canSwipe())return false;phoneReview(b,by);return true},
+  tap(e){if(d.replay){phoneReview(b);return}const a=e?.clientX?xy(screen,e):{x:cx,y:cy};d.focus=[limit(a.x,-89,ios?75:89),limit(a.y,-140,93)];b.paint();
     b.after('phoneFocus',1580,()=>{d.focus=null;b.paint()})}
  });
  if(k===0||k===2)b.hit(screen,'rect',[81,k===0?-19:-64,46,k===0?38:115,14],act);
@@ -12632,9 +12945,10 @@ function wirePhone(b){
  }
  b.hit(screen,'circle',[0,y,29],{key:'phoneShutter',label:'快门',down(){attrs(btn,{transform:'scale(.84)'})},tap:()=>phoneShot(b),cancel(){attrs(btn,{transform:'scale(1)'})}});
  b.hit(screen,'circle',[-side,y,21],{key:'phoneAlbum',label:'最近拍摄',tap:()=>phoneReview(b)});
- b.hit(screen,'circle',[side,y,23],{key:'flipCamera',label:'切换前后镜头',tap:()=>{d.reverse=!d.reverse;d.replay=false;d.focus=null;b.tell(d.reverse?'前置镜头　·　镜像预览':'后置镜头',900)}});
+ b.hit(screen,'circle',[side,y,23],{key:'flipCamera',label:'切换前后镜头',tap:()=>{if(d.reverse)d.z=d.rearZoom||1;else{d.rearZoom=d.z;d.z=1}
+   d.reverse=!d.reverse;d.replay=false;d.focus=null;b.tell(d.reverse?'前置镜头　·　镜像预览':'后置镜头',900)}});
  b.watch(()=>{
-  const view=d.replay?d.saved:d,z=view.z;
+  const view=d.replay?d.frames[d.pos]:d,z=view.z;
   const scale=phoneScale(z),mirror=view.reverse?-1:1;
   attrs(pane,{transform:'translate('+cx+' '+cy+') scale('+num(mirror*scale)+' '+num(scale)+') translate('+(-cx)+' '+(-cy)+')'});
   if(k===0||k===2){
@@ -12661,14 +12975,14 @@ function wirePhone(b){
   if(d.focus)attrs(target,{transform:'translate('+num(d.focus[0]-cx)+' '+num(d.focus[1]-cy)+') scale(.83)'});
   attrs(btn,{transform:'scale('+num(1-.18*d.pulse)+')'});
   blink.style.opacity=.77*d.pulse;preview.style.opacity=d.count?1:0;
-  word(top,d.replay?'▶   '+String(d.count).padStart(4,'0')+'     '+z+'×':'');
-  attrs(root,{'data-shots':d.count,'data-zoom':z,'data-play':d.replay?1:0})
+  word(top,d.replay?String(view.number).padStart(4,'0')+'   ·   '+z+'×':'');
+  attrs(root,{'data-shots':d.count,'data-zoom':z,'data-play':d.replay?1:0,'data-index':d.replay?d.pos+1:0,'data-facing':view.reverse?'front':'back'})
  })
 }
 
 function flashEv(d){return (d.ev<0?'−':'+')+Math.abs(d.ev/3).toFixed(1)}
 function flashLevel(d){
- const divisor=[128,64,32,16,8,4,2,1][limit(Math.round((d.ev+9)/2.6),0,7)];
+ const divisor=[128,64,32,16,8,4,2,1][d.manual];
  return d.mode?'1/'+divisor:flashEv(d)
 }
 function flashNow(b){
@@ -12711,11 +13025,16 @@ function wireFlash(b){
    }
    b.watch(()=>{rot(parts.tiltHead,d.tilt);rot(parts.angleIndex,d.tilt);attrs(live,{opacity:d.pulse});g.dataset.tilt=num(d.tilt)})
  }else{
-   const set=v=>{if(d.power)d.ev=limit(Math.round(v),-9,9);else b.tell('闪光灯已关闭')};
-   const dialAct={key:'powerDial',label:()=>d.mode?'手动输出':'TTL 闪光曝光补偿',value:()=>flashLevel(d)+(d.mode?'':' EV'),get:()=>d.ev,min:-9,max:9,set,px:10};
+   const amount=()=>d.mode?d.manual:d.ev;
+   const set=v=>{
+     if(!d.power)return b.tell('闪光灯已关闭');
+     if(d.mode)d.manual=limit(Math.round(v),0,7);
+     else d.ev=limit(Math.round(v),-9,9)
+   };
+   const dialAct={key:'powerDial',label:()=>d.mode?'手动输出':'TTL 闪光曝光补偿',value:()=>flashLevel(d)+(d.mode?'':' EV'),get:amount,min:()=>d.mode?0:-9,max:()=>d.mode?7:9,set,px:10};
    b.hit(g,'circle',[150,420,35],enableRotation(dialAct,g,150,420,13));
-   b.hit(g,'circle',[150,420,11],{key:'flashSet',label:'补偿归零',tap:()=>set(0)});
-   for(const sign of [-1,1])controlAt(b,g,150+65*sign,281,15,15,'comp'+sign,sign<0?'减小补偿':'增加补偿',()=>set(d.ev+sign));
+   b.hit(g,'circle',[150,420,11],{key:'flashSet',label:()=>d.mode?gearText('恢复 1/16 输出','Reset output to 1/16'):'补偿归零',tap:()=>set(d.mode?3:0)});
+   for(const sign of [-1,1])controlAt(b,g,150+65*sign,281,15,15,'comp'+sign,()=>d.mode?(sign<0?gearText('减小输出','Reduce output'):gearText('增加输出','Increase output')):(sign<0?'减小补偿':'增加补偿'),()=>set(amount()+sign));
    const fill=svgEl(g,'rect',{x:40,y:232,width:220,height:143,rx:5,fill:'#ecebea',opacity:0,'pointer-events':'none'});
    const led=svgEl(g,'circle',{cx:84,cy:404,r:12,fill:'#d9dbdb',stroke:'none',opacity:0});
    controlAt(b,g,84,404,17,17,'testFlash','试闪键',()=>flashNow(b));
@@ -12725,7 +13044,9 @@ function wireFlash(b){
    b.hit(g,'rect',[73,331,76,31],{key:'flashMode',label:'闪光模式',tap(){if(d.power)d.mode=1-d.mode}});
    b.hit(g,'rect',[151,331,76,31],{key:'flashZoom',label:'灯头变焦',get:()=>d.z,min:0,max:values.length-1,value:()=>values[d.z],set:v=>{if(d.power)d.z=limit(Math.round(v),0,values.length-1)}});
    b.watch(()=>{
-    rot(parts.powerDial,12*d.ev);word(parts.comp,flashLevel(d));attrs(parts.step,{width:num(70+7.77*d.ev)});shift(parts.evDot,7.77*d.ev);
+    const position=d.mode?(d.manual/7*18-9):d.ev;
+    rot(parts.powerDial,12*position);word(parts.comp,flashLevel(d));attrs(parts.step,{width:num(70+7.77*position)});shift(parts.evDot,7.77*position);
+    attrs(g,{'data-mode':d.mode?'M':'TTL','data-output':flashLevel(d),'data-zoom':values[d.z]});
     if(mode)word(mode,d.mode?'M':'TTL');if(zoom)word(zoom,values[d.z]);
     attrs(fill,{opacity:d.power?0:1});attrs(led,{opacity:d.pulse});g.dataset.ev=d.ev;g.dataset.power=d.power?'on':'off'
    })
@@ -12734,6 +13055,11 @@ function wireFlash(b){
 }
 function actionMode(b){
  const d=instrument(5);d.mode=1-d.mode;d.recording=false;d.stopped=false;d.timer=0;b.stop('record');b.paint();b.tell(d.mode?'照片模式':'录像模式',800)
+}
+function pauseClock(b){
+ const d=instrument(5);if(!d.recording)return;
+ d.timer=(performance.now()-d.since)/1000;
+ d.recording=false;d.stopped=true;b.stop('record');b.paint()
 }
 function recordClock(b){
  const d=instrument(5);if(!d.recording||!b.current)return;
@@ -12744,8 +13070,8 @@ function pressAction(b){
  if(d.mode){
   d.count++;b.tell('已拍下第 '+d.count+' 张',900)
  }else{
-  d.recording=!d.recording;d.stopped=!d.recording;
-  if(d.recording){d.since=performance.now();recordClock(b)}else b.stop('record')
+  if(d.recording)pauseClock(b);
+  else{d.recording=true;d.stopped=false;d.since=performance.now()-d.timer*1000;recordClock(b)}
  }
  b.motion('pressAction',250,t=>{d.pulse=Math.sin(t*Math.PI);b.paint()},()=>{d.pulse=0;b.paint()})
 }
@@ -12753,7 +13079,7 @@ function wireAction(b){
  const d=instrument(5),top=b.view==='top',fx=b.fx,inst=fx.instrument,g=b.svg;
  const t=qa(g,'text').find(n=>n.textContent.includes('1h55')),spec=qa(g,'text').find(n=>n.textContent.startsWith('4K'));
  d.pulse=0;
- const press={key:'actionShutter',label:()=>d.mode?'拍照':d.recording?'停止计时':'录制键',tap:()=>pressAction(b)};
+ const press={key:'actionShutter',label:()=>d.mode?'拍照':d.recording?gearText('暂停计时','Pause timer'):d.stopped?gearText('继续计时','Resume timer'):'录制键',tap:()=>pressAction(b)};
  const diaphragm={key:'actionIris',label:'调整光圈预览',get:()=>d.f,min:0,max:6,px:16,value:()=>'F'+[2,2.2,2.5,2.8,3.2,3.5,4][d.f],set(v){d.f=limit(Math.round(v),0,6)}};
  if(top){
   b.hit(g,'circle',[272,72,28],press);
@@ -12785,18 +13111,18 @@ function wireAction(b){
  }
  b.watch(()=>{
   const clock=two(Math.floor(d.timer/60))+':'+two(Math.floor(d.timer%60));
-  if(spec)word(spec,d.mode?'PHOTO  '+String(d.count).padStart(3,'0'):'4K60/RS+');
+  if(spec)word(spec,(d.mode?'PHOTO  '+String(d.count).padStart(3,'0'):'4K60/RS+')+'   '+diaphragm.value());
   if(top){
-   shift(inst.record,0,1.58*d.pulse);inst.rec.style.opacity=d.recording?1:0;inst.idle.style.opacity=d.recording?0:1;word(inst.clock,clock);
+   shift(inst.record,0,1.58*d.pulse);inst.rec.style.opacity=d.recording?1:d.stopped?.62:0;inst.idle.style.opacity=d.recording||d.stopped?0:1;word(inst.clock,clock);
    attrs(inst.skiff,{transform:'translate(198 288) scale('+(1+d.z*.29)+') translate('+(-198-Math.sin(d.timer*.7)*10)+' -288)'})
   }else{
-   if(t)word(t,d.mode?'['+d.count+']':d.recording?clock:'1h55m');
+   if(t)word(t,d.mode?'['+d.count+']':d.recording||d.stopped?clock:'1h55m');
    fx.recDot[0].style.opacity=d.recording?1:.34;
    for(const key of fx.bodyPress)shift(key,0,1.62*d.pulse);
    updatePupil(fx,2/[2,2.2,2.5,2.8,3.2,3.5,4][d.f],d.pulse);
    fx.screenBlink[0].style.opacity=(d.mode?.83:.17)*d.pulse
   }
-  attrs(g,{'data-recording':String(!!d.recording),'data-shots':d.count,'data-mode':d.mode?'still':'timer'})
+  attrs(g,{'data-recording':String(!!d.recording),'data-clock':clock,'data-aperture':diaphragm.value(),'data-shots':d.count,'data-mode':d.mode?'still':'timer'})
  });
  if(d.recording)recordClock(b)
 }
@@ -12820,18 +13146,23 @@ function wireDrone(b){
  }else{
    const rear=b.view==='back',x=rear?252:260,y=rear?161:five?273:229;
    const change=v=>{
-    if(!rear)d.lit=v;else d.fold=v;
+    if(!rear)d.lit=v;else{d.fold=v;if(v)stopForFold(b,d)}
     const from=d[rear?'propPos':'batteryPos']??0;
     b.motion('aircraft',rear?437:680,t=>{d[rear?'propPos':'batteryPos']=from+(Number(v)-from)*slow(t);b.paint()})
    };
    const base={key:rear?'propeller':'battery',label:rear?'收放桨叶':'查看电量',pressed:()=>rear?!!d.fold:!!d.lit,tap:()=>change(rear?!d.fold:!d.lit)};
-   if(rear){base.get=()=>d.propPos||0;base.min=0;base.max=1;base.stepBy=.2;base.continuous=true;base.value=()=>Math.round((d.propPos||0)*100)+'%';base.set=v=>{b.stop('aircraft');d.propPos=bound(v);d.fold=v>.5}};
+   if(rear){base.get=()=>d.propPos||0;base.min=0;base.max=1;base.stepBy=.2;base.continuous=true;base.value=()=>Math.round((d.propPos||0)*100)+'%';base.set=v=>{b.stop('aircraft');d.propPos=bound(v);d.fold=v>.5;if(v>0)stopForFold(b,d)}};
    b.hit(root,'ellipse',[x,y,rear?52:31,rear?50:17],base);
    b.watch(()=>{
     const pos=d[rear?'propPos':'batteryPos']||0;panelEffect(fx,pos*panelTime(b.k,+rear),b.k);
     root.dataset.level=num(pos)
    })
  }
+}
+function stopForFold(b,d){
+ if(!d.flight)return;
+ d.flight=false;
+ b.tell(gearText('已停桨','Motors stopped'),750)
 }
 function startFlight(b,fromGround){
  const state=instrument(b.k),duration=effectSpan(b.k);b.stop('float');
@@ -12850,7 +13181,8 @@ function startFlight(b,fromGround){
 }
 function toggleFlight(b){
  const d=instrument(b.k);
- d.flight=!d.flight;
+ b.stop('land');d.flight=!d.flight;
+ if(d.flight){d.fold=false;d.propPos=0}
  if(b.view!=='main')b.show('main');
  if(d.flight){b.tell('起飞',850);startFlight(b,true)}
  else{
@@ -12925,9 +13257,15 @@ html[lang=en] #folio .fhead button{white-space:nowrap}
  '暂时无法显示照片|Photo unavailable','暂时读不到作品列表|Gallery unavailable','重新加载这张照片|Reload photo','重新加载作品列表|Reload gallery','正在加载照片|Loading photo','，点此重试| — Retry',
  '点照明键|Tap light','肩屏照明键|LCD light','转动后拨轮，改变曝光补偿|Adjust exposure compensation','点后拨轮|Tap rear dial','切换 Av 与 M|Toggle Av / M','切换 Tv 与 Av|Toggle Tv / Av','点模式盘|Tap dial','转动摇杆外圈的速控转盘|Turn control dial','点摇杆外圈|Tap ring','打开或收起白平衡选择|Toggle white balance','点 WB 键|Tap WB','开始或停止录制示意|Toggle recording demo','点录制键|Tap record','逐格转动补偿拨轮|Adjust compensation','点拨轮或 ±|Tap dial or ±','降低示意补偿值|Decrease compensation','提高示意补偿值|Increase compensation','转动灯头，方向键逐档调节|Tilt head with arrow keys','拖灯头或点角度|Drag or tap angle','拖灯头或点转轴|Drag or tap pivot','度|degrees','查看电量灯|Battery level','点电源键|Tap power','演示桨叶开合|Fold or unfold blades','点桨毂|Tap hub','肩屏|LCD','后拨轮|Dial','模式盘|Mode','摇杆|Stick','按键|Key','面板|Panel','转轴|Pivot','机尾|Tail','螺钉|Screw','桨毂|Hub','放大| zoom'
  ].map(line=>line.split('|')));
- Object.assign(phrases,{"正面":"Front","机顶":"Top","机背":"Back","镜身":"Barrel","前镜片":"Front","后卡口":"Rear","拆下":"Detach","卸环":"Unfit","转接环":"Adapter","侧面":"Side","装镜头":"Fit lens","装机":"Mount","控制面板":"Controls","机尾":"Rear","桨根":"Hinges","全貌":"Overview","取景":"View","镜组":"Lenses","缩回":"Reset","观察角度":"Views","大图与短评":"Details","放大查看这件器材":"Enlarge this item","放大取景":"Enlarge finder","卡口细节":"Mount detail","放大屏幕":"LCD +","放大拨盘":"Enlarge dial","卡口触点":"Contacts","电池舱":"Battery","光圈细节":"Iris","局部放大":"Zoom","拨片细节":"Switches","云台细节":"Gimbal","取景界面":"Display","灯头细节":"Flash head","镜圈细节":"Front ring","脚架环":"Collar","换机":"Switch","换入":"In","换出":"Out","至今":"Present","重新绘制线稿":"Redraw sketch","重绘":"Redraw","日光":"Daylight","阴天":"Cloudy","钨丝灯":"Tungsten","湖上":"On the lake","请先开启相机":"Turn the camera on","收屏":"Fold","翻屏":"Flip","收起显示屏":"Fold in LCD","翻开显示屏":"Open LCD","装回镜头":"Fit lens","焦距":"Focal length","光圈":"Aperture","拖动镜环":"Turn ring","换景":"Scene","换取景画面":"Change scene","快门":"Shutter","开机":"Power","相机已关机":"Camera off","拨盘已锁定":"Dial locked","拍摄模式":"Mode","快门速度":"Shutter speed","曝光补偿":"Exposure comp.","自动对焦":"AF","白平衡":"White balance","驱动模式":"Drive","照片风格":"Picture Style","回看照片":"Playback","选择删除操作":"Choose erase action","删除":"Delete","取消":"Cancel","速控转盘":"Quick control dial","主拨盘":"Main dial","已开机":"Power on","已关机":"Power off","点按开机":"Power on","手动对焦":"MF","已合焦":"In focus","已取消拍摄":"Canceled","单拍":"Single","标准":"Standard","黑白":"Mono","自拍已取消":"Timer canceled","转接环上还没有镜头":"No lens on adapter","已拍下第":"Shot","先按回放键选择照片":"Press playback first","已删除这张试拍":"Shot deleted","未安装镜头":"No lens","取景屏":"Monitor","点按返回取景":"Return to live view","拍摄设置":"Shooting","速控":"Quick control","删除试拍":"Delete shot","拍摄信息":"Info","拍摄":"Shoot","再次按删除键确认":"Press erase again","确认":"OK","快门与光圈":"Shutter and aperture","感光度":"ISO","返回":"Back","请先装上镜头":"Fit a lens first","镜头处于手动对焦":"Manual focus","装上":"Attach","镜头释放按钮":"Lens release","切换对焦模式":"Change focus mode","对焦模式":"Focus mode","景深预览":"DOF preview","电源开关":"Power switch","锁定拨盘":"Lock dial","已锁定拨盘":"Dial locked","拨盘已解锁":"Dial unlocked","肩屏照明键":"LCD light","显示拍摄信息":"Show shooting info","菜单":"Menu","切换拍摄信息":"Toggle info","自动对焦模式":"AF mode","自动对焦操作":"AF operation","请将镜头切到":"Set lens to","自动对焦点选择":"AF points","自动对焦区域":"AF area","手动选点":"Manual point","自动选择":"Auto","单点自动对焦":"1-point AF","区域自动对焦":"Zone AF","整个区域":"Whole area","尚无试拍照片":"No photos","遮光罩":"Hood","卸镜":"Detach","卸下镜头":"Detach lens","拆镜头":"Detach lens","卸下转接环":"Detach adapter","对准卡口":"Line up","旋合锁定":"Lock","解锁镜头":"Unlock","释放卡口":"Release","配套镜头":"Lenses","配套机身":"Bodies","查看":"View","光学取景器":"Optical finder","电子取景器":"EVF","取景器":"Finder","请先装回镜头":"Fit lens first","回看":"Play","相册":"Album","回看试拍":"Playback","拍照":"Shoot","悬停":"Hover","起飞":"Fly","起飞或停桨":"Fly or stop","云台回中":"Center gimbal","按电源键查看电量":"Press power for battery","点桨毂收放桨叶":"Tap hub to fold blades","试闪":"Test","继续":"Resume","录制":"Record","操作快门":"Shutter","照片":"Photo","录像":"Video","切换拍摄模式":"Change mode","继续取景":"Resume view","手机变焦":"Zoom","超广角":"Ultra-wide","主摄":"Main","长焦":"Tele","点按取景对焦":"Tap to focus","广角":"Wide","最近拍摄":"Recent","切换前后镜头":"Switch camera","后置镜头":"Rear lenses","点灯头试闪":"Test flash","转到控制面板":"Show controls","灯头俯仰":"Tilt","拖动灯头":"Drag head","灯头":"Head","闪光灯已关闭":"Flash off","手动输出":"Manual power","补偿归零":"Reset EV","减小补偿":"Lower EV","增加补偿":"Raise EV","试闪键":"Test flash","电源":"Power","闪光模式":"Flash mode","灯头变焦":"Zoom","照片模式":"Photo","录像模式":"Video","停止计时":"Stop","录制键":"Record","调整光圈预览":"Preview aperture","快速切换":"Switch","取景倍率":"Zoom","切换拍照或录像":"Toggle photo or video","云台":"Gimbal","降落停桨":"Land","收放桨叶":"Fold","查看电量":"Battery","变焦环":"Zoom ring","变焦已锁定":"Zoom locked","光圈预览":"Aperture preview","对焦环":"Focus ring","解锁":"Unlock","变焦锁":"Zoom lock","焦距刻度":"Focal scale","变焦阻尼":"Zoom torque","使用手记":"Field notes","大图":"Details","回放":"Play","退出":"Exit","退出取景器":"Exit","机身":"Body","焦点":"AF point","配套":"Pair with","变焦":"Zoom","ISO 感光度":"ISO speed","2 秒自拍":"Timer 2s","大图与短评 · ":"Details · ","机背与侧键":"Back & sides","拆下遮光罩":"Remove hood","装遮光罩":"Fit hood","装上遮光罩":"Fit hood","关闭大图":"Close","卸下":"Remove","放大":"Enlarge","回到机背":"Exit finder","按 V 进出":"Press V to toggle","摄像头":"Camera","屏幕":"LCD","图像确认":"Review","图像确认时间":"Review time","屏幕亮度":"Brightness","网格线":"Grid","显示网格线":"Grid","单色":"Mono","自然":"Neutral","连拍":"Continuous","模式拨盘":"Mode dial","翻转屏幕":"Flip LCD","拍照后回看":"Review","翻转屏":"LCD","重播":"Replay","秒":"s","返回机背":"Back","拍摄菜单":"Shoot","返回取景":"Exit","快门按钮":"Shutter button","开关":"Switch","闪光灯":"Flash","镜头":"Lens","关闭":"Close","清除":"Clear","缩小":"Zoom out","拖动":"Drag","机身释放钮":"Mount release","对焦":"Focus","转动":"Turn","照片数量":"Image count","撤销":"Undo","减小":"Decrease","增大":"Increase","相机":"Camera","卡口":"Mount","快门键":"Shutter","释放镜头":"Release lens","收起":"Close","展开":"Open","合上":"Close","推拉变焦":"Push-pull zoom","松开脚架环":"Loosen collar","锁紧脚架环":"Lock collar","高速连拍＋":"High-speed continuous +","高速连拍":"High-speed continuous","低速连拍":"Low-speed continuous","转动变焦环":"Turn the zoom ring","转至 16 mm":"Extend to 16 mm","收起镜头":"Retract lens","镜头已收起":"Lens retracted","变焦阻力":"Zoom torque","脚架环锁紧旋钮":"Collar lock knob","脚架环锁":"Collar lock","对焦 / 控制":"Focus / Control"});
- const matcher=new RegExp(Object.keys(phrases).sort((a,b)=>b.length-a.length).join('|'),'g');
- const translate=s=>s.replace(matcher,x=>phrases[x]).replace(/(\d) -inch/g,'$1-inch');
+ Object.assign(phrases,{"正面":"Front","机顶":"Top","机背":"Back","镜身":"Barrel","前镜片":"Front","后卡口":"Rear","拆下":"Detach","卸环":"Unfit","转接环":"Adapter","侧面":"Side","装镜头":"Fit lens","装机":"Mount","控制面板":"Controls","机尾":"Rear","桨根":"Hinges","全貌":"Overview","取景":"View","镜组":"Lenses","缩回":"Reset","观察角度":"Views","大图与短评":"Details","放大查看这件器材":"Enlarge this item","放大取景":"Enlarge finder","卡口细节":"Mount detail","放大屏幕":"LCD +","放大拨盘":"Enlarge dial","卡口触点":"Contacts","电池舱":"Battery","光圈细节":"Iris","局部放大":"Zoom","拨片细节":"Switches","云台细节":"Gimbal","取景界面":"Display","灯头细节":"Flash head","镜圈细节":"Front ring","脚架环":"Collar","换机":"Switch","换入":"In","换出":"Out","至今":"Present","重新绘制线稿":"Redraw sketch","重绘":"Redraw","日光":"Daylight","阴天":"Cloudy","钨丝灯":"Tungsten","湖上":"On the lake","请先开启相机":"Power on first","收屏":"Fold","翻屏":"Flip","收起显示屏":"Fold in LCD","翻开显示屏":"Open LCD","装回镜头":"Fit lens","焦距":"Focal length","光圈":"Aperture","拖动镜环":"Drag to adjust","换景":"Scene","换取景画面":"Change scene","快门":"Shutter","开机":"Power on","相机已关机":"Camera off","拨盘已锁定":"Dial locked","拍摄模式":"Mode","快门速度":"Shutter speed","曝光补偿":"Exposure comp.","自动对焦":"AF","白平衡":"White balance","驱动模式":"Drive mode","照片风格":"Picture Style","回看照片":"Playback","选择删除操作":"Delete selection","删除":"Delete","取消":"Cancel","速控转盘":"Quick control dial","主拨盘":"Main dial","已开机":"Power on","已关机":"Power off","点按开机":"Power on","手动对焦":"MF","已合焦":"In focus","已取消拍摄":"Shot cancelled","单拍":"Single","标准":"Standard","黑白":"Mono","自拍已取消":"Timer cancelled","转接环上还没有镜头":"No lens on adapter","已拍下第":"Shot","先按回放键选择照片":"Press playback first","已删除这张试拍":"Shot deleted","未安装镜头":"No lens","取景屏":"Monitor","点按返回取景":"Tap to return","拍摄设置":"Shooting","速控":"Quick control","删除试拍":"Delete shot","拍摄信息":"Info","拍摄":"Shoot","再次按删除键确认":"Press delete again","确认":"OK","快门与光圈":"Shutter and aperture","感光度":"ISO","返回":"Back","请先装上镜头":"Fit a lens first","镜头处于手动对焦":"Manual focus","装上":"Attach","镜头释放按钮":"Lens release","切换对焦模式":"Change focus mode","对焦模式":"Focus mode","景深预览":"DOF preview","电源开关":"Power switch","锁定拨盘":"Lock dial","已锁定拨盘":"Dials locked","拨盘已解锁":"Dials unlocked","肩屏照明键":"LCD light","显示拍摄信息":"Show shooting info","菜单":"Menu","切换拍摄信息":"Toggle info","自动对焦模式":"AF mode","自动对焦操作":"AF operation","请将镜头切到":"Set lens to","自动对焦点选择":"AF points","自动对焦区域":"AF area","手动选点":"Manual","自动选择":"Automatic","单点自动对焦":"1-point AF","区域自动对焦":"Zone AF","整个区域":"Whole area","尚无试拍照片":"No photos","遮光罩":"Hood","卸镜":"Detach","卸下镜头":"Detach lens","拆镜头":"Detach lens","卸下转接环":"Detach adapter","对准卡口":"Line up","旋合锁定":"Lock","解锁镜头":"Unlock","释放卡口":"Release","配套镜头":"Lenses","配套机身":"Bodies","查看":"View","光学取景器":"Optical finder","电子取景器":"EVF","取景器":"Finder","请先装回镜头":"Fit lens first","回看":"Play","相册":"Album","回看试拍":"Playback","拍照":"Shoot","悬停":"Hover","起飞":"Fly","起飞或停桨":"Fly or stop","云台回中":"Center gimbal","按电源键查看电量":"Press power for battery","点桨毂收放桨叶":"Tap hub to fold blades","试闪":"Test flash","继续":"Resume","录制":"Record","操作快门":"Shutter","照片":"Photo","录像":"Video","切换拍摄模式":"Change mode","继续取景":"Resume view","手机变焦":"Zoom","超广角":"Ultra-wide","主摄":"Main","长焦":"Tele","点按取景对焦":"Tap to focus","广角":"Wide","最近拍摄":"Recent","切换前后镜头":"Switch camera","后置镜头":"Rear camera","点灯头试闪":"Test flash","转到控制面板":"Show controls","灯头俯仰":"Tilt","拖动灯头":"Drag head","灯头":"Head","闪光灯已关闭":"Flash off","手动输出":"Manual power","补偿归零":"Reset EV","减小补偿":"Lower EV","增加补偿":"Raise EV","试闪键":"Test flash","电源":"Power","闪光模式":"Flash mode","灯头变焦":"Zoom","照片模式":"Photo","录像模式":"Video","停止计时":"Stop","录制键":"Record","调整光圈预览":"Preview aperture","快速切换":"Switch","取景倍率":"Zoom","切换拍照或录像":"Toggle photo or video","云台":"Gimbal","降落停桨":"Land","收放桨叶":"Fold","查看电量":"Battery","变焦环":"Zoom ring","变焦已锁定":"Zoom locked","光圈预览":"Iris preview","对焦环":"Focus ring","解锁":"Unlock","变焦锁":"Zoom lock","焦距刻度":"Focal scale","变焦阻尼":"Zoom torque","使用手记":"Field notes","大图":"Details","回放":"Play","退出":"Exit","退出取景器":"Exit","机身":"Body","焦点":"AF point","配套":"Pair with","变焦":"Zoom","ISO 感光度":"ISO speed","2 秒自拍":"2 s timer","大图与短评 · ":"Details · ","机背与侧键":"Back & sides","拆下遮光罩":"Remove hood","装遮光罩":"Fit hood","装上遮光罩":"Fit hood","关闭大图":"Close","卸下":"Remove","放大":"Enlarge","回到机背":"Exit finder","按 V 进出":"Press V to toggle","摄像头":"Camera","屏幕":"LCD","图像确认":"Review","图像确认时间":"Image review","屏幕亮度":"Brightness","网格线":"Grid","显示网格线":"Grid","单色":"Mono","自然":"Neutral","连拍":"Continuous","模式拨盘":"Mode dial","翻转屏幕":"Flip LCD","拍照后回看":"Review","翻转屏":"LCD","重播":"Replay","秒":"s","返回机背":"Back","拍摄菜单":"Shoot","返回取景":"Exit","快门按钮":"Shutter button","开关":"Switch","闪光灯":"Flash","镜头":"Lens","关闭":"Off","清除":"Clear","缩小":"Zoom out","拖动":"Drag","机身释放钮":"Mount release","对焦":"Focus","转动":"Turn","照片数量":"Image count","撤销":"Undo","减小":"Decrease","增大":"Increase","相机":"Camera","卡口":"Mount","快门键":"Shutter","释放镜头":"Release lens","收起":"Close","展开":"Open","合上":"Close","推拉变焦":"Push-pull zoom","松开脚架环":"Loosen collar","锁紧脚架环":"Lock collar","高速连拍＋":"High +","高速连拍":"High","低速连拍":"Low","转动变焦环":"Turn the zoom ring","转至 16 mm":"Extend to 16 mm","收起镜头":"Retract lens","镜头已收起":"Lens retracted","变焦阻力":"Zoom torque","脚架环锁紧旋钮":"Collar lock knob","脚架环锁":"Collar lock","对焦 / 控制":"Focus / Control","多功能键 · ISO":"Multi-function button · ISO","显示信息或网格":"Display information or grid","回放试拍":"Review shots","删除当前试拍":"Delete current shot","移动对焦点":"Move AF point","锁定当前曝光":"Lock exposure","切换自动对焦区域":"Change AF area","为试拍标星":"Rate shot","按下镜头释放按钮":"Release lens","控制环 · 光圈":"Control ring · Aperture","装到 ":"Mount on ","后组光圈预览":"Rear aperture preview","点后卡口装机":"Tap rear mount to attach","收放后桨":"Fold rear propellers","TTL 闪光曝光补偿":"TTL flash exposure compensation","上键":"Up","下键":"Down","左键":"Left","右键":"Right","向上":"Up","向下":"Down","只卸镜头 · 保留转接环":"Detach lens and keep adapter","实时显示 / 拍摄参数":"Live View / Settings","后置超广角":"Rear ultra-wide","后置主摄":"Rear main camera","后置长焦":"Rear telephoto"," 倍":"×","进入电子取景器":"Open EVF","进入光学取景器":"Open optical finder","退出光学取景":"Exit OVF","退出电子取景":"Exit EVF","切换信息或主设置页":"Cycle information or menu groups","选择菜单项目":"Select a menu item","上一项":"Previous","下一项":"Next","返回上一级":"Back one level","，点画面选焦点，按快门拍照":" · Tap to focus, press shutter to shoot","接回镜头":"Reattach lens","接回 ":"Reattach ","镜头已拆下　·　转接环留在机身上":"Lens removed · Adapter still mounted","预览当前光圈的景深":"Preview depth of field","菜单项目":"Menu item","菜单页":"Menu page","删除这张试拍？":"Delete this shot?","还没有照片，按快门试拍":"No shots yet. Press the shutter.","可点卡口或下方镜头名装机":"Select the mount or a lens below","轻点手机上的快门试拍":"Tap the phone shutter to shoot","QS 快速切换":"Quick switch","拖动云台 · 按下回中":"Drag gimbal · Tap to center","对焦环 · 近至远":"Focus ring · Near to far","已收至 24 mm 并锁定":"Zoom locked at 24 mm","拍摄设置已恢复，试拍照片已保留":"Settings reset · Shots kept","请先回放试拍":"Open playback first","请将镜头切到 AF":"Switch lens to AF","未装镜头":"No lens","装镜试拍":"Fit & shoot","镜头已收回，请转动变焦环至 16 mm":"Turn zoom ring to 16 mm","请选择镜头":"Select a lens","查看组合":"View kit","请选择":"Select","保留试拍照片":"Keep photos","选中　":"Selected  ","当前　":"Current  ","拍摄 1":"Shooting 1","拍摄 2":"Shooting 2","SET　执行选中操作":"SET   Apply","SET  确认":"SET  OK","SET   确认":"SET   OK","SET  选择":"SET  Select","MENU  取消":"MENU  Cancel","MENU  返回":"MENU  Back","◀   ▶    选择":"◀   ▶    Select","SET   返回":"SET   Back","还原":"Reset","快门模式":"Shutter mode","机械":"Mechanical","电子前帘":"1st curtain","电子":"Electronic","持续显示":"Hold","显示网格":"Grid","回放图像":"Playback","标星／取消标星":"Toggle rating","删除图像":"Erase image","设置":"Setup","液晶屏亮度":"LCD brightness","拍摄信息显示":"Shooting info","仅图像":"Image only","基本信息":"Basic","详细信息":"Detailed","清除相机设置":"Reset camera","恢复初始设置":"Reset settings","已标星":"Starred","已取消标星":"Unstarred","2 秒":"2 s","4 秒":"4 s","拨动选择，按下确认":"Move to select · Press to confirm","摇杆 · 拖动选焦点":"Joystick · Drag to focus","选项目，SET 确认，MENU 返回":"Select · SET to confirm · MENU to go back","点选参数，滚轮调节":"Select a setting and scroll","点选项目，SET 确认":"Select an item · SET to confirm","回看 · 点按返回":"Playback · Tap to close","点按对焦，拖动画面":"Tap to focus · Drag to reframe","已解除曝光锁定":"Exposure unlocked","自动曝光已锁定":"Exposure locked","试拍 ":"Shot ","试拍":"Shot","相机菜单":"Camera menu","上一张":"Previous shot","下一张":"Next shot","前置镜头　·　镜像预览":"Front camera · Mirrored","后置":"Rear ","前置":"Front "," · 点取景框返回":" · Tap to return","请将镜头设为拍摄位置":"Extend lens to shoot","机背操作":"Rear controls","快门释放":"Shutter release","按下快门":"Press shutter","快门已释放":"Shutter released","驱动":"Drive","自拍":"Self-timer","按住或拖动":"Hold or drag","拖动或滚轮":"Drag or scroll","注意":"Note","已装好":"Mounted","点后卡口":"Tap rear mount to ","按快门拍照":"Press shutter to shoot","，":" · ","退出光学取景器":"Exit optical finder","退出电子取景器":"Exit EVF","缩回屏幕":"LCD −","选择":"Select","按下确认":"Press to confirm","隐藏":"Hide","已取消自拍":"Timer cancelled","已拍摄":"Captured","SET  删除":"SET  Delete","移到删除后按 SET":"Select Delete, then SET","控件":"Control"});
+ const escapeKey=s=>s.replace(/[.*+?^{}$()|[\]\\]/g,'\\$&');
+ const matcher=new RegExp(Object.keys(phrases).sort((a,b)=>b.length-a.length).map(escapeKey).join('|'),'g');
+ const translate=s=>s
+   .replace(/已拍下第\s*(\d+)\s*张/g,'Shot $1')
+   .replace(/第\s*(\d+)\s*张\s*·\s*点取景框返回/g,'Shot $1 · Tap view to return')
+   .replace(/自拍\s*(\d+)\s*秒\s*·\s*再按快门取消/g,'Timer $1 s · Press shutter to cancel')
+   .replace(/(\d+)\s*张/g,'$1 shots')
+   .replace(matcher,x=>phrases[x]).replace(/(\d) -inch/g,'$1-inch');
  function localize(n){
   if(n.nodeType===3){
    if(n.parentElement?.closest('svg text,svg tspan'))return;
@@ -12944,6 +13282,7 @@ html[lang=en] #folio .fhead button{white-space:nowrap}
    if(s&&/[一-龥]/.test(s)){const t=translate(s);if(t!==s)n.setAttribute(name,t)}
   }
  }
+ if(window.GearLab)window.GearLab.english=translate;
  localize(document.body);
  new MutationObserver(records=>{
   for(const r of records){
@@ -12969,11 +13308,18 @@ html[data-theme=dark] :is(#lookbook,#folio) .cameraLCD .cameraLCD{filter:none}
  #lookbook #rail :is(button,#repeatArt,#earlier,#later){height:38px;max-height:38px;min-height:38px}
 }
 @media(min-width:550px) and (max-width:750px) and (max-height:510px){
- html[lang=en] #roll .benchTools .openStudy::before{content:"View"}
+ html[lang=en] #roll .benchTools .openStudy::before{content:"Detail"}
  html[lang=en] #roll .benchTools .monitorKeys{gap:0 2px}
  html[lang=en] #roll .benchTools .monitorKey{min-width:19px;letter-spacing:0}
 }
 html[lang=en] #roll .benchTools .monitorKey{white-space:nowrap}
+@media(min-width:550px) and (max-width:730px) and (max-height:510px){
+ html[lang=en] #roll .spread .benchTools .lookAngles button{font-size:10.8px;padding-inline:0;letter-spacing:0}
+ html[lang=en] #roll .spread .benchTools .meterLine button{font-size:11px;letter-spacing:0}
+ html[lang=en] #roll .spread .benchTools .meterLine button.shotKey{font-size:0}
+ html[lang=en] #roll .spread .benchTools .monitorKeys .monitorKey{font-size:10.8px}
+ html[lang=en] #roll .spread .benchTools .openStudy{padding-inline:0}
+}
 @media(max-width:490px){
  html[lang=en] #roll .benchTools .meterLine,html[lang=en] #folio .fbar #detailTools .meterLine{
     gap:0 clamp(4px,1.6vw,8px);font:12px/1.3 Arial,sans-serif;font-variant-numeric:tabular-nums;justify-content:space-between

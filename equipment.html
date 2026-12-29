@@ -12031,7 +12031,11 @@ function leaveAdapter(b,instant=false){
  b.closeDrive?.();R.parked=true;R.exchange=true;R.fromLens=null;R.next=null;
  c.attached=false;c.ringOnly=true;c.play=-1;c.half=false;c.focused=false;
  b.hood?.settle();
- for(const el of [R.barrel,R.nose,R.heel,R.index])attrs(el,{display:'none','aria-hidden':'true'});
+ for(const el of [R.barrel,R.nose,R.heel,R.index]){
+  attrs(el,{display:'none',visibility:'hidden','aria-hidden':'true'});
+  // WebKit may keep SVG descendants of a hidden lens in sequential focus order.
+  for(const control of qa(el,'[tabindex]'))attrs(control,{tabindex:-1})
+ }
  attrs(R.obscured,{opacity:0});attrs(R.frontContact,{opacity:0});
  attrs(R.displayTouch,{tabindex:-1,'pointer-events':'none'});R.displayTouch.style.pointerEvents='none';
  attrs(q(R.adapter,'.socketFace'),{opacity:1});

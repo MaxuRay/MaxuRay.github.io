@@ -1,12 +1,18 @@
 (() => {
   'use strict';
   const { $, $$, pick, icon, go, show, routes, quiet, setLabel, htmlEsc:esc }=Maxr;
-  const apps=window.MAXR_APPS;
+  const approved=["rayport", "rayorder", "raydisk", "rayguard", "raycore"];
+  const apps=approved.map(id=>window.MAXR_APPS.find(a=>a.id===id)).filter(Boolean);
+  if(!apps.length)return;
   const scene=$('.showcase'),visual=$('#visual'),details=$('#app-dialog'),list=$('#app-list');
   const image=app=>'<img alt="" width="256" height="256" draggable="false" src="./assets/apps/'+app.id+'.webp">';
   const name=app=>pick(app.cn+' '+app.name,app.name);
   let selected=0, group=0, dragged=false, origin=null;
-  function inspect(i){go(apps[i].id)}
+  function summary(pair){
+  return pick(false,true)&&pair[0]===pair[1]?'<small>Chinese original</small> · <span lang="zh-CN">'+esc(pair[0])+'</span>':esc(pick(...pair));
+ }
+ let openedBy=null,activeDetails=null;
+ function inspect(i,source){openedBy=source;go(apps[i].id)}
   function choose(i,animate=true){
     selected=(i+apps.length)%apps.length;
     const a=apps[selected];
@@ -17,7 +23,7 @@
     $('#product-number').textContent='0'+(selected+1)+' / 0'+apps.length;
     $$('.piece',visual).forEach((el,n)=>{
       const place=(n-selected+apps.length)%apps.length;
-      el.dataset.slot=place;
+      el.dataset.slot=place;el.tabIndex=place?-1:0;
       el.setAttribute('aria-pressed',String(!place));
       setLabel(el,(place?pick('切换到','Show '):pick('查看软件详情，','View details for '))+name(apps[n]));
     });
@@ -25,14 +31,15 @@
   }
   for(const [i,a] of apps.entries()){
     const el=document.createElement('button');el.className='piece';el.innerHTML=image(a);
-    el.onclick=()=>{if(!dragged)(selected===i?inspect(i):choose(i))};
+    el.onclick=e=>{if(!dragged||!e.detail)(selected===i?inspect(i,el):choose(i))};
     visual.append(el);
   }
   $('#previous').onclick=()=>choose(selected-1);
   $('#following').onclick=()=>choose(selected+1);
-  $('#details').onclick=()=>inspect(selected);
+  $('#details').onclick=e=>inspect(selected,e.currentTarget);
   scene.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(selected+(e.key==='ArrowRight'?1:-1))}
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(selected+(e.key==='ArrowRight'?1:-1));if(e.target.closest('.piece'))visual.children[selected].focus({preventScroll:true})}
   });
   visual.addEventListener('pointerdown',e=>{dragged=false;origin=[e.clientX,e.clientY]});
   visual.addEventListener('pointercancel',()=>origin=null);
@@ -53,23 +60,111 @@
     apps.forEach((a,i)=>{
       const b=document.createElement('button');
       b.className='entry';b.dataset.app=a.id;
-      b.innerHTML=image(a)+'<span class="entry-copy"><span class="entry-heading"><b>'+esc(name(a))+'</b><small>v'+esc(a.ver)+'</small></span><span class="entry-desc">'+esc(pick(...a.desc))+'</span></span>'+icon('ne');
-      b.onclick=()=>inspect(i);list.append(b);
+      b.innerHTML=image(a)+'<span class="entry-copy"><span class="entry-heading"><b>'+esc(name(a))+'</b><small>'+pick('维护中','Maintained')+'</small></span><span class="entry-desc">'+esc(pick(...a.desc))+'</span></span>'+icon('ne');
+      b.onclick=()=>inspect(i,b);list.append(b);
     });
     filter();
   }
+  const tasks={
+    rayorder:[['把照片从源目录单向备份到目标盘','Make a one-way backup of a photo folder'],['总览 → 同步','Overview → Sync'],['写入目标目录，可能覆盖同名文件。执行前核对方向和范围。','Writes to the destination and may replace matching files. Check the direction and scope first.']],
+    raydisk:[['拔盘前核对设备并排查占用','Check a drive and find what is using it before unplugging'],['磁盘工作台 → 安全弹出','Drive workspace → Safely eject'],['确认后请求系统卸载该盘。等到成功提示再拔盘。','Confirmation requests a system eject. Wait for success before unplugging.']],
+    rayport:[['查看电脑状态并打开常用工具','Check system status and launch a tool'],['桌面面板 → 服务','Desktop panel → Services'],['布局保存在本机。打开备份或弹盘工具后，仍需在工具中确认。','Layout is saved locally. Backup and eject require confirmation in the opened tool.']],
+    rayguard:[['查看外设记录，整理本地文件','Review device history and organize local files'],['空间整理 → 归档','Storage → Archive'],['查询只读取记录。确认归档会移动文件，清理可能删除文件。','Viewing records is read-only. Archiving moves files and cleanup may delete them.']],
+    raycore:[['查找一次改名和对应的版本记录','Trace a product rename to its release'],['开发历史 → 名称变换','Development history → Names'],['查阅不会改写历史。每月恢复演练在本机生成独立副本和报告。','Browsing leaves history intact. Monthly recovery writes local copies and reports.']]
+  };
+  function brief(id){
+    const [task,place,impact]=tasks[id];
+    return '<section class="task-brief"><h3>'+pick(...task)+'</h3><p>'+pick(...place)+'</p><p>'+pick(...impact)+'</p><strong>'+pick('仅供自用 · 暂无公开下载','Personal use · No public download')+'</strong></section>';
+  }
+  function showProduct(id){
+    const changed=details.dataset.product!==id;
+    details.dataset.product=id;
+    show(details);
+    if(changed){
+      details.scrollTop=0;
+      const close=details.querySelector('[data-close]');
+      if(close)close.focus({preventScroll:true});
+    }
+  }
   routes.push(hash=>{
+    if(hash.toLowerCase()==='oneray'){
+      activeDetails='oneray';openedBy=$('#portal-history');
+      document.title=pick('OneRay 睿 · 桌面门户历史 | Maxr','OneRay · Desktop portal archive | Maxr');
+      $('#app-content').innerHTML='<div class="product-head">'+image({id:'oneray'})+'<div><h2 id="product-title">'+pick('OneRay 睿 · 桌面门户','OneRay · Desktop portal')+'</h2><p>'+pick('已冻结 · 保留历史','Frozen · Archive')+'</p></div></div><p>'+pick('桌面门户曾集中提供软件入口和版本记录。现在可直接打开五款独立工具，家族沿革由睿核保存。','The portal brought app shortcuts and release notes together. The five tools now work independently. RayCore keeps the family history.')+'</p>';
+      showProduct('oneray');return true;
+    }
     const app=apps.find(a=>a.id===hash.toLowerCase());
+    if(app){activeDetails=app.id;choose(apps.indexOf(app),false);}
     if(!app)return false;
-    const notes=app.changes.map(note=>'<li><time datetime="'+note.date+'">'+note.date+'</time><span>'+esc(pick(...note.summary))+'</span></li>').join('');
+    const notes=app.changes.map(note=>'<li><time datetime="'+note.date+'">'+note.date+'</time><span>'+summary(note.summary)+'</span></li>').join('');
     const info=app.features.map(([title,body,en,detail])=>'<div><dt>'+esc(pick(title,en))+'</dt><dd>'+esc(pick(body,detail))+'</dd></div>').join('');
     const credit=app.id==='rayport'?$('.credit').outerHTML:'';
-    $('#app-content').innerHTML='<div class="product-head">'+image(app)+'<div><h2 id="product-title">'+esc(name(app))+'</h2><p>'+esc(pick(...app.tag))+'　/　Windows　v'+esc(app.ver)+'</p></div></div>'+
-      '<dl class="functions">'+info+'</dl>'+credit+'<h3>'+pick('近期更新','Recent development')+'</h3><ol class="notes">'+notes+'</ol>';
-    show(details);document.title=name(app)+' | Maxr';
+    $('#app-content').innerHTML='<div class="product-head">'+image(app)+'<div><h2 id="product-title">'+esc(name(app))+'</h2><p>'+esc(pick(...app.tag))+'　/　Windows　'+pick('维护中','Maintained')+'</p></div></div>'+
+      brief(app.id)+'<dl class="functions">'+info+'</dl>'+credit+(notes?'<h3>'+pick('精选开发记录','Selected milestones')+'</h3><ol class="notes">'+notes+'</ol>':'');
+    showProduct(app.id);document.title=name(app)+' | Maxr';
     return true;
   });
-  details.addEventListener('close',()=>{if(details.open)return;document.title=pick('软件与程序设计 | Maxr','Software | Maxr')});
+  details.addEventListener('close',()=>{
+    if(details.open)return;
+    document.title=pick('软件与程序设计 | Maxr','Software | Maxr');
+    const appId=activeDetails,source=openedBy;
+    activeDetails=openedBy=null;
+    if(!appId||$('dialog[open]'))return;
+    const target=source?.isConnected&&source.getClientRects().length?source:$('.piece[tabindex="0"]',visual);
+    if(!target)return;
+    target.focus({preventScroll:true});
+    const rect=target.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>innerHeight||rect.left<0||rect.right>innerWidth)
+      target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  });
+  const milestones=apps.flatMap(a=>a.changes.map(c=>({...c,app:a}))).sort((a,b)=>b.date.localeCompare(a.date));
+  const picks=$('#highlights'),feed=$('#highlight-list'),byYear=$('#highlight-year'),byApp=$('#highlight-app');
+  const more=$('#more-highlights'),less=$('#less-highlights'),shown=$('#highlight-count');
+  const pageSize=8;
+  let limit=pageSize;
+  function filters(){
+    const year=byYear.value,id=byApp.value;
+    byYear.replaceChildren(new Option(pick('全部年份','All years'),''));
+    byApp.replaceChildren(new Option(pick('全部产品','All products'),''));
+    for(const y of new Set(milestones.map(item=>item.date.slice(0,4))))byYear.add(new Option(y,y));
+    for(const app of apps)if(app.changes.length)byApp.add(new Option(name(app),app.id));
+    byYear.value=year;byApp.value=id;
+    byYear.setAttribute('aria-label',pick('按年份筛选','Filter by year'));
+    byApp.setAttribute('aria-label',pick('按产品筛选','Filter by product'));
+    less.textContent=pick('收起','Show fewer');
+  }
+  function renderMilestones(start=0){
+    const items=milestones.filter(item=>(!byYear.value||item.date.startsWith(byYear.value))&&(!byApp.value||item.app.id===byApp.value));
+    const count=Math.min(limit,items.length),left=items.length-count;
+    if(!start)feed.replaceChildren();
+    const fragment=document.createDocumentFragment();
+    for(const item of items.slice(start,count)){
+      const li=document.createElement('li');li.className='from-core';li.tabIndex=-1;
+      li.innerHTML='<time datetime="'+esc(item.date)+'">'+esc(item.date)+'</time><h3>'+esc(name(item.app))+'</h3><p>'+summary(item.summary)+'</p>';
+      fragment.append(li);
+    }
+    feed.append(fragment);
+    const total=milestones.length;
+    shown.textContent=items.length===total?pick('显示 '+count+' / '+total+' 条','Showing '+count+' of '+total):items.length?pick('显示 '+count+' / '+items.length+' 条，共 '+total+' 条','Showing '+count+' of '+items.length+' · '+total+' total'):
+      pick('没有符合条件的精选，请调整筛选。','No matches. Try a different year or product.');
+    more.hidden=left===0;less.hidden=count<=pageSize;
+    const step=Math.min(left,pageSize);
+    more.textContent=pick('再看 '+step+' 条','Show '+step+' more');
+    if(start&&feed.children[start]){
+      const target=feed.children[start];target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  if(milestones.length){
+    picks.hidden=false;
+    byApp.onchange=byYear.onchange=()=>{limit=pageSize;renderMilestones()};
+    more.onclick=()=>{const start=feed.children.length;limit=start+pageSize;renderMilestones(start)};
+    less.onclick=()=>{limit=pageSize;renderMilestones();byYear.focus({preventScroll:true});picks.scrollIntoView({block:'start',behavior:'instant'})};
+    document.addEventListener('maxr:language',()=>{filters();renderMilestones()});
+    filters();renderMilestones();
+  }
+
+
   const glass=$('#refraction');
   glass.oninput=()=>$('#material-track').style.setProperty('--cursor',glass.value+'%');
   glass.oninput();

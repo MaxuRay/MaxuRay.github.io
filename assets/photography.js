@@ -15,11 +15,11 @@
   const title=item=>pick(...item.title)||item.title[0];
   const description=item=>pick(...item.alt)||title(item);
   const topic=item=>pick(...(topics[item.category]||topics.other));
-  const src=(item,small=true)=>'./assets/photos/'+item.id+(small?'-sm':'')+'.webp';
+  const src=(item,small=true)=>!small&&item.id===MAXR_GALLERY.cover?'./assets/portrait.webp':'./assets/photos/'+item.id+(small?'-sm':'')+'.webp';
   const loop=(i,n)=>(i+n)%n;
   const format=n=>String(n).padStart(2,'0');
   const picture=(item,lazy=true)=>'<img width="'+item.width+'" height="'+item.height+'" alt="'+esc(description(item))+'" src="'+src(item)+'" '+(lazy?'loading="lazy" ':'')+'decoding="async" draggable="false">';
-  const reel=$('#reel'), album=$('#album'), viewer=$('#viewer'), large=$('#large'), stage=$('#stage'), strip=$('#strip');
+  const reel=$('#reel'), album=$('#album'), viewer=$('#viewer'), stage=$('#stage'), strip=$('#strip');
   let feature=0, category='all', view='grid', shown=items.slice(), active=null, scope=[];
   try{if(localStorage.maxrView==='list')view='list'}catch{}
 
@@ -99,7 +99,7 @@
     const host=$('#topics');host.replaceChildren();
     for(const id of available){
       const b=document.createElement('button');b.dataset.key=id;b.textContent=pick(...topics[id]);
-      b.onclick=()=>{category=id;renderAlbum()};
+      b.onclick=()=>{category=id;lastPhoto='';renderAlbum()};
       host.append(b);
     }
   }
@@ -164,6 +164,7 @@
   const pointers=new Map();
   let zoom=1,panX=0,panY=0,origin=null,pinch=null,swiped=false;
   function transform(scale,x=0,y=0){
+    if(!photoReady)scale=1;
     zoom=Math.max(1,Math.min(4,scale));
     const maxX=Math.max(0,(large.offsetWidth*zoom-stage.clientWidth)/2);
     const maxY=Math.max(0,(large.offsetHeight*zoom-stage.clientHeight)/2);
@@ -178,19 +179,57 @@
     }
   }
   function toggleZoom(x=0,y=0){if(zoom>1)transform(1);else transform(2.25,-x*1.25,-y*1.25)}
+  let large=$('#large');
+  let opener=null;
+  let loadId=0,photoReady=false;
+  const notice=document.createElement('div'),feedback=document.createElement('span'),retry=document.createElement('button');
+  notice.className='photo-notice';notice.hidden=true;
+  feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+  retry.type='button';retry.id='retry-photo';
+  notice.append(feedback,retry);stage.after(notice);
+  function loadPhoto(item){
+    const id=++loadId,image=new Image(),zoomBtn=$('#zoom');
+    const current=()=>id===loadId&&viewer.open&&active===item;
+    photoReady=false;zoomBtn.disabled=true;
+    pointers.clear();origin=pinch=null;transform(1);
+    large.alt=description(item);large.width=item.width;large.height=item.height;
+    large.hidden=false;large.src=src(item);stage.classList.add('preview-only');
+    large.onerror=()=>{if(current()&&!photoReady)large.hidden=true};
+    const wasRetry=document.activeElement===retry;
+    retry.textContent=pick('重试','Retry');retry.hidden=!wasRetry;
+    retry.setAttribute('aria-disabled','true');
+    notice.hidden=false;
+    feedback.textContent=pick('正在加载大图…','Loading full image…');
+    image.onload=()=>{
+      if(!current())return;
+      const refocus=document.activeElement===retry;
+      large.onerror=null;image.id='large';image.alt=description(item);image.draggable=false;
+      image.width=item.width;image.height=item.height;large.replaceWith(image);large=image;
+      photoReady=true;stage.classList.remove('preview-only');zoomBtn.disabled=false;
+      notice.hidden=true;feedback.textContent='';transform(1);
+      if(refocus)zoomBtn.focus({preventScroll:true});
+      if(!quiet.matches)large.animate({opacity:[.55,1]},{duration:180});
+    };
+    image.onerror=()=>{
+      if(!current())return;
+      retry.hidden=false;retry.removeAttribute('aria-disabled');
+      feedback.textContent=pick('大图加载失败','Full image unavailable');
+    };
+    image.src=src(item,false);
+  }
+  retry.onclick=()=>{if(active&&viewer.open&&!retry.hasAttribute('aria-disabled'))loadPhoto(active)};
+
+
   function displayPhoto(item){
-    active=item;
+    active=item;lastPhoto=item.id;
     if(!scope.includes(item))scope=items;
     const i=scope.indexOf(item);
     $('#viewer-title').textContent=title(item);$('#viewer-cat').textContent=topic(item);
     $('#photo-count').textContent=format(i+1)+' / '+format(scope.length);
     $('#resolution').textContent=item.width+' × '+item.height;
-    large.alt=description(item);large.width=item.width;large.height=item.height;
-    large.src=src(item,false);
-    $$('.viewport button').forEach(btn=>btn.hidden=scope.length===1);
-    pointers.clear();origin=pinch=null;
-    show(viewer);transform(1);thumbnails(i);fullState();
-    if(!quiet.matches)large.animate({opacity:[.42,1]},{duration:210});
+    $$('.viewport .icon-btn').forEach(btn=>btn.hidden=scope.length===1);
+    if(!viewer.open)opener=document.activeElement?.closest('#reel button,#album .print');
+    loadPhoto(item);show(viewer);thumbnails(i);fullState();
     document.title=title(item)+pick(' | 摄影 | Maxr',' | Photography | Maxr');
   }
   routes.push(hash=>{
@@ -201,7 +240,17 @@
   });
   viewer.addEventListener('close',()=>{
     if(viewer.open)return;
-    active=null;scope=[];large.removeAttribute('src');pointers.clear();
+    if(!$('dialog[open]')){
+      const valid=opener?.isConnected&&opener.getClientRects().length&&!opener.disabled;
+      const card=valid?opener:Array.from(album.querySelectorAll('.print')).find(b=>b.dataset.id===active?.id);
+      const target=card||$('#collection-title');
+      if(!card)target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      const rect=target.getBoundingClientRect();
+      if(rect.bottom<=0||rect.top>=innerHeight)target.scrollIntoView({block:'center',behavior:'instant'});
+    }
+    opener=null;
+    ++loadId;notice.hidden=true;photoReady=false;large.onerror=null;active=null;scope=[];large.removeAttribute('src');pointers.clear();
     document.title=pick('摄影 | Maxr','Photography | Maxr');
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   });
@@ -275,7 +324,51 @@
     }
   });
   window.addEventListener('resize',()=>{if(viewer.open)transform(zoom,panX,panY)});
-  function render(){filters();renderAlbum();drawReel()}
+  let lastPhoto='';
+  function rememberGear(e){
+    const a=e.target.closest('a[href]');
+    if(!a)return;
+    const u=new URL(a.href);
+    if(u.pathname.split('/').pop()!=='equipment.html')return;
+    const focused=shown.find(it=>it.id===lastPhoto);
+    const item=focused||shown[0];
+    u.searchParams.set('topic',category);u.searchParams.set('view',view);
+    if(item)u.searchParams.set('shot',item.id);
+    const label=Array.from(album.querySelectorAll('.print')).find(b=>b.dataset.id===item?.id);
+    if(label){
+      const y=Math.round(label.getBoundingClientRect().top);
+      if(y>=0&&y<innerHeight)u.searchParams.set('offset',y);else u.searchParams.delete('offset');
+    }
+    a.href=u.href;
+  }
+  for(const kind of ['click','auxclick','contextmenu'])document.addEventListener(kind,rememberGear,true);
+  function render(){
+    filters();renderAlbum();drawReel();
+    if(active&&viewer.open){
+      retry.textContent=pick('重试','Retry');
+      if(!notice.hidden)feedback.textContent=retry.hasAttribute('aria-disabled')?pick('正在加载大图…','Loading full image…'):pick('大图加载失败','Full image unavailable');
+    }
+  }
   document.addEventListener('maxr:language',render);
+  const back=new URLSearchParams(location.search);
+  const returning=back.get('back')==='gear' && available.includes(back.get('topic'));
+  if(returning){
+    category=back.get('topic');
+    if($$('.view-modes button').some(b=>b.dataset.view===back.get('view')))view=back.get('view');
+  }
   render();
+  if(returning&&!location.hash){
+    lastPhoto=shown.find(it=>it.id===back.get('shot'))?.id||shown[0]?.id||'';
+    const clean=new URL(location.href);
+    for(const k of ['back','topic','view','shot','offset'])clean.searchParams.delete(k);
+    try{history.replaceState(history.state,'',clean)}catch{}
+    window.addEventListener('load',()=>requestAnimationFrame(()=>{
+      const label=Array.from(album.querySelectorAll('.print')).find(b=>b.dataset.id===lastPhoto);
+      if(!label||location.hash)return;
+      label.focus({preventScroll:true});
+      const offset=Number(back.get('offset'));
+      const y=offset>=92&&offset<innerHeight-label.offsetHeight?offset:Math.max(96,(innerHeight-label.offsetHeight)/2);
+      window.scrollBy({top:label.getBoundingClientRect().top-y,behavior:'instant'});
+    }),{once:true});
+  }
 })();

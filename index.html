@@ -8,22 +8,29 @@
   <title data-en="Maxr — Software and photography">Maxr 的软件与摄影</title>
   <meta name="description" content="Maxr 的个人网站，放些自己拍的照片和写的 Windows 软件，也记下这些年用过的器材。">
   <meta name="author" content="Maxr">
+  <link rel="canonical" href="https://maxr.work/"><meta property="og:url" content="https://maxr.work/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Maxr 的软件与摄影">
   <meta property="og:description" content="Maxr 的个人网站，放些自己拍的照片和写的 Windows 软件，也记下这些年用过的器材。">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="./assets/maxr.webp" type="image/webp">
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/site.css?v=98a72c84f711c63c">
   
   <script>
-    (()=>{const d=document.documentElement,q=new URLSearchParams(location.search);
-      let l=q.get('lang'),t=q.get('mode');
-      try {l??=localStorage.maxrLang;t??=localStorage.maxrDark}catch{}
-      d.lang=l==='en'?'en':'zh-CN';
-      d.dataset.theme=t==='1'||(!t && matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-    })();
+(()=>{
+  const read=(fn)=>{try{return fn()}catch{return ''}};
+  window.resolveAppearance=()=>{
+    const doc=document.documentElement,q=new URLSearchParams(location.search);
+    const p=read(()=>document.cookie.match(/(?:^|;\s*)maxrPref=((?:en|zh)[01])(?:;|$)/)?.[1])||'';
+    const lang=[q.get('lang'),p.slice(0,2),read(()=>localStorage.maxrLang)].find(x=>x==='zh'||x==='en');
+    const mode=[q.get('mode'),p.slice(2),read(()=>localStorage.maxrDark)].find(x=>x==='0'||x==='1');
+    doc.lang=(lang||(navigator.language.startsWith('en')?'en':'zh'))==='en'?'en':'zh-CN';
+    doc.dataset.theme=(mode?mode==='1':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  };
+  resolveAppearance();
+})();
   </script>
-  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/site.js?v=232a6e5a04cb181e"></script>
   
 </head>
 <body id="top">
@@ -44,7 +51,7 @@
       <a href="./index.html" aria-current="page"><span data-en="Home">首页</span></a>
       <a href="./software.html" ><span data-en="Software">软件与程序设计</span></a>
       <a href="./photography.html" ><span data-en="Photography">摄影</span></a>
-      <a href="./equipment.html" ><span data-en="Equipment">器材</span></a>
+      <a href="./equipment.html?v=63767e5b92c17b6e" ><span data-en="Equipment">器材</span></a>
       <a href="#about" data-about><span data-en="About">关于我</span></a>
     </nav>
     <div class="utilities">

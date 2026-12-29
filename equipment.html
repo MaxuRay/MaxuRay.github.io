@@ -1640,8 +1640,8 @@ shell('M10 -2Q10 -9 19 -8C37 -9 50 -26 89 -26C126 -26 172 -14 198 -6Q202 -5 200 
     wash('M17 -5Q34 -6 49 -15Q97 -38 190 -6C138 -17 63 -13 17 -5Z',shade);
     p('M24 -3C72 -16 114 -12 191 4M42 11Q112 21 180 10',.91,grey);
     p('M46 -10C85 -21 131 -16 172 -7',.82,grey);
-if(five){wash('M183 -9L197 -6Q201 -4 200 3L195 12L189 12L193 2L190 -1L177 -4Z','#898c8b');p('M176 -4L190 0L188 10',.86,card)}
-else{wash('M188 -9L198 -6Q202 -5 200 4L195 12L187 13L191 2Z','#848686');p('M186 -9L189 2L185 13',1,card)}
+if(five){wash('M179 -10.6Q190 -7.9 197 -5.3Q200.8 -4.2 199 3.8L194.5 11.1L186.9 12.4L191.5 2.1L189.5 -.9L174.5 -5.2Z','#ed7728');p('M174 -4L189 0L185 12',.86,card)}
+else{wash('M185 -9.1L197.6 -5.2Q200.6 -4.5 199.1 3.6L194.5 11.2L183.4 12.8L188.4 2.1Z','#ed7728');p('M182.6 -9.6L185.7 2L181.3 13',1,card)}
 
 
    });
@@ -1652,11 +1652,11 @@ else{wash('M188 -9L198 -6Q202 -5 200 4L195 12L187 13L191 2Z','#848686');p('M186 
 const marked=back?side<0:side>0;
 if(five){
  r(-30.5,-10,61,20,9.6,1.67,ink,steel);r(-28,-7.6,56,15,7.4,.95,thin,card);
- for(let a of [0,180])group('rotate('+a+')',()=>{p('M18 -5A5.2 5.2 0 1 1 18 5',1.85,marked?'#818484':grey);p('M12 -6H4',.74,grey)});
+ for(let a of [0,180])group('rotate('+a+')',()=>{p('M18 -5A5.2 5.2 0 1 1 18 5',1.85,marked?'#b65a24':grey);p('M12 -6H4',.74,grey)});
  p('M-3 -3H3M-3 0H3M-3 3H3',.68,thin)
 }else{
  r(-21,-8,42,16,6,1.66,ink,steel);for(let dir of [-1,1])group('translate('+(dir*pin)+' 0)',()=>{
-  c(0,0,8.5,1.35,ink,card);c(0,0,6.6,.89,thin,steel);c(0,0,4.4,.84,ink,card);p('M-2.8 0H2.8M0 -2.8V2.8',1.2);if(marked)p('M-2 -6.7H2',1.15,'#808382')
+  c(0,0,8.5,1.35,ink,card);c(0,0,6.6,.89,thin,steel);c(0,0,4.4,.84,ink,card);p('M-2.8 0H2.8M0 -2.8V2.8',1.2);if(marked)p('M-2 -6.7H2',1.15,'#b65a24')
  });
 }
   closeFX();
@@ -1674,13 +1674,13 @@ if(five){
    }
   }
   for(let a of [0,180]){
-   p(arc(a,a+53,radius-4,0,0),2.88,'#828584');
-   p(arc(a+3,a+94,radius-10,0,0),1.04,'#818483');
-   p(arc(a+4,a+118,radius-16,0,0),1.32,grey);
-   p(arc(a+8,a+57,radius*.657,0,0),1.98,thin);
+   p(arc(a,a+53,radius-4,0,0),3.68,'#e77021');
+   p(arc(a+3,a+94,radius-10,0,0),1.32,'#f19b50');
+   p(arc(a+4,a+83,radius-16,0,0),1.06,grey);
+   p(arc(a+8,a+57,radius*.657,0,0),1.43,thin);
    p(arc(a+48,a+79,radius*.88,0,0),1.1,grey);
    p(arc(a+1,a+39,radius*.42,0,0),.87,grey);
-   p(arc(a+8,a+81,radius*.202,0,0),1.23,thin)
+   p(arc(a+8,a+81,radius*.202,0,0),1,thin)
   }
  });
  closeFX();closeFX()
@@ -1696,8 +1696,8 @@ if(five){
  shell(five?'M70 60Q91 55 112 64L296 129L325 126L357 135L350 172Q345 181 328 178L303 164L127 101L86 99Z':'M71 39L114 41L299 84L340 76L365 87L363 122L343 138L295 125L111 83L77 90Z');
  seam(five?'M110 92L305 159L331 165M144 76Q151 88 138 105M102 66L115 89M316 135L307 162':'M113 74L292 117L320 118M125 44L117 84M291 86L287 122M151 53L142 90');
  if(sign===1)group('translate('+(five?'218 122) rotate(19.7)':'213 91) rotate(13.3)'),()=>t(0,0,five?'MINI 5 PRO':'MINI 3 PRO',13.5,ink,0,'Arial',550));
-if(sign===-1){p(five?'M141 83L149 86M142 87L150 90M150 85L152 91':'M145 59L152 61M146 63L153 65M154 60L155 65',1.16,thin)}
-for(let i=0;i<3;i++)p('M'+((five?164:167)+i*3.6)+' '+((five?81:56)+i*(five?1.3:.84))+'l-1 3',.8,grey);
+if(sign===-1){p(five?'M126 82L134 85M127 86L135 89M135 84L137 90':'M132 57L139 59M133 61L140 63M141 58L142 63',1.16,thin)}
+for(let i=0;i<3;i++)p('M'+((five?164:167)+i*3.6)+' '+((five?87:59)+i*(five?1.3:.84))+'l-1 3',.8,grey);
  stage=1;
  if(five){
  shell('M329 154L356 138L382 164Q387 170 384 181L371 221L357 224L351 219L360 179L339 170Z',2.16);
@@ -1717,15 +1717,15 @@ for(let i=0;i<3;i++)p('M'+((five?164:167)+i*3.6)+' '+((five?81:56)+i*(five?1.3:.
  pair(sign=>{
   stage=2;
   shell(five?'M84 41L107 70L109 105L101 120L91 122L87 150L79 158L73 153L72 114L59 90L47 74L47 47Z':'M79 36L100 44L106 79L102 128Q100 143 87 144L62 141L57 108L51 65L61 46Z',2.05,card);
-  seam(five?'M66 50L92 85L95 119M78 135H87M96 77L108 85M91 122L75 125':'M83 58L87 130L98 136M66 65L68 122M61 135L98 139M98 60L104 69');
-  screw(105,five?75:63,32);
+  seam(five?'M66 50L92 85L95 119M78 135H87M94 78L101 83M91 122L75 125':'M83 58L87 130L98 136M66 65L68 122M61 135L98 139M99 62L102 68');
+  screw(five?101:96,five?73:66,32);
   shell(five?'M51 92L63 88L83 91L91 102L89 132L81 140L55 139Z':'M38 88L59 86L69 91L70 129L60 134L39 128Z',1.7,steel);
   seam(five?'M65 90V138M72 91V138M79 93V138':'M44 89V129M51 88V132M60 89V132')
  });
  stage=2;
  shell(five?'M-102 -69Q-95 -81 -42 -85L-31 -88H31L42 -85Q95 -81 102 -69V-52L80 -41L81 -28Q106 -22 109 21Q116 55 92 57L58 58Q44 58 38 39Q34 27 26 27H-26Q-34 27 -38 39Q-44 58 -58 58L-92 57Q-116 55 -109 21Q-106 -22 -81 -28L-80 -41L-102 -52Z':'M-108 -63L-67 -75L-48 -79Q0 -84 48 -79L67 -75L108 -63V-44L78 -34L77 -13Q104 -6 103 31Q106 58 86 64Q61 70 46 49L37 33Q28 27 0 27Q-28 27 -37 33L-46 49Q-61 70 -86 64Q-106 58 -103 31Q-104 -6 -77 -13L-78 -34L-108 -44Z',2.42);
  pair(sign=>{
-  seam(five?'M40 -84L48 -38Q52 -31 77 -30M75 -46L99 -56M37 33Q55 15 84 10Q104 6 109 27M35 28L28 23H0':'M47 -77L56 -17L77 -13M79 -40L106 -49M0 3L39 2Q64 -7 82 -4Q95 -1 100 15M38 34L46 16L60 9');
+  seam(five?'M40 -84L48 -38Q52 -31 77 -30M75 -46L99 -56M37 33Q55 15 84 10Q104 6 109 27M35 28L28 23H0':'M47 -77L56 -17L77 -13M79 -40L106 -49M0 3Q20 3 38 2C52 0 62 -5 77 -4Q94 -3 100 14M38 34L46 16L60 9');
 shell(five?'M41 -82L66 -77L68 -60L65 -56L47 -62Z':'M54 -72L69 -68L70 -50L57 -56Z',1.35,shade);
 seam(five?'M45 -79L63 -70M47 -74L64 -65M50 -67L65 -60':'M57 -69L66 -60M58 -62L67 -54',1.26);
   if(five){
@@ -1735,7 +1735,7 @@ r(47.1,31.7,23.4,23.5,8.9,1.35,ink,steel);r(49.5,34.6,18.5,18.2,6.6,.94,thin,'#f
    lensEye(77,34,21.2);c(77,34,23.7,1.1,thin);p('M52 40Q58 61 79 61',1.3)
   }
  });
- group('translate(-16 -81) scale(.85 .44)',()=>{p('M13 0H20L17 18H4Q0 18 1 13L2 8Q3 4 7 4H12ZM11 8H9L8 14H10ZM22 4H29L26 20Q25 24 21 24H13L14 20H19ZM23 0H30L29 3H22ZM31 4H38L35 18H28Z',.22,ink,ink);s=s.replace(/\/>$/,' fill-rule="evenodd"/>')});
+ group('translate(-16 -76.5) scale(.85 .44)',()=>{p('M13 0H20L17 18H4Q0 18 1 13L2 8Q3 4 7 4H12ZM11 8H9L8 14H10ZM22 4H29L26 20Q25 24 21 24H13L14 20H19ZM23 0H30L29 3H22ZM31 4H38L35 18H28Z',.22,ink,ink);s=s.replace(/\/>$/,' fill-rule="evenodd"/>')});
 group('translate(0 '+(five?-53:-48)+') rotate(180) scale(1 .57)',()=>{
  r(-14,-3,28,14,5.2,.92,ink,steel);r(-12,-1,24,10,4.1,.76,thin,card);
  for(let j=0;j<4;j++)c(-11+j*7.35,-9,1.49,.5,grey,thin)
@@ -2608,7 +2608,7 @@ function actionPanel(){
 function motorPanel(){
  v='0 -12 504 374';
  stage=0;
- const pin=five?24.6:21.8,copper='#838686';
+ const pin=five?24.6:21.8,copper='#b65a24';
  A(252,161,()=>{
   // Hub and screws keep their centres as each blade pivots independently.
   C(0,0,48.16,1,ink,steel);C(0,0,45.88,.65,ink,paper);
@@ -2629,11 +2629,11 @@ function motorPanel(){
        'M10 -6Q37 -5 87 -13Q142 -21 188 -11M18 6Q56 18 86 17Q144 16 193 9M32 -1Q108 -11 167 -7',.49,soft);
       P(five?'M12 8Q55 19 80 19Q136 19 181 13Q116 23 65 22Q38 21 12 8Z':'M18 9Q64 20 80 20Q142 18 186 12Q124 23 80 22Q49 21 18 9Z',.21,pale,grain);
       if(five){
-       P('M176 -17Q197 -12 204 -8L207 -2L205 11L193 18L182 17L195 5L195 -4Z',.64,copper,'#979a9a');
+       P('M176 -17Q197 -12 204 -8L207 -2L205 11L193 18L182 17L195 5L195 -4Z',.64,copper,'#ef792c');
        P('M172 -15L191 -3V5L179 16M176 -17L195 -4L195 5L182 17',.72,ink);
        P('M192 -9L201 -5L202 5L196 10',.61,paper)
       }else{
-       P('M192 -13L204 -10Q209 -8 208 -2L205 10Q201 15 193 15L187 15L193 5Z',.63,copper,'#979a9a');
+       P('M192 -13L204 -10Q209 -8 208 -2L205 10Q201 15 193 15L187 15L193 5Z',.63,copper,'#ef792c');
        P('M186 -13L187 4L181 15M189 -13L190 5L184 15',.59);
        P('M18 -8L17 5M21 -9L20 6',.84,soft)
       }
@@ -3803,6 +3803,7 @@ svg .pickPart:is(:focus-visible,.inHand),svg .controlUnit:is(:focus-visible,.inH
 @media(hover:hover){svg .pickPart:hover:not(.touchScreen),svg .controlUnit:hover .switchCover{stroke:#a83226ad;stroke-width:1.04;fill:#a8322607}}
 svg .pickPart.irisDrag:hover:not(.inHand){stroke-width:.7;fill:none;stroke-opacity:.6}
 svg .pickPart.pickBand{stroke-linejoin:round}
+svg :is(.pickPart.turnable,.controlUnit .switchCover){pointer-events:all}
 .gearTip{position:absolute;top:0;left:0;max-width:98%;z-index:4;pointer-events:none;display:block;width:max-content;white-space:nowrap;padding:3.5px 8px;font:12px/1.4 Arial,"Microsoft YaHei",sans-serif;background:#fffffdf2;box-shadow:0 1px 5px #282b2a13;color:#2e3131;border-radius:2px;letter-spacing:.01em}
 #folio #opinionSource:after{content:""}
 #folio #opinionSource{color:#7b7e7e;cursor:text}
@@ -3893,6 +3894,27 @@ svg .pickPart.pickBand{stroke-linejoin:round}
  #folio #detailTools .isoValue{display:none}
 }
 
+
+.gearTip.ringCaption{padding-bottom:6px}
+.gearTip.ringCaption::after{content:"";position:absolute;bottom:1px;left:8px;right:8px;height:1px;background:linear-gradient(to right,#565958 var(--ring-pos),#e1e1df var(--ring-pos))}
+:is(#roll,#folio) .meterLine .turnable{font-variant-numeric:tabular-nums}
+:is(#roll,#folio) .meterLine .turnable.inHand{color:#4e5151}
+:is(#roll,#folio) .meterLine .turnable:focus-visible{outline:1px solid #505352;outline-offset:2px}
+/* A paper menu at the shutter. Keep the shutter still as the count increases. */
+:is(#roll,#folio) .meterLine .driveKey{min-width:4.1ch;font-variant-numeric:tabular-nums;justify-content:center;gap:4px}
+:is(#roll,#folio) .meterLine .driveKey:after{content:"";width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-1.5px) rotate(45deg)}
+:is(#roll,#folio) .meterLine .driveKey.running,:is(#roll,#folio) .meterLine .driveKey[aria-expanded=true],:is(#roll,#folio) .stowed .parkLens{color:#4e5151}
+:is(#roll,#folio) .driveFly{position:fixed;inset:auto;z-index:2000;margin:0;width:min(242px,calc(100vw - 16px));max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;text-align:left;white-space:normal;padding:14px 14px 11px;font:13px/1.4 "Microsoft YaHei",system-ui,sans-serif;color:#282b2a;letter-spacing:0;border:1px solid #cfd2d2;border-radius:7px;background:#fffefa;box-shadow:0 7px 25px rgba(39,39,39,.1),0 1px 2px rgba(39,39,39,.05);pointer-events:auto;touch-action:pan-y}
+.driveFly .driveTitle{display:flex;align-items:baseline;justify-content:space-between;font-weight:600;padding:1px 5px 9px}
+.driveFly .driveUnit{font:11px/1.3 "Microsoft YaHei",Arial,sans-serif;color:#6f7272}
+:is(#roll,#folio) .driveFly button{display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;border-radius:4px;min-height:34px;color:inherit;background:transparent;font:inherit;width:100%;padding:5px 6px;letter-spacing:0;line-height:1.2;touch-action:manipulation;border:0}
+:is(#roll,#folio) .driveFly button:is(:hover,:focus-visible){background:#f8f7f6}
+:is(#roll,#folio) .driveFly button[aria-pressed=true]{color:#474a49;background:#f7f7f5}
+.driveFly .driveRate{font:500 13px/1.2 var(--mono),monospace;font-variant-numeric:tabular-nums}
+.driveFly .shutterChoices:not([hidden]){display:flex;align-items:stretch;justify-content:space-between;gap:3px;border-top:1px solid #e3e2e1;margin:7px 0 0;padding:9px 0 0}
+:is(#roll,#folio) .driveFly .curtainOption{font-size:11.6px;justify-content:center;white-space:normal;text-align:center;min-height:31px;flex:1 0 auto;padding:5px 3px;width:auto}
+:is(#roll,#folio) .driveNote{font:11.5px/1.5 "Microsoft YaHei",system-ui,sans-serif;white-space:normal;margin:9px 3px 0;color:#666968}
+@media (pointer:coarse){:is(#roll,#folio) .driveFly button{min-height:41px}:is(#roll,#folio) .driveFly .curtainOption{min-height:38px}}
 
 /* Mechanical feedback is local. Do not tween directly dragged coordinates. */
 .cameraLCD text,.modeRotor text,.enamelType text,.model text{font-variant-numeric:tabular-nums;text-rendering:geometricPrecision}
@@ -4172,20 +4194,23 @@ const views=new Map(), pointers=new WeakMap();
 let serial=0,main=null,detail=null,heldPair=null;
 const active=()=>folio.open?detail:main;
 function enableRotation(action,plane,x,y,degrees=15,dead=12,orientation=1){
+ // Use the rim for a true circular sweep. A press near the spindle is a
+ // straight drag. In either case carry only the unspent fraction of a click.
+ action.dialStep=true;
  action.down=(e,p)=>{
-   const a=xy(plane,e);p.r=Math.hypot(a.x-x,a.y-y);
-   p.prev=Math.atan2(a.y-y,a.x-x);p.sweep=0
+   p.rim=plane&&radialRing(plane,x,y,dead,degrees)(e);
+   p.dialX=e.clientX;p.dialY=e.clientY;p.remainder=0
  };
  action.drag=(e,p)=>{
-   if(p.r<dead){
-     const d=p.axis==='x'?e.clientX-p.x:p.y-e.clientY;
-     return action.set(p.origin+Math.round(d/(action.px||12)),'drag')
-   }
-   const a=xy(plane,e),r=Math.hypot(a.x-x,a.y-y);
-   if(r<dead*.4)return;
-   const angle=Math.atan2(a.y-y,a.x-x);
-   p.sweep+=Math.atan2(Math.sin(angle-p.prev),Math.cos(angle-p.prev));p.prev=angle;
-   action.set(p.origin+Math.round(p.sweep*180/Math.PI/degrees*orientation),'drag')
+   const dx=e.clientX-p.dialX,dy=p.dialY-e.clientY;
+   p.dialX=e.clientX;p.dialY=e.clientY;
+   const d=p.rim?p.rim(e)*orientation:(p.axis==='x'?dx:dy)/(action.px||12);
+   if(!Number.isFinite(d)||!d)return;
+   p.remainder+=d*(e.shiftKey?.35:1);
+   const ticks=Math.sign(p.remainder)*Math.floor(Math.abs(p.remainder)+.5);
+   if(!ticks)return;
+   const old=action.get();action.set(old+ticks,'drag');
+   p.remainder=old===action.get()?0:p.remainder-ticks
  };
  return action
 }
@@ -4213,7 +4238,7 @@ function archiveMovement(b){
  if(isDrone(k)||b.isBody&&!b.camera.power)return null;
  if(b.photo&&!b.isBody){
    const l=b.optics;
-   if(l.hood||l.lock||l.mm!==l.p.base||l.focus!==.66||l.requested)return null
+   if(l.k===1||l.hood||l.lock||l.mm!==l.p.base||l.focus!==.66||l.requested)return null
  }
  if(!b.photo){
    const d=instrument(k);
@@ -4237,7 +4262,7 @@ function archiveMovement(b){
      if(txt!==null)word(node,txt)
    }
  };
- return {ms:effectSpan(k)/1.26,pose:t=>{effect(parts,t,k,false);b.reframe?.()},restore}
+ return {ms:effectSpan(k)/1.26,pose:t=>{effect(parts,t,k,false);if(b.photo&&!b.isBody)restoreWitness(parts,k);b.reframe?.()},restore}
 }
 class Bench{
  constructor(k,large=false){
@@ -4317,6 +4342,9 @@ class Bench{
    let tries=0,pending=null;plan()
  }
  reset(){
+   this.closeDrive?.();this.closeDrive=null;
+   if(this.sequence&&!this.sequence.transfer)endSequence(this,'reset');
+   this.lockLens?.();this.lockLens=null;this.wheelState=null;this.dialMotion=null;this.bar.classList.remove('stowed');
    if(this.idleMount)(window.cancelIdleCallback||clearTimeout)(this.idleMount);
    this.idleMount=0;this.readyMount=null;
    this.paperStop?.();this.paperStop=null;
@@ -4324,7 +4352,7 @@ class Bench{
    this.aborter?.abort();
    this.cleanup?.();this.cleanup=null;
    for(let key of [...this.anims.keys(),...this.timers.keys()])this.stop(key);
-   this.tip?.remove();this.message?.remove();this.tip=null;this.box.classList.remove('fitting');this.phase='';this.removing=false;
+   this.tip?.remove();this.message?.remove();this.tip=null;this.pointed=null;this.box.classList.remove('fitting');this.phase='';this.removing=false;
    this.standalone=this.hood=this.rig=this.face=this.rearKeys=this.backLCD=null;this.fineLines=[];this.reframe=this.reseat=this.sleeve=this.turnTracks=null;
    this.watchers=[];this.actions=[];this.aborter=new AbortController();
    this.tickGoal=null;this.intro=false;this.pressure=null;this.demo=null;this.focused=null;this.cut=null;this.locked=false;this.isBusy=false;this.running=false;
@@ -4460,6 +4488,7 @@ class Bench{
      }else attrs(node,{'aria-label':label+(val?' · '+val:'')});
      if(act.pressed!=null)attrs(node,{'aria-pressed':String(!!setting(act.pressed))})
    }
+   if(this.pointed&&!this.tip?.hidden&&pointers.get(this.pointed)?.ring)this.refreshHint(this.pointed)
  }
  toolbar(){
    const bar=this.bar;bar.replaceChildren();
@@ -4510,18 +4539,25 @@ class Bench{
    pointers.set(node,act);this.actions.push([node,act]);
    return node
  }
+ refreshHint(node,act=pointers.get(node)){
+   if(!act||!this.tip||node!==this.pointed)return;
+   const t=this.tip,val=setting(act.value),info=setting(act.hint)||setting(act.label);
+   word(t,info+(val?'　'+val:''));
+   const mark=act.ring&&ringScale(this,act);
+   t.classList.toggle('ringCaption',!!mark);
+   if(mark)t.style.setProperty('--ring-pos',num(mark.value()*100)+'%')
+ }
  hint(node,act,e){
    if(!node||!act||this.locked||!this.tip||!this.message.hidden)return;
    const t=this.tip,bb=this.box.getBoundingClientRect(),rect=node.getBoundingClientRect();
-   const val=setting(act.value),info=setting(act.hint)||setting(act.label);
-   word(t,info+(val?'　'+val:''));t.hidden=false;
+   this.pointed=node;this.refreshHint(node,act);t.hidden=false;
    const top=rect.top-bb.top,under=rect.bottom-bb.top;
    let x=limit(rect.x+rect.width/2-bb.left,t.offsetWidth/2+3,Math.max(t.offsetWidth/2+3,bb.width-t.offsetWidth/2-3));
    let y=top>t.offsetHeight+8?top-t.offsetHeight-8:under+t.offsetHeight+8<bb.height?under+7:1;
    if(top<0||rect.height>bb.height*.72||!this.box.contains(node)){x=bb.width-t.offsetWidth/2-3;y=1}
    t.style.transform='translate3d('+Math.round(x-t.offsetWidth/2)+'px,'+Math.round(y)+'px,0)';
  }
- clearHint(){if(this.tip)this.tip.hidden=true}
+ clearHint(){this.pointed=null;if(this.tip)this.tip.hidden=true}
  events(){
    const handle=(e)=>e.target.closest?.('[data-action]');
    for(const c of [this.box,this.bar]){
@@ -4530,13 +4566,14 @@ class Bench{
        e.stopPropagation();e.preventDefault();if(this.locked)return;
        const act=pointers.get(node);if(!act)return;
        this.settle();this.tell('');
-       const keep=['zoom','scale','focalValue'].includes(act.key);
-       if(!keep){this.stop('zoomTick');this.tickGoal=null}
+       const keep=['zoom','scale','focalValue','pullZoom'].includes(act.key);
+       this.wheelState=null;
+       if(this.dialMotion||!keep)stopRings(this,keep);
        const px={id:e.pointerId,kind:e.pointerType,node,act,x:e.clientX,y:e.clientY,moved:false,origin:act.get?.(),client:e,limit:0};
        this.pointer=px;node.classList.add('inHand');
        if(e.pointerType==='mouse'&&document.activeElement?.matches('button,[data-action]'))document.activeElement.blur();
        try{node.setPointerCapture(e.pointerId)}catch{}
-       act.down?.(e,px);if(this.pointer===px)this.hint(node,act,e)
+       act.down?.(e,px);if(act.ring)beginRing(this,px,e);if(this.pointer===px)this.hint(node,act,e)
      });
      this.listen(c,'pointermove',e=>{
        const p=this.pointer;
@@ -4546,7 +4583,7 @@ class Bench{
        if(!p.moved&&Math.hypot(dx,dy)<(p.kind==='touch'?5:2.8))return;
        p.moved=true;p.client=e;
        if(!p.axis)p.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
-       if(act.drag)act.drag(e,p);
+       if(p.dial)dragRing(this,p,e);else if(act.drag)act.drag(e,p);
        else if(act.set){
          const distance=(p.axis==='x'?dx:-dy)*(act.direction||1);
          const span=setting(act.span,p)||Math.max(82,Math.min(232,this.box.clientWidth*.28));
@@ -4554,7 +4591,7 @@ class Bench{
          const inc=act.px?distance/act.px:distance/span*range;
          act.set(p.origin+(act.continuous?inc:Math.round(inc)),'drag')
        }
-       if(p.moved){this.stop('zoomTick');this.tickGoal=null}
+       if(p.moved&&this.tickGoal!=null){this.stop('zoomTick');this.tickGoal=null}
        if(this.pointer===p){this.paint();this.hint(p.node,act,e)}
      });
      this.listen(c,'pointerup',e=>{
@@ -4574,11 +4611,15 @@ class Bench{
        const n=handle(e),act=pointers.get(n);
        if(!act||e.ctrlKey||e.metaKey||(!act.get&&!act.wheel))return;
        e.preventDefault();e.stopPropagation();if(this.locked)return;
-       const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:-e.deltaY;
-       if(!delta)return;
+       if(this.pointer||(!e.deltaX&&!e.deltaY))return;
        this.settle();this.tell('');
-       this.stop('zoomTick');this.tickGoal=null;
-       if(act.wheel)act.wheel(Math.sign(delta),e);else this.command(act,Math.sign(delta),e);
+       const packet=wheelTicks(this,n,e);
+       if(this.dialMotion&&this.dialMotion.kind!==setting(act.ring))stopRings(this);
+       if(!act.ring||!wheelRing(this,act,e,packet)){
+          if(!packet.n)return;
+          stopRings(this);
+          if(act.wheel)act.wheel(Math.sign(packet.n),e);else this.command(act,act.dialStep?packet.n:Math.sign(packet.n),e)
+       }
        this.paint();this.hint(n,act,e)
      },{passive:false});
      // A number of WebKit and Chromium builds only apply touch-action to the
@@ -4598,11 +4639,11 @@ class Bench{
        const act=pointers.get(n),a=({ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,Home:'min',End:'max',Enter:'tap',' ':'tap'})[e.key];
        if(!a||(!act.get&&a!=='tap'))return;
        e.preventDefault();e.stopPropagation();if(this.locked||(e.repeat&&a==='tap'))return;
-       this.settle();this.tell('');this.command(act,a,e);this.paint();
+       this.settle();this.tell('');stopRings(this);this.wheelState=null;this.command(act,a,e);this.paint();
        if(n.isConnected)this.hint(n,act)
      })
    }
-   this.listen(window,'blur',()=>this.cancel());
+   this.listen(window,'blur',()=>{this.closeDrive?.();endSequence(this);stopRings(this);this.cancel();this.wheelState=null});
  }
  command(act,step,e){
    if(step!=='tap'){this.stop('zoomTick');this.tickGoal=null}
@@ -4621,7 +4662,11 @@ class Bench{
  cancel(){
    const p=this.pointer;if(!p)return;
    this.release();
-   if(p.act.cancel)p.act.cancel(p);
+   if(p.dial?.scale.zoom&&p.dial.lock){
+      const l=this.optics;l.lock=true;l.mm=p.dial.mm;l.switches['变焦锁']=p.dial.reset;
+    }else if(p.dial?.scale.kind==='iris'){
+       this.optics.requested=p.dial.request;this.camera.mode=p.dial.mode;this.camera.clicks=p.dial.clicks
+    }else if(p.act.cancel)p.act.cancel(p);
    else if(p.moved&&p.act.set)p.act.set(p.origin,'cancel');
    this.paint()
  }
@@ -4643,7 +4688,8 @@ function zoomBench(b,slot='main'){
  if(go){
    if(slot==='foot'){
      const {sx,sy}=b.standalone.S;
-     to=(k===3?[154,22,166,127]:[185,17,241,140]).map((n,i)=>n*(i%2?sy:sx))
+     const up=Math.cos(b.optics.collar*Math.PI/180),y=Math.min(23,Math.round(70*up)-33);
+     to=(k===3?[153,y,166,Math.max(130,150-y)]:[185,y,241,Math.max(140,154-y)]).map((n,i)=>n*(i%2?sy:sx))
    }
    else if(v==='kit')to=b.rig.inspection;
    else if(v==='rear')to=[-64,-29,128,106];
@@ -4724,6 +4770,10 @@ function startLab(){
    if(Math.abs(dx)>Math.max(56,1.5*Math.abs(dy)))switchDetail(dx<0?1:-1);touch=null};
  document.addEventListener('keydown',e=>{
    const b=active();if(!b?.current||e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return;
+   if(b.photo&&!b.pointer&&!b.locked&&!drawer.classList.contains('visible')&&driveKeyboard(b,e)){
+     e.preventDefault();e.stopImmediatePropagation();return
+   }
+   if(b.sequence&&!e.repeat&&e.key!=='Escape'){e.preventDefault();e.stopImmediatePropagation();return}
    if(b.photo&&!b.pointer&&!b.locked&&!drawer.classList.contains('visible')&&cameraKeys(b,e)){
      e.preventDefault();e.stopImmediatePropagation();b.paint();return
    }
@@ -4737,7 +4787,7 @@ function startLab(){
  window.addEventListener('hashchange',()=>{if(folio.open)folio.close()});
  document.addEventListener('visibilitychange',()=>{
    const b=active();if(!b?.current)return;
-   if(document.hidden){b.cancel();heldPair?.end(false);b.clearHint();b.settle()}
+   if(document.hidden){b.closeDrive?.();endSequence(b);b.cancel();heldPair?.end(false);b.clearHint();b.settle()}
    else if(isDrone(b.k)&&b.view==='main')startFlight(b,false)
  });
  $('#repeatArt').onclick=()=>{if(main?.view==='kit'){if(!main.locked)main.show('kit',{fit:!main.camera.ringOnly})}else loadPage(pageNo,true)};
@@ -5493,16 +5543,27 @@ function instrumentPen(b,s,k){
    if(v==='main'){
       const a=q(s,'.airframe');
       for(const sign of [-1,1]){
-        const roots=qa(a,':scope>g[transform="scale('+sign+' 1)"]>path[fill="#faf9f5"]');
-        const over=(el)=>{const p=make(el.parentNode,'armShade',951,el);el.after(p);return p};
-        if(roots.length>1){
-           lay(over(roots[1]),five?[101,91,174,118,265,149,333,174]:[101,65,176,92,263,118,322,144],five?[131,78,227,125,304,146,347,158]:[131,50,222,88,292,104,336,118],61,.62,18,1.54,-1.27);
-           lay(over(roots[0]),five?[109,-46,224,-93]:[109,-33,226,-81],[126,-72,225,-111],36,.6,4,1.4,-.84)
+        const side=q(a,':scope>g[transform="scale('+sign+' 1)"]');
+        if(!side)continue;
+        const arm=start=>q(side,':scope>path[d^="'+start+'"]');
+        const aft=arm(five?'M72 -59':'M66 -46'),fore=arm(five?'M70 60':'M71 39');
+        const under=shape=>{const g=make(side,'armShade',951,shape);shape.after(g);return g};
+        if(fore)lay(under(fore),five?[101,91,174,118,265,149,333,174]:[93,77,177,95,267,119,321,129],
+          five?[131,78,227,125,304,146,347,158]:[121,55,222,81,292,101,329,111],52,.5,18,1.2,-1.27);
+        if(aft)lay(under(aft),five?[109,-46,224,-93]:[109,-33,226,-81],[126,-72,225,-111],35,.52,4,1.17,-.84)
+      }
+      // Keep the pencil under the shoulder. Don't draw through a sensor or intake.
+      const cover=q(a,':scope>path[d^="'+(five?'M-102 -69':'M-108 -63')+'"]');
+      if(cover){
+        const g=make(a,'noseShade',1662,cover);cover.after(g);
+        for(const side of [-1,1]){
+          const cheek=toneLayer(g,'brow','scale('+side+' 1)');
+          const curve=five?[[87,-23],[97,-16],[102,-9],[105,4]]:[[79,-11],[90,-9],[97,-3],[100,9]];
+          const point=t=>{let u=1-t;return [0,1].map(i=>curve[0][i]*u**3+3*curve[1][i]*u*u*t+3*curve[2][i]*u*t*t+curve[3][i]*t**3)};
+          penMark(cheek,hairline(point,0,1,.99,.03,21),side>0?.52:.33);
+          lay(cheek,five?[83,-43,101,-52]:[78,-35,105,-45],five?[82,-48,99,-57]:[77,-40,105,-49],9,.49,4,.76,-.7)
         }
       }
-      const g=make(a,'noseShade',1662);
-      lay(g,[-92,-24,-87,32,-54,50,-6,54],[-67,-32,-81,7,-36,36,1,31],30,.59,5,1.54);
-      lay(g,[87,-32,92,24,69,43,12,58],[69,-15,71,14,48,24,14,36],34,.58,12,1.49,-1.11);
       const camera=make(q(s,'.cameraFace'),'gimbalShade',2960);
       lay(camera,[-31,28,31,28],[-24,21,31,15],18,.59,5,1.04)
    }else if(v==='top'){
@@ -5676,6 +5737,27 @@ function stampCylinder(line,x,phi,r,rx,slope=0){
     attrs(n,{transform:'matrix('+m.map(num).join(' ')+')'})
  }
 }
+// The original signature has five separate outlines, with counters for a/o.
+// Bend each outline around its own tangent, keeping the counters together.
+function enamelSignature(parent,x,r,rx,width,ink='#2a2d2d'){
+ const line=svgEl(parent,'g',{class:'enamelType logoType','aria-label':'Canon','pointer-events':'none'});
+ const curves=mark.trim().split(/\s*(?=M)/),k=width/59;
+ const groups=[[0,1,204.2],[1,3,216.6],[3,4,227.4],[4,6,238.7],[6,7,250.1]];
+ const letters=groups.map(([a,z,c])=>{
+  const n=svgEl(line,'path',{d:curves.slice(a,z).join(' '),'fill-rule':'evenodd',fill:ink,stroke:'none'});
+  return {n,c}
+ });
+ function pose(phi,X=x,R=r,slope=0){
+   for(const {n,c} of letters){
+     const u=phi-(c-226.3)*k/R,S=Math.sin(u),C=Math.cos(u),exposed=C+rx*slope;
+     attrs(n,{opacity:num(slow(bound((exposed+.007)/.15)))});
+     if(exposed<=-.01)continue;
+     const a=rx*S*k,z=-C*k,u1=k*(1+rx*C*slope),u2=k*S*slope;
+     attrs(n,{transform:'matrix('+[a,z,u1,u2,X+R*rx*C-a*c-65.4*u1,R*S-z*c-65.4*u2].map(num).join(' ')+')'})
+   }
+ }
+ return {line,pose}
+}
 function barrelLetters(b,root,k){
  const rx=perspective(k);
  const replaceTag=(old,row)=>{
@@ -5692,6 +5774,9 @@ function barrelLetters(b,root,k){
    if(!sigma&&(!old.matches('g[aria-label]')||!old.firstElementChild?.matches('text')))continue;
    const source=sigma?old:old.firstElementChild;
    let name=sigma?old.textContent:old.getAttribute('aria-label');
+   if((k===11&&x===15||k===9&&x===6.5)&&(name==='L'||name==='USM')){n.style.display='none';continue}
+   const efZoom=(k===11||k===9)&&name?.startsWith('CANON ZOOM LENS');
+   if(efZoom)name=k===11?'CANON ZOOM LENS EF 70-200mm 1:4 L USM':'CANON ZOOM LENS EF 17-40mm 1:4 L USM';
    if(k===3&&name?.startsWith('RF 100-500mm'))name='CANON LENS RF100-500mm F4.5-7.1 L IS USM';
    if(k===13&&name==='ULTRASONIC    IMAGE STABILIZER')name='ULTRASONIC';
    if(!name||name==='S')continue;
@@ -5699,28 +5784,24 @@ function barrelLetters(b,root,k){
    const macro=k===15&&name.startsWith('MACRO');
    const badge=name==='Canon';
    const usm=k===13&&name==='ULTRASONIC';
-   const height=small?8.68:macro?4.45:usm?3.32:+source.getAttribute('font-size');
-   const axis=usm?29.29:small?111.9:macro?112.1:sigma?x:x-.326*height;
-   const phi=small?-.08:s/r;
+   const height=small?8.46:macro?4.45:usm?3.32:name==='SIGMA'?5.88:+source.getAttribute('font-size');
+   const kitTitle=k===13&&name.startsWith('EF-S');
+   const axis=usm?29.29:small?111.9:macro?112.1:sigma?(name==='SIGMA'?352.67:x):efZoom?(k===11?15.23:7.06):x-.326*height+(k===3&&x>=205?2.45:0);
+   const phi=efZoom?barrelDatum(b):n._seat??(s/r);
    let paint;
    if(badge){
-     const row=svgEl(n,'g',{class:'enamelType logoType','aria-label':'Canon','pointer-events':'none'});
-     const logo=svgEl(row,'path',{d:mark,'fill-rule':'evenodd',stroke:'none',fill:'#2a2d2d'});
-     const w=k===15?27:k===10?32:height*2.86;
-     paint=t=>{
-       const a=phi+t,c=Math.cos(a),v=Math.sin(a);
-       attrs(row,{opacity:num(slow(bound((c+.01)/.2)))});
-       attrs(logo,{transform:'matrix('+[rx*v,-c,1,0,axis+rx*r*c,r*v].map(num).join(' ')+') scale('+num(w/59)+') translate(-226.3 -65.4)'})
-     };
-     replaceTag(old,row)
+     const w=k===15?27:k===10?31:height*2.86;
+     const logo=enamelSignature(n,axis,r,rx,w);
+     paint=t=>logo.pose(phi+t);
+     replaceTag(old,logo.line)
    }else{
      const fine=name.length>13,sz=height*(k===12&&name.startsWith('60-')?1.06:1);
-     const line=engravedLine(n,name,sz,small?500:usm?670:fine?550:570,usm?.074:fine?.035:.021,source.getAttribute('fill')||'#282b2b',{
-       relative:small?i=>i<4?.64:i>9?.87:1:null,squeeze:small?.99:1,max:small?59:usm?27.4:macro?44:undefined
+     const line=engravedLine(n,name,sz,small?500:usm?670:name==='SIGMA'?780:fine?550:570,usm?.074:fine?.035:.021,source.getAttribute('fill')||'#282b2b',{
+       relative:small?i=>i<4?.64:i>9?.87:1:null,squeeze:small?.99:1,max:small?59:kitTitle?41.3:usm?27.4:macro?44:undefined
      });
      if(small)for(const ch of line.letters.slice(0,4))attrs(ch.n,{'font-weight':610});
      if(usm)for(const ch of line.letters)attrs(ch.n,{'font-style':'italic',fill:'#616463'});
-     if(k===3&&name.startsWith('CANON LENS RF100-500')){const red=line.letters.findLast(ch=>ch.n.textContent==='L');if(red)attrs(red.n,{fill:'#a83226'})}
+     if(efZoom||k===3&&name.startsWith('CANON LENS RF100-500')){const red=line.letters.findLast(ch=>ch.n.textContent==='L');if(red)attrs(red.n,{fill:'#a83226'})}
      replaceTag(old,line.row);
      paint=t=>stampCylinder(line,axis,phi+t,r,rx)
    }
@@ -5759,10 +5840,11 @@ function shadeImprint(logo,k,model,rx,radius){
     lines.push((x,r,a)=>stampCylinder(line,x+z,a,radius(-x-z),rx,radius(-x-z-.5)-radius(-x-z+.5)))
  }
  function badge(z,w,at=0){
-   const p=svgEl(logo,'path',{d:mark,fill:ink,stroke:'none','fill-rule':'evenodd'});
-   lines.push((x,r,phi,d)=>{
-     r=radius(-x-z);const a=phi-at/r,c=Math.cos(a),t=Math.sin(a);
-     attrs(p,{opacity:num(slow(bound((c+rx*d)/.17))),transform:'matrix('+[rx*t,-c,1+d*rx*c,d*t,x+z+rx*r*c,r*t].map(num).join(' ')+') scale('+num(w/59)+') translate(-226.3 -65.4)'})
+   const insignia=enamelSignature(logo,0,1,rx,w,ink);
+   lines.push((x,r,phi)=>{
+     r=radius(-x-z);
+     const d=radius(-x-z-.5)-radius(-x-z+.5);
+     insignia.pose(phi-at/r,x+z,r,d)
    })
  }
  if(k===15){
@@ -5770,7 +5852,7 @@ function shadeImprint(logo,k,model,rx,radius){
  }else if(k<4){
    const wide=k===3;
    badge(wide?-11.4:-4.5,wide?23.9:19);
-   type(wide?'LENS HOOD ET-83F (W III)':'LENS HOOD '+model,wide?-.08:1.25,wide?3.94:3.76,0,wide?560:570,wide?51:41);
+   type(wide?'LENS HOOD ET-83F (WIII)':'LENS HOOD '+model,wide?-.08:1.25,wide?3.94:3.76,0,wide?560:570,wide?51:41);
    if(wide)type('CANON INC.  MADE IN JAPAN',5.45,3.47,0,550,53)
  }else if(k!==12){
    const sz=k===11?5.75:k===9?3.9:4.8;
@@ -5780,6 +5862,330 @@ function shadeImprint(logo,k,model,rx,radius){
    const r=radius(-x),d=(radius(-x-.5)-radius(-x+.5));
    for(const put of lines)put(x,r,ang,d)
  }
+}
+
+
+// Register the fixed witness, the zoom graduations and each switch bank to
+// the same barrel. The exhibit looks slightly down on the lens when detached.
+const benchView=k=>({1:-.481,2:-.318,3:-.792,9:-.14,10:-.242,11:-.21,12:-.917,13:-.174,15:-.263})[k]??-.6;
+function barrelDatum(b){return b.view==='kit'?mountDatum:benchView(b.lens)}
+function labelSeat(k,x,s,r,top){
+ if(k===1){
+   if(x===128.6)return top+.968+s/r;
+   if(x===14)return top+.306;
+   return top
+ }
+ if(k===2){
+   if(x===150)return top+(s<0?-.604:s===40?.871:1.22);
+   return top
+ }
+ if(k===3){
+   if(x===179)return top+.9+(s-1)/r;
+   if(x===261)return top+Math.sign(s)*Math.PI/2;
+   return top
+ }
+ if(k===12){
+    if(x===351||x===358.22)return top+.065;
+    if(x===368)return top+.065;
+    if(x===317)return top-.04;
+    if(x===233.6)return top+.328;
+    if(x===251)return top+1.095;
+    if(x===338.2||x===231.8)return top+1.041+s/r;
+    if(x===381)return .341;
+    if(x===6.5)return top+.39;
+ }
+ if(k===9&&x===88)return top-.815;
+ if(k===11&&x===113)return top-.782;
+ if(k===13&&x===138&&s<0)return top-.794;
+ if(k===15&&x===114)return top-.971;
+ if(k===15&&x===113)return top;
+ if(k===10&&x===4)return top+.04;
+ return top+s/r
+}
+function markBearing(b,root,parts){
+ const k=b.lens,top=barrelDatum(b),rx=perspective(k),ft=parts.focal[0];
+ if(ft){
+   ft._index=top;
+   const r=+ft.dataset.h;
+   for(let n=ft.nextElementSibling,i=0;n&&n.localName==='path'&&i<2;n=n.nextElementSibling,i++){
+     shift(n,r*rx*(Math.cos(top)-1),r*Math.sin(top))
+   }
+ }
+ for(const n of qa(root,'[data-roll]')){
+   const [x,s,r]=n.dataset.roll.split(',').map(Number);
+   n._seat=labelSeat(k,x,s,r,top);
+   if(k===3&&(x===280||x===283||x===261))n.style.display='none';
+ }
+}
+// A strip, unlike a flat sticker, follows the edge of the barrel. Re-project
+// the two long boundaries; short printed switch labels keep their local basis.
+function curvedFrame(x,r,rx,width,lo,hi,round,angle,inset=0){
+    const p=x-width*.5+inset,z=x+width*.5-inset;
+    const a=Math.max(-Math.PI*.5,angle+(lo+inset)/r),u=Math.min(Math.PI*.5,angle+(hi-inset)/r);
+    if(u<=a)return '';
+    const d=Math.min(round-inset,(u-a)*r*.428),e=d/r;
+    const P=(s,t)=>num(s+r*rx*Math.cos(t))+' '+num(r*Math.sin(t));
+    const arc='A'+num(r*rx)+' '+r+' 0 0 ';
+    return 'M'+P(p+d,a)+'L'+P(z-d,a)+'Q'+P(z,a)+' '+P(z,a+e)+arc+'1 '+P(z,u-e)+
+      'Q'+P(z,u)+' '+P(z-d,u)+'L'+P(p+d,u)+'Q'+P(p,u)+' '+P(p,u-e)+
+      arc+'0 '+P(p,a+e)+'Q'+P(p,a)+' '+P(p+d,a)+'Z'
+}
+function fittedPanel(node,x,r,rx,width,lo,hi,round,fill,edge){
+ const ink=svgEl(node,'path',{fill,stroke:edge,'stroke-width':.53});
+ const hair=svgEl(node,'path',{fill:'none',stroke:'#656767','stroke-width':.3});
+ const line=(angle,i)=>curvedFrame(x,r,rx,width,lo,hi,round,angle,i);
+ return a=>{attrs(ink,{d:line(a,0)});attrs(hair,{d:line(a,.94)})}
+}
+function registerEmbossing(b,root,k){
+ const rx=perspective(k);
+ for(const n of qa(root,'[data-roll]')){
+   if(n._inkRoll||n.style.display==='none')continue;
+   const [x,s,r]=n.dataset.roll.split(',').map(Number),a=s/r;
+   const pivot=n._seat,holder=n.parentElement.classList.contains('controlUnit')?n.parentElement:n;
+   const supplied=n.getAttribute('transform')||'';
+   const backplate=({1:x===128.6&&s===0?[31,65]:null,3:x===179&&s===1?[33.45,125]:null,
+     9:x===85&&s===59?[32,38]:null,10:x===40&&s===0?[25,51]:null,
+     11:x===115&&s===63?[34,55]:null,13:x===138&&s===62?[34,53]:null,
+     15:x===110&&s===47?[24,38]:null})[k];
+   if(backplate){
+     const [w,h]=backplate,first=n.firstElementChild;
+     const fill=first?.getAttribute('fill')||'#faf9f5';
+     for(const e of [...n.children])e.style.display='none';
+     const path=svgEl(n,'g',k===3?{transform:'translate(5.64 0)'}:{});fadePart(b,path,1804,510);
+     const put=fittedPanel(path,x,r,rx,w,-h/2,h/2,3.1,fill,'#636666');
+     n._inkRoll=u=>put(pivot+u)
+   }else if(k===12&&n.classList.contains('panelBase')&&holder===n){
+     const large=x===338.2,w=large?34:28,H=large?42:20.5;
+     for(const e of [...n.children].slice(0,2))e.style.display='none';
+     const shell=svgEl(n.parentElement,'g',{});n.before(shell);
+     const put=fittedPanel(shell,x,r,rx,w,-H,H,4.75,'#fefefc','#2f3231');
+     // Project the dividers and screws into the same cylindrical coordinates.
+     const y0=n.dataset.roll.split(',')[1];
+     n.removeAttribute('transform');
+     const bits=Array.from(n.children).slice(2);
+     for(const el of bits)el.style.display='none';
+     const div=svgEl(shell,'path',{stroke:'#5d605f','stroke-width':.41,fill:'none'});
+     const pins=[];for(const sign of [-1,1])for(const edge of [-1,1]){
+       const pin=svgEl(shell,'g',{fill:'none',stroke:'#3f4241','stroke-width':.36});const d=large?1.1:1.48;
+       svgEl(pin,'circle',{r:d});svgEl(pin,'path',{d:'M-'+num(.7*d)+' 0h'+num(1.4*d)+'M0 -'+num(.7*d)+'v'+num(1.4*d)});
+       pins.push([pin,x+sign*(w/2-3.7),edge*(H-4.)/r])
+     }
+     n._inkRoll=u=>{
+       const t=pivot+u;put(t);
+       attrs(div,{d:(large?[-21,-1.3,19.7]:[]).map(delta=>{
+          let a=t+delta/r;return Math.cos(a)>0?'M'+num(x-15.7+r*rx*Math.cos(a))+' '+num(r*Math.sin(a))+'h31.4':''
+       }).join('')});
+       for(const [pin,X,A] of pins)surfaceMark(pin,X,t+A,r,rx)
+     }
+   }else{
+     const flat=k===12;
+     const C=Math.cos(a),S=Math.sin(a),base=r*S;
+     const radius=r,X=k===3&&x===179?184.64:x;
+     const isSwitch=holder!==n;
+     if(flat&&!isSwitch)n.removeAttribute('transform');
+     n._inkRoll=t=>{
+        const a1=pivot+t,c1=Math.cos(a1),s1=Math.sin(a1);
+        const alpha=slow(bound((c1+(isSwitch?.01:.045))/.21));
+        const sv=Math.max(.015,c1),f=flat?sv:sv/Math.max(.08,C),h=flat?-rx*s1:rx*(S-s1)/Math.max(.08,C);
+        const lx=flat&&!isSwitch?0:x+r*rx*C,ly=flat&&!isSwitch?0:base;
+        const shiftX=X+rx*radius*c1-lx-h*ly,shiftY=radius*s1-f*ly;
+        attrs(holder,{transform:'matrix('+[1,0,h,f,shiftX,shiftY].map(num).join(' ')+')',opacity:num(alpha)});
+        if(isSwitch){
+          holder.style.pointerEvents=alpha>.2?'':'none';
+          holder.style.visibility=alpha>.12?'':'hidden';
+          if(holder.hasAttribute('tabindex'))attrs(holder,{tabindex:alpha>.12?0:-1})
+        }
+     }
+   }
+   n._inkRoll(0)
+ }
+}
+function restoreWitness(parts,k){
+ const fs=parts.focal?.[0];if(!fs?._index)return;
+ const rx=perspective(k),x=+fs.dataset.x,H=+fs.dataset.h;
+ for(const m of parts.mark){
+   const mat=m.transform.baseVal[0]?.matrix;if(!mat)continue;
+   const a=Math.atan2(mat.a/rx,-mat.b)+fs._index,c=Math.cos(a),s=Math.sin(a);
+   attrs(m,{transform:'matrix('+[rx*s,-c,1,0,x+rx*H*c,H*s].map(num).join(' ')+')'});
+   m.style.opacity=num(slow(bound((1.55-Math.abs(a))/.185)));m._digits?.(a)
+ }
+}
+
+
+// The foot and locking screw are separate from the revolving barrel. Project
+// their radial position, and place the far-side parts behind the opaque shell.
+function tripodAction(b){
+ const l=b.optics;l.collar??=0;l.clamp??=false;
+ const lock=()=>{l.clamp=!l.clamp;b.tell(l.clamp?gearText('脚架环已锁定','Collar locked'):gearText('脚架环已松开 · 拖动支脚旋转','Collar released · Drag the foot'),1050)};
+ const value=()=>Math.round(l.collar)+'°'+(l.clamp?gearText(' · 已锁',' · Locked'):'');
+ const dial={key:'collar',ring:'collar',label:'脚架环',get:()=>l.collar,value,min:-180,max:180,continuous:true,
+    hint:()=>l.clamp?gearText('点按松开脚架环','Tap to unlock'):gearText('脚架环 · 拖动或滚轮','Tripod collar · Drag or scroll'),
+    set(v,why){
+       if(l.clamp)return b.tell(gearText('先点按松开脚架环','Tap the collar to unlock'));
+       l.collar=num(limit(v,-180,180));const d=Math.round(l.collar/90)*90;
+       if(Math.abs(d-l.collar)<(why==='drag'?2.8:.48))l.collar=d
+    },
+    up(e,p){if(!p.moved)this.tap();else if(!l.clamp&&Math.abs(l.collar%90)<3.5)this.set(Math.round(l.collar/90)*90)},
+    step(d){this.set(l.collar+d*15)},
+    tap(){if(l.clamp)return lock();this.set(l.collar>=179?-90:90*(Math.floor(l.collar/90)+1))}
+ };
+ return {dial,screw:{key:'collarLock',label:()=>l.clamp?'松开脚架环':'锁紧脚架环',tap:lock,pressed:()=>l.clamp,value}}
+}
+function registerTripod(b,z){
+ const k=b.lens;if(k!==3&&k!==12)return;
+ const l=b.optics,sigma=k===12,rx=perspective(k),A=sigma?363:252,Z=sigma?397:284,R=sigma?78.5:82;
+ const {barrel:root}=z,{dial,screw}=tripodAction(b);
+ const ink='#2a2d2d',hair='#646766',paper='#fffefa',tone=n=>'url(#'+b.uid+'barrel-'+n+')',finish=tone(sigma?'satin':'ivory'),steel=tone('alloy');
+ const group=(p,cl)=>svgEl(p,'g',{class:cl,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const path=(p,d,fill='none',sw=.56,stroke=ink)=>svgEl(p,'path',{d,fill,'stroke-width':sw,stroke:sw?stroke:'none'});
+ const el=(p,x,y,rx,ry,fill,sw=.58,c=ink)=>svgEl(p,'ellipse',{cx:x,cy:y,rx,ry,fill,'stroke-width':sw,stroke:c});
+ if(!sigma){
+   // These are part of the archived flat drawing. Hide the complete original
+   // support and not just the outline, including its hatch and inner border.
+   let old=q(root,'path[d^="M248 74Q246"]');
+   for(let i=0;old&&i<7;i++){old.style.display='none';old=old.nextElementSibling}
+   const knob=q(root,'g[transform*="translate(278 64)"]');if(knob)knob.style.display='none';
+ }
+ const wall=fadePart(b,group(root,'tripodSurface'),936,554);
+ if(!sigma){
+    const arc='a'+num(rx*R)+' '+R+' 0 0 ';
+    const start=A+.43;
+    path(wall,'M'+start+' -82H281.4Q284 -82 284 -80.1a'+num(rx*80.1)+' 80.1 0 0 1 0 160.2Q284 82 281.4 82H'+start+arc+'0 0 -164Z',finish,.71);
+    path(wall,'M253.6 -82'+arc+'1 0 164M282 -81.8'+arc+'1 0 163.6','none',.39,hair);
+    path(wall,'M254.28 -81.7'+arc+'1 0 163.4','none',.36,paper)
+ }
+ let friction;
+ if(!sigma){
+   const etch=fadePart(b,group(root,'torqueScale'),1658,640);
+   const smoothLabel=engravedLine(etch,'SMOOTH',4.2,600,.021,ink,{offset:-14.4,max:18.4});
+   const tightLabel=engravedLine(etch,'TIGHT',4.2,600,.021,ink,{offset:12.3,max:14.2});
+   const arrow=path(etch,'','none',.46);
+   const tick=path(etch,'','none',.67);
+   friction=(turn)=>{
+     const a=barrelDatum(b)+.91+turn,r=81;
+     stampCylinder(smoothLabel,139.35,a,r,rx);stampCylinder(tightLabel,139.35,a,r,rx);
+     const point=(x,t)=>num(x+rx*r*Math.cos(t))+' '+num(r*Math.sin(t));
+     attrs(arrow,{d:'M'+point(139.1,a-.041)+'Q'+point(139.1,a)+' '+point(139.1,a+.041)+'m-1 -1.2l1 1.2 1 -1.2M'+point(139.1,a-.041)+'l-1 1.2m1 -1.2l1 1.2',opacity:num(slow(bound((Math.cos(a)+.02)/.19)))});
+     const i=a+(l.resistance-.5)*.54;
+     attrs(tick,{d:'M'+point(143.1,i)+'h2.54',opacity:num(bound(Math.cos(i)*6))})
+   }
+ }
+ const marks=[];
+ for(let i=-1;i<=1;i++){
+   const n=group(wall,'collarRegistration');
+   path(n,'M-5 0H-.94','none',.8);path(n,'M-2 -.82H-.92','none',.29,hair);
+   marks.push([n,barrelDatum(b)+Math.PI*i*.5])
+ }
+ const near=fadePart(b,group(root,'tripodHardware nearSupport'),1151,757);
+ const far=fadePart(b,group(root,'tripodHardware farSupport'),1151,757);
+ root.insertBefore(far,root.firstChild);
+ const pickup=group(root,'tripodAdjust');
+ bandTarget(b,pickup,[A+1,Z-1,R],dial);
+ root.append(near);
+ function leg(parent,front){
+    const piece=group(parent,'tripodFoot'),lip=path(piece,'',finish,.73),side=group(piece,'tripodSide');
+    if(sigma){
+      // The riser is one casting. The dovetail is the only removable plate.
+      path(side,'M362.6 73.7L362.6 83.4Q362.5 90.8 355.9 92.4Q352.1 93.6 352.1 96.8V103.5C346.2 111.6 338.6 115.8 325 115.8L211 116.65Q204.9 116.7 204.6 122.1V129.9Q204.9 134.9 210.4 135H345.7Q349.1 134.9 353 131.6L365.4 122.4Q368.5 120.3 373.1 120.3H391Q396.9 120.2 397 114.4V73.7',finish,.92);
+      path(side,'M204.9 127.9L209 124.4H343.9Q349 124.1 353 122.8L363.6 119L351.4 129.5Q349.8 131 346 131H209Z',tone('recessed'),.52);
+      path(side,'M206 131.6L345.2 131.58M207 121H327Q348 120.7 357.1 106.5M352.2 103.7H396.9M353.7 105.3H396','none',.47,hair);
+      path(side,'M366 81Q365.7 92.2 358 94.7Q356.5 95.1 356.8 101.1M394.4 80.9V100.3','none',.38,'#767978');
+      path(side,'M209.1 125.73H341.8M354 106.1H395','none',.56,paper);
+      for(const x of [236,285,334]){el(side,x,122.68,.99,.93,paper,.35);path(side,'M'+num(x-.67)+' 122.7h1.34','none',.31)}
+      svgEl(side,'text',{x:311,y:123.94,'font-size':3.26,'text-anchor':'middle','font-weight':570,'font-family':'Arial',fill:ink,stroke:'none'},'3/8″')
+    }else{
+      path(side,'M252.4 76.3Q247.8 86.1 238.4 101.6Q233.4 110 218.4 110.6L180 112.5C171 112.9 165.1 115.7 164.7 121.3L164.8 125.6Q165.1 130 171.3 132.1Q180 135.4 194 135.7H232.3Q247 135.5 254.3 123.9L275.8 88.3Q279.9 81.8 280.1 76.3',finish,.97);
+      path(side,'M165 121.2C169 125.7 181 126.3 188.3 126.2L224.7 125.5C239.6 125.2 244.3 121.1 248.9 113.9L269.9 80.3','none',.57);
+      path(side,'M166.6 126.4Q171.4 131.6 195 131.6L229.6 131.3C240.6 131.3 247 128.9 252 120.6L273.7 84.6','none',.45,hair);
+      path(side,'M174 116Q196 114.7 221 114.3C233.5 114 239.3 109.7 242 105.4L255.7 82.6','none',.44,hair);
+      path(side,'M192 123.6Q216 122.9 227 121Q240.5 119.2 246.6 109.3Q238.5 120.9 222 121.7Z','#9a9d9c',0)
+    }
+    const sole=group(piece,'shoeBottom');piece.insertBefore(sole,side);
+    const lo=sigma?211:184,hi=sigma?341:232;
+    for(const v of [-10.3,10.3]){
+      path(sole,'M'+lo+' '+v+'H'+hi,'none',.46,hair);
+      path(sole,'M'+lo+' '+num(v*.84)+'H'+hi,'none',.38,paper)
+    }
+    for(const x of (sigma?[237,276.5,316]:[197,221])){
+       el(sole,x,0,4.01,4.01,steel,.51);el(sole,x,0,2.89,2.89,'#595c5b',.44);
+       path(sole,'M'+num(x-2.2)+' -1.2q1.86 -2.09 4.2 -.28','none',.45,paper)
+    }
+    b.connect(piece,{...dial,key:front?'tripodFoot':'farFoot'});
+    return {piece,lip,side,sole}
+ }
+ const frontLeg=leg(near,true),backLeg=leg(far,false);
+ function knob(parent,front){
+    const caseNode=group(parent,'tripodScrew'),base=group(caseNode,'keybase');
+    const r=sigma?15.6:10.6,h=sigma?16:19;
+    const socket=path(base,'',tone('recessed'),.64),nut=group(caseNode,'keyhead');
+    const grip=path(nut,'',finish,.76),ribs=path(nut,'','none',.44);
+    const end=el(nut,0,h,r,4,steel,.69),cap=el(nut,0,h,r-1.4,3,finish,.51);
+    const glint=path(nut,'','none',.48,hair);
+    b.connect(caseNode,{...screw,key:front?'collarLock':'farCollarLock'});
+    return {caseNode,base,socket,nut,grip,ribs,end,cap,glint,r,h}
+ }
+ const frontKey=knob(near,true),backKey=knob(far,false);
+ const show=(node,on)=>{attrs(node,{display:on?'inline':'none','aria-hidden':on?'false':'true',tabindex:on?0:-1})};
+ const renderLeg=(angle)=>{
+   const sn=Math.sin(angle),cs=Math.cos(angle),towards=sn>=-.016;
+   const {side,piece,lip,sole}=towards?frontLeg:backLeg;
+   show(frontLeg.piece,towards);show(backLeg.piece,!towards);
+   const t=(sigma?14.7:15.8)*Math.sign(cs||1);
+   const point=(x,y,z)=>num(x+rx*(y*sn+z*cs))+' '+num(y*cs-z*sn);
+   // Opening the top or the underside exposes an actual thickness, even
+   // when the side is seen edge-on. No duplicate line through the riser.
+   const top=sigma?[[397,74],[362.6,74],[362.6,86],[352.1,94],[352.1,103.5],[344,112],[331,115.8],[210,116.65],[204.7,121.5]]:
+     [[280.1,76.3],[252.4,76.3],[238.4,101.6],[232.3,108.5],[218,110.6],[180,112.5],[170,114.4],[164.75,121.2]];
+   const base=sigma?[[362.6,74],[397,74],[397,116],[394,120],[370,120.3],[350,134.9],[210,135],[204.7,130],[204.7,121.5]]:
+     [[252.4,76.3],[280.1,76.3],[276,88.3],[254,124],[245,134.2],[233,135.7],[190,135.7],[170.7,132.1],[164.8,125],[164.75,121.2]];
+   // The lower face is visible when the foot turns toward the eye.
+   // Walk the actual radiused front corners of the plate, not a straight
+   // diagonal across the indentation between bracket and dovetail.
+   const outside=towards?base:top;
+   const tip=sigma?204.65:164.73,sy=sigma?124:123.1;
+   const chain=outside.slice(0,-1);
+   const stepPt=(v,P)=>point(P[0],P[1],v);
+   const d='M'+chain.map(p=>stepPt(-t,p)).join('L')+
+      'Q'+point(tip,sy+(towards?4:-3.4),-t)+' '+point(tip,sy,-t*.69)+
+      'Q'+point(tip-1.17,sy,0)+' '+point(tip,sy,.69*t)+
+      'Q'+point(tip,sy+(towards?4:-3.4),t)+' '+chain.slice().reverse().map(p=>stepPt(t,p)).join('L')+'Z';
+   attrs(lip,{d,opacity:num(bound(Math.abs(sn)*4.8))});
+   attrs(sole,{transform:'matrix('+[1,0,rx*cs,-sn,rx*sn*(sigma?135:135.65),cs*(sigma?135:135.65)].map(num).join(' ')+')',
+     opacity:num(slow(bound((sn-.21)/.37)))});
+   attrs(side,{transform:'matrix('+[1,0,rx*sn,cs,rx*t*cs,-t*sn].map(num).join(' ')+')',opacity:num(bound(Math.abs(cs)*7.5))})
+ };
+ function renderNut(beta){
+   const sn=Math.sin(beta),cs=Math.cos(beta),facing=cs>=0;
+   const g=facing?frontKey:backKey;
+   show(frontKey.caseNode,facing);show(backKey.caseNode,!facing);
+   const a=Math.hypot(rx*cs,sn),rot=Math.atan2(-rx*cs,sn)*180/Math.PI;
+   const u=sigma?379.6:262.7,corner=sigma?R-.3:R-2.5;
+   const ex=u+rx*corner*cs,ey=corner*sn;
+   attrs(g.caseNode,{transform:'translate('+num(ex)+' '+num(ey)+') rotate('+num(rot)+')'});
+   const r=g.r,h=num(a*g.h),tube=num(r*Math.sqrt(1-rx*rx)*Math.abs(cs)),face=Math.max(.52,tube);
+   const gap=num((l.clamp?2.6:4.55)*a),w=num(r*(sigma?.93:1.26));
+   attrs(g.socket,{d:'M-'+w+' -3.1Q-'+w+' '+num(gap+2.8)+' 0 '+num(gap+face*.54)+'Q'+w+' '+num(gap+2.8)+' '+w+' -3.1Q'+w+' -7.9 0 -7.9T-'+w+' -3.1Z'});
+   shift(g.nut,0,gap);
+   attrs(g.grip,{d:'M-'+r+' 0a'+r+' '+face+' 0 0 1 '+num(2*r)+' 0V'+h+'a'+r+' '+face+' 0 0 1 -'+num(2*r)+' 0Z'});
+   const N=sigma?10:7;let cuts='';
+   for(let i=-N;i<=N;i++){
+     const p=i*Math.PI*.472/N+(l.clamp?0:.029);
+     const x=num(r*Math.sin(p)),y=num((facing?-1:1)*face*Math.cos(p));
+     cuts+='M'+x+' '+y+'v'+num(h)
+   }
+   attrs(g.ribs,{d:cuts});
+   attrs(g.end,{cy:h,ry:face});attrs(g.cap,{cy:h,ry:num(face*.841)});
+   attrs(g.glint,{d:'M-'+num(r*.63)+' '+num(h+face*.4)+'q'+num(r*.51)+' '+num(face*.42)+' '+num(r*1.13)+' '+num(face*.12)})
+ }
+ let turn=0,state;
+ function pose(u){
+   turn=u;const angle=l.collar*Math.PI/180-u;
+   const stamp=num(angle)+' '+l.clamp+' '+l.resistance;if(stamp===state)return;state=stamp;
+   attrs(wall,{'data-collar':l.collar,'data-locked':+l.clamp});
+   friction?.(turn);renderLeg(angle);renderNut((sigma?-.882:.874)-angle);
+   for(const [n,a] of marks)surfaceMark(n,A+6.51,a-angle,R+.02,rx)
+ }
+ z.tripodTurn=pose;b.watch(()=>pose(turn));pose(0)
 }
 
 
@@ -5894,6 +6300,13 @@ function cutGrip(n,def,k,I,b){
  const arc=(x,dx)=>'M'+at(x,.012)+'A'+num(rx*h)+' '+h+' 0 0 1 '+at(x,Math.PI-.012);
  const line=(weight,col,opacity=1,d='')=>svgEl(draw,'path',{d,stroke:col,'stroke-width':weight,opacity,fill:'none','stroke-linecap':'round'});
  const edge=kind==='pale'?'#acafae':'#595c5b';
+ // Round the dividing lands with the ribbed ring instead of leaving
+ // a dashed slit in the centre of the rubber grip.
+ const mid=(a+z)*.5,lands=kind==='kit'?[54.8,60.46]:kind==='heavy'?[mid-(z-a)*.0485,mid+(z-a)*.0485]:kind==='split'||kind==='ef'?[mid]:[];
+ for(const x of lands){
+   line(.39,'#5a5d5c',.69,arc(x-.31));
+   line(.46,'#fffefa',.95,arc(x+.23))
+ }
  line(.63,edge,.82,arc(a+.37)+arc(z-.47));
  line(.43,'#fffefa',.95,arc(a+.97)+arc(z-.93));
  const back=line(mesh?.57:pale?.5:fine?.64:1.03,pale?'#cdd0d0':'#9da09f',mesh?.45:.69);
@@ -5956,50 +6369,62 @@ function cutGrip(n,def,k,I,b){
 
 // Sliding mechanical distance scales, in metres and feet. The index line is fixed.
 function focusWindow(b,root,I){
- const l=b.optics,x=l.p.distance;if(!x)return;
- const win=q(root,'[data-roll^="'+x+',0,"]');if(!win)return;
- const h=+win.dataset.roll.split(',')[2],rx=perspective(l.k);
- const w=({9:18,11:22,12:23,13:19})[l.k];
- const tints=['satin','alloy','recessed'];let f=0;
- for(const n of [...win.children]){
-  if(n.matches('g[aria-label]')&&!['m','ft'].includes(n.getAttribute('aria-label')))n.style.display='none';
-  if(n.matches('path')){
-   const fill=n.getAttribute('fill'),d=n.getAttribute('d');
-   if(fill!=='none'&&f<3)attrs(n,{fill:I[tints[f++]]});
-   if(fill==='none'&&(n._bounds||n.getBBox()).width<1.45)n.style.display='none'
-  }
- }
- const base=fadePart(b,svgEl(win,'g',{class:'metricScale','pointer-events':'none'}),2230,425);
- const pos=(a,dx)=>num(x+dx+rx*h*Math.cos(a/h))+' '+num(h*Math.sin(a/h));
- const ticks=svgEl(base,'path',{fill:'none',stroke:'#434646','stroke-width':.33});
+ const l=b.optics,k=l.k,id=l.p.distance;if(!id)return;
+ const win=q(root,'[data-roll^="'+id+',0,"]');if(!win)return;
+ // The distance scale lies behind a rolled window. Project each lip at the
+ // two silhouette limits, retaining a narrow highlight only on the glass.
+ const x=k===12?336.6:id,h=k===12?75.2:+win.dataset.roll.split(',')[2],rx=perspective(k);
+ const w=({9:20,11:24,12:25,13:21})[k];
+ for(const n of win.children)n.style.display='none';
+ win.removeAttribute('transform');
+ const casework=fadePart(b,svgEl(win,'g',{class:'distanceHousing','pointer-events':'none'}),1780,482);
+ const base=fadePart(b,svgEl(win,'g',{class:'metricScale','pointer-events':'none'}),2155,439);
+ const path=(n,fill,stroke,width)=>svgEl(n,'path',{fill,stroke,'stroke-width':width,'stroke-linecap':'round'});
+ const lips=[path(casework,I.satin,'#343736',.56),path(casework,I.alloy,'#484b4a',.44),path(casework,I.recessed,'#262928',.59)];
+ const glint=path(casework,'#fffefa','none',0);attrs(glint,{opacity:.71});
+ const index=path(base,'none','#2c2f2f',.53),ir=path(base,'none','#575a59',.53),ticks=path(base,'none','#434646',.34);
+ const metres=engravedLine(base,'m',4.12,570,.02,'#2b2e2e'),feet=engravedLine(base,'ft',3.8,570,.02,'#5f6261');
  const values=({
    9:[.28,.35,.5,.7,1,2,Infinity],11:[1.2,1.5,2,3,5,10,Infinity],
    12:[.6,1,1.5,2,3,5,10,Infinity],13:[.35,.4,.5,.7,1,1.5,3,Infinity]
- })[l.k];
+ })[k];
  const labels=values.map(v=>{
-   const scale=1-l.p.near/v;
-   const group=svgEl(base,'g',{});
-   const type=(txt,dx,size,colour)=>{const n=svgEl(group,'text',{x:0,y:dx,'dominant-baseline':'central','text-anchor':'middle',fill:colour,stroke:'none','font-family':'Arial','font-size':size,'font-weight':600});n.textContent=txt};
-   type(isFinite(v)?String(v).replace(/^0\./,'.'):'∞',-.7,isFinite(v)?4.12:6.1,'#2b2e2e');
-   if(isFinite(v))type(String(+(v/.3048).toFixed(v<.9?1:0)),4.31,3.48,'#5e6161');
-   return {scale,group}
+   const scale=1-l.p.near/v,group=svgEl(base,'g',{});
+   const metric=engravedLine(group,isFinite(v)?String(v).replace(/^0\./,'.'):'∞',isFinite(v)?4.07:6.1,570,.01,'#2b2e2e');
+   const feet=isFinite(v)?engravedLine(group,String(+(v/.3048).toFixed(v<.9?1:0)),3.6,560,.004,'#5e6161'):null;
+   return {scale,group,metric,feet}
  });
- // Use a slightly expanded far end so the infinity symbol is legible.
  const toArc=u=>.65*u+.35*(1-Math.pow(Math.max(0,1-u),.55));
- let old=-1;
- b.watch(()=>{
-  if(old===l.focus)return;old=l.focus;
-  let d='';
-  for(const {scale,group} of labels){
-    const dz=114*(toArc(old)-toArc(scale)),ang=dz/h;
-    const op=bound((22-dz)/4)*bound((dz+18)/4);
-    attrs(group,{opacity:num(op)});
-    if(!op)continue;
-    attrs(group,{transform:'matrix('+num(rx*Math.sin(ang))+' '+num(-Math.cos(ang))+' 1 0 '+pos(dz,0)+')'});
-    if(op>.5)d+='M'+pos(dz,-4.6)+'h1.22'
-  }
-  attrs(ticks,{d});win.dataset.reading=focusText(l)
- })
+ let old=-1,theta,prior;
+ const P=(dx,a)=>num(x+dx+rx*h*Math.cos(a))+' '+num(h*Math.sin(a));
+ function graduate(){
+   if(old===l.focus&&prior===theta)return;
+   prior=theta;old=l.focus;
+   let d='';
+   for(const {scale,group,metric,feet} of labels){
+     const dz=114*(toArc(old)-toArc(scale)),a=theta+dz/h;
+     const op=bound((22-dz)/4)*bound((dz+18.3)/4);
+     attrs(group,{opacity:num(op)});
+     if(!op)continue;
+     stampCylinder(metric,x-.74,a,h,rx);
+     if(feet)stampCylinder(feet,x+4.22,a,h,rx);
+     if(op>.5&&Math.cos(a)>.018)d+='M'+P(-4.6,a)+'h1.15'
+   }
+   attrs(ticks,{d});win.dataset.reading=focusText(l)
+ }
+ win._inkRoll=t=>{
+   const a=win._seat+t;if(a===theta)return;theta=a;
+   for(let i=0;i<3;i++)attrs(lips[i],{d:curvedFrame(x,h,rx,w,-30,30,3.58,a,[0,1.03,2.31][i])});
+   const A=a+4/h,B=Math.min(Math.PI/2,a+18.55/h),C=Math.max(-Math.PI/2,A);
+   const half=w/2-2.93;
+   attrs(glint,{d:B>C?'M'+P(-half,C)+'L'+P(half,B)+'L'+P(half,Math.min(1.571,B+.052))+'L'+P(-half,C+.03)+'Z':''});
+   const pt=(dx,z)=>P(dx,a+z/h),vis=(z=0)=>num(slow(bound(Math.cos(a+z/h)/.14)));
+   attrs(index,{d:'M'+pt(-4.32,0)+'L'+pt(-w/2-1.5,0)+'M'+pt(-w/2-.8,-4.9)+'Q'+pt(-w/2-.8,0)+' '+pt(-w/2-.8,4.9),opacity:vis()});
+   attrs(ir,{d:'M'+pt(-4.82,-2)+'L'+pt(-6.2,-2.9)+'L'+pt(-6.2,-5.45),opacity:vis(-5.45)});
+   stampCylinder(metres,x-.74,a-22.7/h,h,rx);stampCylinder(feet,x+4.22,a-22.7/h,h,rx);
+   graduate()
+ };
+ win._inkRoll(0);b.watch(graduate)
 }
 function finishLens(b,root,parts,front){
  const k=b.lens,I=lensInks(b,root);
@@ -6040,7 +6465,7 @@ function finishLens(b,root,parts,front){
  for(const e of qa(root,'.controlUnit [fill="#faf9f5"]'))attrs(e,{fill:e.closest('.thumb')?I.alloy:I.satin});
  for(const e of qa(root,'.controlUnit .thumb path[fill="none"]'))attrs(e,{stroke:'#3e4040'});
  for(const e of qa(root,'.focal text'))attrs(e,{'font-weight':'550'});
- barrelLetters(b,root,k);
+ markBearing(b,root,parts);barrelLetters(b,root,k);
  const trim=fadePart(b,svgEl(root,'g',{class:'caseSeams','pointer-events':'none'}),939,638);
  const pl=(d,sw=.38,c='#555858',f='none')=>svgEl(trim,'path',{d,stroke:c,'stroke-width':sw,fill:f});
  const from=(a,h,ang)=>num(a+rx*h*Math.cos(ang))+' '+num(h*Math.sin(ang));
@@ -6097,7 +6522,7 @@ function finishLens(b,root,parts,front){
   };
   tube._sleeve=b.sleeve;
  }
- focusWindow(b,root,I);
+ focusWindow(b,root,I);registerEmbossing(b,root,k);
  let roll=0;
  const track=tracks.find(t=>t.role===(k===10?'focus':'zoom'));
  const rolling=parts.rolling[0];
@@ -6113,7 +6538,7 @@ function finishLens(b,root,parts,front){
  b.watch(()=>{
    for(const t of tracks){
      if(t===track)continue;
-     const phase=t.role==='focus'?(l.focus-.66)*1.55:t.role==='control'?(l.switches.CONTROL===2?l.focus*1.81:fIndex(l)*.167):t.role==='resistance'?l.resistance*1.13:0;
+     const phase=t.role==='focus'?(l.focus-.66)*1.55:t.role==='control'?((l.switches.CONTROL??1)!==1?l.focus*1.81:fIndex(l)*.167):t.role==='resistance'?l.resistance*1.13:0;
      if(t.angle!==phase){t.angle=phase;t.turn(phase+roll)}
    }
    if(tube&&!b.intro)b.sleeve?.(Math.abs(parts.movingCell[0]?.transform.baseVal[0]?.matrix.e||0))
@@ -6220,21 +6645,8 @@ function sportsLens(b,root){
  text(scaleMark(labels,368,-20,78.5),0,0,'SIGMA',6.42,ink,780,-90);
  text(scaleMark(labels,317,-58,75.2),0,0,'018',3.48,ink,700,-90);
  const foot=layer(root,'s018-collar',846,634);
- // Integrated ring, rounded riser, and the full length dovetail.
- path(foot,'M365 71L365 82C365 91 359.6 92 354 94L354 103Q347 115 325 116.4L210 119Q205 119.5 205 123L205 131Q207 135.3 213 135.3H349L365 124Q370.6 120.1 376 120H391Q397 120 398 114.2V72Q383 78.5 365 71Z',body,.93);
- path(foot,'M354 103L393 103Q397 102.6 398 99L398 106H367C360 106 357 110 353 115Q349 119 338 120L209 123L205 122.3Q207 119 210 119L325 116.4Q344 116 354 103Z',steel,.57);
- path(foot,'M205 128.6L207 127H351L356 124.5L369 121L349 135H211Q205 135 205 128.6Z',grip,.61);
- path(foot,'M206 130H351L346 133.8H210ZM210 122.2L328 120.4','none',.45,ink);
- path(foot,'M353 102.2H393M358 103.8H390M364 85V99M395 78V100M208 126H347','none',.46,soft);
- path(foot,'M365 74Q369 83.2 390 77.3L391 97.3Q390 99.2 388 99.2H368Q364 98.1 366.8 94.4L370 89Z',grip,.43);
- for(const x of [216,254,335])screw(foot,x,124.4,1.26);
- text(foot,290,124.6,'3/8″',3.78,ink,570);
+ // The registered support and lock are rendered with the whole assembly.
  const lug=scaleMark(foot,381,29,78.5);rect(lug,-6.3,-17,12.6,34,2.8,steel,.69);rect(lug,-5,-13.4,9.8,28.1,1.8,deep,.49);path(lug,'M-5 -12.2H4.9V9L-5 10.3Z',body,.52);
- const knob=g(foot,'collarLock',{transform:'translate(388 -73) rotate(-22) scale(.945)'});
- path(knob,'M-17 8V-9Q0 -19 17 -9V8Q14 19 0 19Q-13.4 18.4 -17 8Z',grip,.73);
- let hatch='';for(let i=-11;i<=11;i++){const t=i/11*Math.PI*.48;hatch+='M'+n(16.6*Math.sin(t))+' '+n(-6.8+10.4*Math.cos(t))+'v14.5'}
- path(knob,hatch,'none',.51);el(knob,0,-7,17.24,11.2,steel,.84);el(knob,0,-7.6,15.34,9.8,body,.53);
- path(knob,'M-12 -11Q0 -19 12 -11','none',.42,white);
  const bank=layer(root,'s018-controls',2070,495);
  const base=group(bank,338.2,7.8,75.2);
  rect(base,-17,-42,34,84,4.9,grip,.65);rect(base,-15.9,-40.9,31.8,81.8,4.3,body,.41);
@@ -6268,7 +6680,7 @@ function sportsLens(b,root){
  toggle(1,'FOCUS',338.2,-24,75.2,23.4);
  toggle(4,'LIMIT',338.2,-3.6,75.2,24.8);
  toggle(2,'OS',338.2,16.9,75.2,23.9);
- toggle(3,'CUSTOM',338.2,39.1,75.2,23.4);
+ toggle(3,'CUSTOM',338.2,36.9,75.2,23.4);
  // The distance window is on the adjacent face. Only the upper edge of the
  // window turns into view from the switches side of the lens.
  const win=source.window;
@@ -6300,7 +6712,7 @@ const shadeTypes={
  3:['ET-83F (WIII)',1.9,76.9,93.6,126.8,0,0,13.65],
  9:['EW-83E',6.9,76.8,98.7,50.9,32.9,20.4,13.7],
  11:['ET-74',9.5,79.2,92.5,149.8,0,0,33.2],
- 12:['LH1144-01',54.2,104.3,110.1,82.1,0,0,6.4],
+ 12:['LH1144-01',53.6,104.15,108.95,83.9,0,0,2.42],
  13:['EW-83J',10.5,78.5,87.2,79.3,42.5,21.2,6.8],
  15:['EW-60C',4.35,64.95,85.2,43.5,0,0,1.7]
 };
@@ -6346,7 +6758,7 @@ function hoodMeridian(k,H){
      const shoulder=bound(f*(span-land)/3.1);
      return heel+.53*s+(rim-heel-jump-.53)*f+jump*shoulder*shoulder*(3-2*shoulder)
    }
-   if(k===12)return heel+.36*s+(rim-heel-.36)*bound((h+seat-land)/(span-land-30.2));
+   if(k===12){const run=bound((h+seat-land)/(span-land-30.2));return heel+.27*slow(s)+(rim-heel-.27)*run}
    if(k===15){
      const shoulder=slow(bound(f*(span-land)/17.4));
      return heel+.43*s+9.85*shoulder+(rim-heel-10)*f-.28*slow(bound((f-.978)/.022))
@@ -6419,7 +6831,13 @@ function faceShade(b,root,H,unclip){
    attrs(rails,{d:hints+(k===3?stroke(.348,.53,.668,.34):''),opacity:.57});
    attrs(trim,{d:outline(1,.48)});attrs(grip,{d:out+foot})
  };
- const w=edge+9;
+ if(k===12){
+   const mount=svgEl(ring,'g',{class:'shadeFastener',transform:'translate(0 '+num(edge-1.38)+')',stroke:'#2b2e2e','stroke-width':.62,fill:bead,'pointer-events':'none'});
+   svgEl(mount,'path',{d:'M-4.2 0H4.2V5.8H-4.2Z'});
+   svgEl(mount,'rect',{x:-9.48,y:4.5,width:18.96,height:11.4,rx:1.65});
+   for(let i=-7;i<=7;i+=1.42)svgEl(mount,'path',{d:'M'+num(i)+' 6v8.3',fill:'none','stroke-width':.42})
+ }
+ const w=edge+(k===12?19:9);
  return {upper:ring,hit:grip,pose,frame:[-w,-w,2*w,2*w]}
 }
 function sideShade(b,root,H,unclip){
@@ -6430,7 +6848,7 @@ function sideShade(b,root,H,unclip){
  const ink='#2d302f',graphite='#656867',glint='#fffefa';
  const defs=q(root,'defs')||svgEl(root,'defs');
  const ramp=(key,stops)=>tintRamp(defs,uid+key,stops);
- const liner='#fbfaf9';
+ const liner=sh?ramp('lined',[[0,'dde0e0'],[.18,'f8f7f6'],[.59,'fefefc'],[.85,'f0efee'],[1,'d2d5d4']]):'#fbfaf9';
  const coat=ramp('coat',[[0,'eae9e8'],[.1,'fffefd'],[.26,'fffefa'],[.62,'fdfdfb'],[.93,'f1f1ef'],[1,'fcfbfa']]);
  const cuff=ramp('cuff',[[0,'b4b7b7'],[.13,'e3e2e1'],[.29,'fbfbf9'],[.72,'f0efee'],[.95,'c1c4c4'],[1,'f3f2f1']]);
  const bottom=fadePart(b,svgEl(root,'g',{class:'shadeInside','pointer-events':'none'}),2444,609);
@@ -6454,6 +6872,16 @@ function sideShade(b,root,H,unclip){
  const score=contour(inside,0,'none',graphite);
  attrs(innerEdge,{class:'innerRebate',opacity:.89});attrs(cast,{opacity:.35});
  attrs(recess,{opacity:.87});attrs(bounce,{opacity:.94});attrs(score,{class:'grooveHints',opacity:.56});
+    if(sh){
+     const a=(dx,r,t)=>[-L+dx+rho*r*Math.cos(t),r*Math.sin(t)];
+     const inner=(dx,r,from,to,w)=>hairline(t=>a(dx,r,t),from,to,w,.08,36);
+     const rolled=inner(1.18,T-1.53,1.61,4.675,1.49)+inner(1.76,T-3.08,1.75,3.2,.88);
+     const nearWall=inner(-4.38,T-5.1,-1.49,1.37,5.68)+inner(-8.91,T-6.57,-.46,1.2,1.04);
+     penMark(inside,rolled,.78);
+     penMark(inside,nearWall,.41);
+     penMark(inside,inner(8.9,T-4.42,2.08,4.11,.69)+inner(14.8,T-7.62,3.18,4.08,.42),.57);
+     penMark(inside,inner(4.31,T-1.89,1.83,4.25,.81)+inner(-7.68,T-5.4,-1.29,.29,.87),.94,paperLight)
+   }
  function projectLining(angle){
    const section=(side,u,offset)=>{
      const a=side?PI*(u-.5):PI*(1.5-u),h=reach(a-angle),r=radius(h);
@@ -6463,7 +6891,7 @@ function sideShade(b,root,H,unclip){
    // On the near half the contact shadow falls back into the opening.
    // On the opposite half there is only the bevel and its reflected line.
    const sweep=(near,d,u,v,w,bend=0)=>hairline(t=>section(near,t,d),u,v,w,bend,Math.ceil((v-u)*(wing?56:32))+4);
-   const depth=Math.min(1,rho*T/20),wide=wing?3.55:6.9*depth;
+   const depth=Math.min(1,rho*T/20),wide=wing?3.55:sh?4.8:6.9*depth;
    attrs(innerEdge,{d:sweep(false,1.31,.013,.983,2.27)+sweep(false,3.32,.057,.508,.74)});
    attrs(cast,{d:sweep(true,wide*.5,.005,.94,wide*1.14,.17)+sweep(false,2.6,.01,.8,2.34)});
    attrs(recess,{d:sweep(true,1.58,.023,.951,3.24)+sweep(true,4.33,.4,.841,.81)});
@@ -6471,7 +6899,7 @@ function sideShade(b,root,H,unclip){
    // Hint at ribbed plastic with fragments, never a continuous grating.
    // A felt or plain inner wall gets no simulated grooves.
    let d='';
-   if(k===3||k===12){
+   if(k===3){
      d=sweep(false,6.64,.115,.685,.79)+sweep(false,13.08,.247,.49,.51);
      if(k===3)d+=sweep(false,7.11,.755,.899,.46)
    }else if(k===2)d=sweep(false,5.63,.054,.41,.54);
@@ -6486,7 +6914,7 @@ function sideShade(b,root,H,unclip){
  curlPen(texture,(u,a)=>{
     const h=L-u*span,r=radius(h);
     return [-h+rho*r*Math.cos(a),r*Math.sin(a)]
- },span,k===3?.79:1,k+7);
+ },span,k===3?.79:sh?.57:1,k+7);
  if(k===3){
    // Smooth black rubber lip and a narrow band of reflected paper.
    // Use concentric pen lines so its edge stays distinct at small scale.
@@ -6542,8 +6970,11 @@ function sideShade(b,root,H,unclip){
       oval(bolts,x,y,1.63,1.65*Math.cos(t),'#fffefa',.48);
       path(bolts,'M'+npt(x-.83,y)+'h1.66M'+npt(x,y-.77)+'v1.54','none',.44)
    }
+ }else if(sh){
+   path(details,arc(seat-1.18,R+.16),'none',.52,graphite);
+   path(details,arc(seat-1.82,R+.18),'none',.35,glint)
  }else{
- band(heel,seat,radius(-heel),R,sh?cuff:fill('satin'),.56);
+ band(heel,seat,radius(-heel),R,fill('satin'),.56);
  path(details,arc(seat-.73,R+.19),'none',.36,graphite);
  path(details,arc(heel-.4,radius(.4-heel)),'none',.44,graphite);
  path(details,arc(heel+.76,radius(-heel)),'none',.44,glint);
@@ -6571,13 +7002,6 @@ function sideShade(b,root,H,unclip){
       penMark(details,stroke(5.76,-1.31,1.553,2.54)+stroke(7.64,.03,1.54,.78),.42);
       penMark(details,stroke(4.04,-1.37,.59,.73),.98,glint);
       path(details,arc(-L+.47,T),'none',.87,ink)
-   }else if(sh){
-      let brush='';
-      for(let i=0;i<97;i++){
-        const a=(i+.11)*PI/97-half,t=penNoise(i,10),y=T*Math.sin(a),z=-L+rho*T*Math.cos(a)+1.2;
-        brush+=nib(z,y,z+(w-2.4)*(.39+.56*t),y-.67,.51,.2)
-      }
-      penMark(details,brush,.57)
    }
  }
  const logo=svgEl(details,'g',{class:'hoodName'}),clasp=svgEl(upper,'g',{class:'hoodHardware','pointer-events':'none'});
@@ -6590,51 +7014,71 @@ function sideShade(b,root,H,unclip){
       path(dot,'M-8.87 3.1v4.91','none',.67,'#a83226')
     }
  }
- let press,unlock,locking,gate,projectGate,progress=0;
+ let press,unlock,locking,gate,projectGate,clampPose,progress=0;
+ // The mechanism moves independently of the lens. Keep its live label,
+ // accessibility state and next click on the same clock as the drawing.
+ let travelTo=null,handleNode;
+ const reverse=()=>+((travelTo??progress)<.5);
+ function indicate(){
+   if(!handleNode)return;
+   const act=pointers.get(handleNode);
+   attrs(handleNode,{'aria-valuenow':num(progress),'aria-valuetext':act.value()});
+   b.refreshHint(handleNode)
+ }
+ function runSwitch(name,draw,target,period){
+   const start=progress;travelTo=target;
+   b.motion(name,period*Math.abs(target-start),t=>draw(start+(target-start)*slow(t)),()=>{travelTo=null;draw(target)})
+ }
  if(sh){
-   // Sports hood: wide removable rubber rim, textured composite sleeve and
-   // a projecting clamping foot. No Canon index or bayonet rotation here.
-   const carbonGrain=svgEl(defs,'pattern',{id:uid+'composite',width:12.4,height:12.6,patternUnits:'userSpaceOnUse'});
-   let flecks='',silk='';
-   for(let j=0;j<17;j++){
-      const x=penNoise(j,9)*11,y=penNoise(j,17)*11;
-      flecks+=nib(x,y,x+1.12,y+.94,.4,.21);
-      silk+=nib(x,y+.53,x+.71,y+1.24,.46,.13)
+   // LH1144-01 has a rolled rubber lip and a nearly straight composite
+   // wall. Leave the front surface clean apart from two tapered glints.
+   const rim=(z,s,t,w)=>hairline(a=>[-L+z+rho*radius(L-z)*Math.cos(a),radius(L-z)*Math.sin(a)],s,t,w,.035,38);
+   penMark(details,rim(.91,-1.54,1.54,1.56)+rim(29.38,.08,1.51,.96),.85);
+   penMark(details,rim(2.24,-1.44,.45,.73)+rim(28.85,-1.33,-.26,.52),.94,paperLight);
+   let broken='';
+   for(const [a,from,to] of [[-1.41,.12,.53],[-1.36,.3,.91],[1.18,.24,.52],[1.29,.1,.76],[1.34,.49,.9],[1.43,.18,.63],[1.48,.34,.93]]){
+      broken+=hairline(t=>{const x=-L+32+t*(L+seat-37),r=radius(-x),v=a+t*.019;return [x+rho*r*Math.cos(v),r*Math.sin(v)]},from,to,.52,.03,11)
    }
-   penMark(carbonGrain,flecks,.56);penMark(carbonGrain,silk,.86,paperLight);
-   band(-L+30.9,heel-.9,radius(L-30.9),R+.56,'url(#'+uid+'composite)',0);
-   const socket=svgEl(details,'g',{transform:`translate(${seat-13.6} ${R-1})`});
-   rect(socket,-8.4,-.46,16.8,6.18,1.32,fill('alloy'),.59);
-   path(socket,'M-7.6 2.1Q0 3 7.6 2.1M-5.2 4.2H5.2','none',.44,graphite);
-   rect(socket,-4.5,5.6,9,10.6,.81,fill('bore'));
-   path(socket,'M-4 6.8l8 -.8M-4 8.8l8 -.8M-4 10.8l8 -.8M-4 12.8l8 -.8','none',.44,glint);
-   const screw=svgEl(upper,'g',{class:'hoodClamp'});
-   rect(screw,-10.3,9.4,20.6,13.1,1.87,cuff,.68);
-   oval(screw,0,22.1,10.02,1.49,fill('satin'),.49);
-   const grooves=path(screw,'','none',.58,graphite);
+   penMark(texture,broken,.65);
+   // The fastening screw belongs to this wall and revolves with it.
+   const bracket=svgEl(upper,'g',{class:'hoodClampSeat'});
+   const socket=svgEl(bracket,'g',{'pointer-events':'none'});
+   path(socket,'M-10.8 -1.31L-9.7 2Q-9 4.4 -6.7 4.4H6.7Q9 4.4 9.7 2L10.8 -1.31Q0 -.13 -10.8 -1.31Z',coat,.54);
+   path(socket,'M-7.97 2.1Q0 2.9 7.97 2.1','none',.39,graphite);
+   rect(socket,-4.25,4.39,8.5,7.41,.69,fill('bore'),.49);
+   path(socket,'M-3.9 5.9l7.8 -.8M-3.9 7.68l7.8 -.8M-3.9 9.38l7.8 -.8','none',.37,glint);
+   const screw=svgEl(bracket,'g',{class:'hoodClamp'});
+   path(screw,'M-9.85 8Q-9.85 6.43 -8.2 6.19Q0 5.29 8.2 6.19Q9.85 6.43 9.85 8V18.3Q9.85 20.2 8.1 20.4Q.2 21.8 -8.3 20.4Q-9.85 20.13 -9.85 18.3Z',cuff,.69);
+   path(screw,'M-9.34 7.62Q0 8.68 9.34 7.62M-9.54 18.73Q0 20.38 9.54 18.73','none',.5);
+   const tip=oval(screw,0,20.25,8.98,1.31,fill('satin'),.47);
+   const grooves=path(screw,'','none',.49,graphite);
    const dial=svgEl(screw,'g',{class:'lockKnurl'});
-   const index=path(dial,'M0 10.5V19.8','none',1,ink);
+   const index=path(dial,'M0 9V17.65','none',.84,ink);
+   clampPose=a=>{
+     const c=Math.cos(a),s=Math.sin(a),f=Math.hypot(c,rho*s);
+     const head=Math.max(.2,Math.abs(s));
+     const x=seat-13.4-rho*R*s,y=(R+.71)*c,turn=Math.atan2(rho*s,c)*180/PI;
+     attrs(bracket,{transform:'translate('+npt(x,y)+') rotate('+num(turn)+') scale(1 '+num(Math.max(.44,f))+')'});
+     attrs(tip,{ry:num(1+4.67*head)})
+   };
    unlock=u=>{
-     progress=u;
-     const t=Math.max(1-locking,u);
-     shift(screw,seat-13.6,R-1.15+3.74*t);
-     let d='';
-     for(let j=0;j<12;j++){
-       const x=num(-9.38+1.58*(j+wrap(t*6,1)));
-       d+='M'+x+' 10.9v9.6'
-     }
-     attrs(grooves,{d});shift(index,8.3*Math.sin(2*PI*t));
-     attrs(upper,{'data-clamped':t<.01?1:0})
+      progress=u;
+      const t=Math.max(1-locking,u);
+      shift(screw,0,3.16*t);
+      let d='';
+      for(let j=0;j<13;j++){
+        const p=(j-6+wrap(t*4,1))*PI/14;
+        d+='M'+num(9.12*Math.sin(p))+' '+num(8.48+.43*Math.cos(p))+'v9.45'
+      }
+      attrs(grooves,{d});shift(index,7.8*Math.sin(2*PI*t));
+      attrs(upper,{'data-clamped':t<.01?1:0});indicate()
    };
    locking=1;
-   const loosen=v=>{
-      b.stop('thumbscrew');const start=progress;
-      b.motion('thumbscrew',425*Math.abs(start-v),t=>unlock(start+(v-start)*slow(t)),()=>unlock(v))
-   };
-   b.hit(screw,'rect',[-12,4.7,24,20,3],{key:'shadeScrew',label:'遮光罩锁紧旋钮',value:()=>progress>.5?'已松开':'已锁紧',
+   const loosen=v=>runSwitch('thumbscrew',unlock,v,425);
+   handleNode=b.hit(screw,'rect',[-11.1,4.1,22.2,18.8,2.3],{key:'shadeScrew',label:'遮光罩锁紧旋钮',value:()=>progress>.5?'已松开':'已锁紧',
      hint:'拖动或点按旋钮',min:0,max:1,get:()=>progress,px:34,continuous:true,
-     set:(u,why)=>{if(why==='drag'){b.stop('thumbscrew');unlock(bound(u))}else loosen(bound(u))},
-     up:(e,p)=>loosen(+(p.moved?progress>=.5:progress<.5)),tap:()=>loosen(+(progress<.5)),cancel:p=>loosen(p.origin)})
+     set:(u,why)=>{if(why==='drag'){b.stop('thumbscrew');travelTo=null;unlock(bound(u))}else loosen(bound(u))},
+     up:(e,p)=>loosen(p.moved?+(progress>=.5):reverse()),tap:()=>loosen(reverse()),cancel:p=>loosen(p.origin)})
  }else if(k===3){
    // The moulding spans the rolled wall and the short bevel at the heel.
    // Project its rails, door, grip and cut-out onto that same surface.
@@ -6744,18 +7188,15 @@ function sideShade(b,root,H,unclip){
    };
    const shadeTab=b.hit(handle,'rect',[-30.6,-30.3,61.2,60.6,6],{
     key:'hoodWindow',label:'滤镜调节窗',value:()=>progress>.5?'已打开':'已关闭',get:()=>progress,min:0,max:1,px:-40,continuous:true,
-    set:(v,why)=>{if(why!=='drag')return moveGate(bound(v));b.stop('hoodGate');gate(bound(v))},
-    up:(e,p)=>moveGate(+(p.moved?progress>=.5:progress<.5)),tap:()=>moveGate(+(progress<.5)),cancel:p=>moveGate(p.origin)
+    set:(v,why)=>{if(why!=='drag')return moveGate(bound(v));b.stop('hoodGate');travelTo=null;gate(bound(v))},
+    up:(e,p)=>moveGate(p.moved?+(progress>=.5):reverse()),tap:()=>moveGate(reverse()),cancel:p=>moveGate(p.origin)
    });
-   attrs(shadeTab,{'pointer-events':'all'});
+   handleNode=shadeTab;attrs(shadeTab,{'pointer-events':'all'});
    gate=u=>{
      progress=u;shift(door,-39.55*u);
-     attrs(upper,{'data-window':num(u)})
+     attrs(upper,{'data-window':num(u)});indicate()
    };
-   function moveGate(end){
-     const start=progress;
-     b.motion('hoodGate',408*Math.abs(end-start),t=>gate(start+(end-start)*slow(t)),()=>gate(end))
-   }
+   function moveGate(end){runSwitch('hoodGate',gate,end,408)}
    gate(0)
  }
  if(k===2){
@@ -6771,6 +7212,7 @@ function sideShade(b,root,H,unclip){
  };
  const pts=Array.from({length:N},(_,i)=>{const a=-half+i*2*PI/N;return [a,Math.cos(a),Math.sin(a)]});
  function pose(angle,value=1){
+   if(!value)travelTo=null;
    if(unlock){
      locking=slow(bound((value-.662)/.292));
      if(value===0){b.stop('thumbscrew');progress=0}
@@ -6799,9 +7241,11 @@ function sideShade(b,root,H,unclip){
    }
    const badge=({1:-8.4,2:-13.2,3:-79.3,9:.28,11:-6.9,13:-9.5,15:-15.8})[k];
    if(!sh){
-     stamp(badge,angle-(k===3?0:k===15?.08:.087));
-     scale(dot,seat-2.01,k===3?radius(2.01-seat):R,angle+(k===9?.332:k===3?0:-.087),k!==15)
+     const face=barrelDatum(b);
+     stamp(badge,angle+face+(k===3?.52:.14));
+     scale(dot,seat-(k===11?4.47:2.01),k===3?radius(2.01-seat):R,angle+face+(k===1?.306:k===9?.332:0),k!==15)
    }
+   if(clampPose)clampPose(angle);
    if(projectGate)projectGate(angle);
    if(press)scale(press,seat-5.6,R,angle+.8);
  }
@@ -6827,14 +7271,14 @@ function addHood(b,root,parts,front=false){
     frame=[left,top,w+x-left,foot-top]
   }
  }
- // In side elevation the fixed barrel is the datum. Keep just the current
- // extension in the frame. These are local rim widths before barrel scaling.
+ // Frame the complete optical travel once. Zooming must not slide the
+ // other rings out from under the mouse, even with a hood installed.
  const crop=!kit&&!front&&b.standalone;
  const rimExtent=({1:23,2:43,3:26,9:21,11:20,12:28,13:23,15:34})[k];
  function fitFrame(u){
     const w=slow(bound(u/.339)),v=frame?hoodBox(original,frame,w):original.slice();
     if(crop){
-      const offset=parts.movingCell[0]?.transform.baseVal[0]?.matrix.e||0;
+      const offset=-Math.max(0,...(l.p.tube||[0]),l.p.travel||0);
       const span=(1-w)*rimExtent+w*(L+rim*perspective(k)+6);
       const left=(offset-span-7)*S.sx;
       v[2]+=v[0]-left;v[0]=left
@@ -6901,12 +7345,189 @@ function addHood(b,root,parts,front=false){
  }
 }
 
+// Coordinates for a dial are expressed on its engraved arc, independently of
+// the screen size. Share one scale between the lens, its ticks and the readout.
+function zoomRuler(b,marks){
+ const l=b.optics;
+ const table=marks.map(m=>[+m.textContent.trim(),-Number(m.dataset.offset)]);
+ if(l.k===1)table.unshift([parkStop,table[0][1]-parkOffset]);
+ const start=table[0][1],arc=table.at(-1)[1]-start;
+ if(!arc||table.some(([m,x],i)=>!Number.isFinite(x+m)||i&&(table[i-1][1]>=x||table[i-1][0]>=m)))return;
+ for(const row of table)row[1]=(row[1]-start)/arc;
+ const between=(v,col)=>{
+   let i=1;while(i<table.length-1&&v>table[i][col])i++;
+   const a=table[i-1],z=table[i],u=bound((v-a[col])/(z[col]-a[col]));
+   return a[1-col]+(z[1-col]-a[1-col])*u
+ };
+ l.ruler={at:m=>between(m,0),to:u=>between(u,1),table}
+}
+function ringScale(b,act){
+ const kind=setting(act.ring);if(!kind)return null;
+ const lo=setting(act.min),hi=setting(act.max),range=hi-lo;
+ if(!range)return null;
+ const l=b.optics,zoom=kind==='zoom',rule=zoom&&l.ruler;
+ const at=x=>rule?rule.at(x):bound((x-lo)/range);
+ const to=u=>rule?rule.to(bound(u)):lo+bound(u)*range;
+ const step=kind==='iris'?1/range:kind==='focus'?1/36:kind==='resistance'?1/12:kind==='collar'?1/24:1/42;
+ return {kind,step,at,to,value:()=>at(act.get()),lo,hi,range,zoom}
+}
+function stopRings(b,leave=false){
+ b.dialMotion=null;b.stop('ringWheel');
+ b.stop('zoomTick');b.tickGoal=null;
+ if(!leave&&b.lockLens)b.lockLens();
+}
+function beginRing(b,p,e){
+ const a=p.act,scale=ringScale(b,a);
+ if(!scale)return;
+ p.origin=a.get();
+ const lens=b.optics,box=b.box.clientWidth;
+ const travel=scale.kind==='iris'?Math.max(118,Math.min(256,scale.range*11.6)):
+   scale.kind==='resistance'?limit(box*.19,86,171):scale.kind==='collar'?limit(box*.47,240,480):
+   setting(a.span,p)||limit(box*.31,124,279);
+ p.dial={scale,x:p.x,y:p.y,u:scale.at(p.origin),travel,sign:0,mm:lens.mm,
+         focus:lens.focus,lock:lens.lock,request:lens.requested,mode:b.camera.mode,clicks:b.camera.clicks,reset:lens.switches['变焦锁']};
+ if(a.pull){
+   const m=b.svg.getScreenCTM(),s=(b.rig||b.standalone)?.S?.sx||1;
+   p.dial.travel=Math.max(60,(m?.a||1)*s*lens.p.tube[1]);
+ }
+ if(a.radial)p.dial.radial=a.radial(e,p);
+}
+function unlockZoom(b,distance=Infinity){
+ const l=b.optics;
+ if(!l.lock)return true;
+ if(l.k===12&&l.mm!==60){
+   if(Math.abs(distance)<9)return false;
+   l.lock=false;l.switches['变焦锁']=1;
+   b.tell(gearText('已解除变焦锁','Zoom lock released'),720);
+   return true
+ }
+ b.tell(gearText('变焦已锁定，拨动 LOCK 解锁','Slide LOCK to release the zoom'),1130);return false
+}
+function dragRing(b,p,e){
+ const {act:a,dial:g}=p,{scale:s}=g,l=b.optics;
+ const dx=e.clientX-g.x,dy=g.y-e.clientY;
+ g.x=e.clientX;g.y=e.clientY;
+ if(s.zoom&&l.lock&&!unlockZoom(b,Math.hypot(g.x-p.x,g.y-p.y)))return;
+ const fine=e.shiftKey||(e.pointerType==='pen'&&e.pressure>.72);
+ let d;
+ if(g.radial)d=g.radial(e)*s.step;
+ else{
+    // Use one axis, even on a diagonal. At a stop discard excess travel, so
+    // reversing by a pixel starts moving again without retracing the overshoot.
+    if(!g.axis)g.axis=(a.pull||Math.abs(dx)>Math.abs(dy))?'x':'y';
+    d=(a.pull?-dx:g.axis==='x'?dx:dy)/g.travel;
+ }
+ if(!Number.isFinite(d)||!d)return;
+ g.u=bound(g.u+d*(fine?.24:1));
+ let v=s.to(g.u);
+ if(s.kind==='iris')v=Math.round(v);
+ if(l.k===1&&s.zoom&&Math.abs(v-16)<.42)v=16;
+ if(v!==a.get())a.set(v,'drag')
+}
+function wheelTicks(b,target,e){
+ const raw=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:-e.deltaY;
+ const unit=e.deltaMode===1?1/3:e.deltaMode===2?3:1/100;
+ let v=raw*unit;
+ // Small high resolution wheel/trackpad packets accumulate. A conventional
+ // 3-line or 100/120px notch is exactly one step, not a dozen repeated steps.
+ if(!e.deltaMode&&[100,120,125].includes(Math.abs(raw)))v=Math.sign(raw);
+ const now=performance.now(),prev=b.wheelState;
+ const fresh=!prev||prev.target!==target||now-prev.time>176||Math.sign(raw)!==prev.dir;
+ const w=b.wheelState=fresh?{target,carry:0,dir:Math.sign(raw)}:prev;
+ w.time=now;
+ if(Math.abs(v)>.71&&Math.abs(v)<1)v=Math.sign(v);
+ w.carry+=limit(v,-5,5);
+ const n=Math.trunc(w.carry+Math.sign(w.carry)*1e-4);w.carry-=n;
+ return {n,w,fresh,v}
+}
+function wheelRing(b,a,e,packet){
+ const s=ringScale(b,a),l=b.optics;
+ if(!s)return false;
+ const {n,v,w,fresh}=packet;
+ if(s.zoom&&l.lock&&!unlockZoom(b))return true;
+ if(!s.zoom&&isStowed(l)){parkWarning(b);return true}
+ if(s.kind==='iris'){
+   if(n)a.set(limit(a.get()+n,s.lo,s.hi),'wheel');
+   return true
+ }
+ if(s.zoom&&l.k===1){
+   if(w.rest&&!fresh&&(!n||Math.abs(v)<.95||b.tickGoal!=null))return true;
+   if(isStowed(l)||l.mm===16&&v<0){
+     if(!n&&Math.abs(w.carry)<.27)return true;
+     const target=v>0?16:parkStop;
+     if(b.tickGoal!==target)rackLens(b,target);
+     w.rest=true;return true
+   }
+ }
+ b.stop('zoomTick');b.tickGoal=null;
+ const step=s.zoom?Math.max(1,Math.round(s.range/54)):0;
+ const prior=b.dialMotion;
+ let start=a.get(),base=prior?.kind===s.kind?prior.goal:start;
+ let goal;
+ if(s.zoom){
+   const min=l.k===1?16:s.lo;
+   if(!n&&e.shiftKey)return true;
+   if(e.shiftKey)goal=limit(base+n,min,s.hi);
+   else if(step===1){
+     if(!n)return true;
+     goal=limit(base+n,min,s.hi)
+   }else{
+     const friction=l.k===3?.82+l.resistance:1;
+     const u=s.at(base)+v*s.step/friction;
+     goal=limit(s.to(u),min,s.hi)
+   }
+   // Preserve fractional ticks on high-resolution wheels until they cross
+   // the next whole millimetre. Stop at 16 before winding back to storage.
+   if(!fresh&&!prior&&!e.shiftKey&&step>1&&w.goal!=null&&Math.round(w.goal)===start)
+     goal=limit(s.to(s.at(w.goal)+v*s.step/(l.k===3?.82+l.resistance:1)),min,s.hi);
+   w.goal=goal;
+   if(l.k===1&&goal===16&&v<0)w.rest=true;
+ }else{
+   goal=s.to(s.at(base)+v*s.step*(e.shiftKey?.24:1))
+ }
+ if(prior&&fresh&&prior.kind===s.kind&&Math.sign(prior.goal-start)!==Math.sign(v)){
+    goal=s.zoom?limit(start+Math.sign(v)*(e.shiftKey?1:step),l.k===1?16:s.lo,s.hi):s.to(s.at(start)+v*s.step)
+ }
+ if(s.zoom&&Math.round(goal)===start&&prior?.kind!==s.kind)return true;
+ const from=s.at(start),to=s.at(goal);
+ b.dialMotion={kind:s.kind,goal};
+ const animate=!reduced.matches&&Math.abs(to-from)>.001&&(!s.zoom||Math.abs(goal-start)>1.15);
+ // Start immediately. Extra packets change the destination instead of
+ // queuing animations. Mechanical click stops never overrun after release.
+ const advance=t=>{
+   const x=t===1?goal:s.to(from+(to-from)*(1-.73*(1-t)**3));
+   if((s.zoom?Math.round(x):x)!==a.get()){a.set(x,'wheel');b.paint()}
+   if(b.wheelState===w&&!b.pointer&&!b.tip.hidden)b.hint(w.target,a,e)
+ };
+ b.motion('ringWheel',animate?84:0,advance,()=>{b.dialMotion=null});
+ return true
+}
+function radialRing(plane,x=0,y=0,dead=12,degrees=12){
+ return e=>{
+   const matrix=plane.getScreenCTM()?.inverse();if(!matrix)return null;
+   const point=a=>({x:matrix.a*a.clientX+matrix.c*a.clientY+matrix.e-x,y:matrix.b*a.clientX+matrix.d*a.clientY+matrix.f-y});
+   let prev=point(e),pause=false;
+   if(Math.hypot(prev.x,prev.y)<dead)return null;
+   return event=>{
+     const a=point(event),old=prev;prev=a;
+     if(Math.hypot(a.x,a.y)<dead*.68){pause=true;return 0}
+     if(pause){pause=false;return 0}
+     const cross=old.x*a.y-a.x*old.y,dot=old.x*a.x+old.y*a.y;
+     // A fast traverse may cross the hub without a single event inside it.
+     // Do not interpret that path as a half turn in one frame.
+     if(dot<0&&Math.abs(cross)<Math.hypot(a.x-old.x,a.y-old.y)*dead*.72)return 0;
+     return Math.atan2(cross,dot)*180/Math.PI/degrees
+   }
+ }
+}
+
+
 // Lens profiles refer to the original illustrator's local coordinates. A body dial
 // controls the diaphragm on EF lenses. The pupil itself offers a preview gesture.
 const FSTOPS=[1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,25,29,32,36,40,45,51];
 const profiles={
  // RF 16–28. Its 91 mm retracted length spans 170 drawing units.
- 1:{L:183,r:69,range:[16,28],base:20,open:2.8,end:22,control:[23,42,75],tube:[(112.8-91)*170/91,(102.1-91)*170/91],near:.2},
+ 1:{L:183,r:69,range:[16,28],base:16,open:2.8,end:22,control:[23,42,75],tube:[(112.8-91)*170/91,(102.1-91)*170/91],near:.2},
  2:{L:196,r:71,range:[24,105],base:50,open:4,end:22,control:[26,47,75],focus:[55,80,75],tube:[0,45*182/107.3],near:.45},
  3:{L:346,r:73,range:[100,500],base:300,open:4.5,end:32,control:[287,301,74],focus:[223,250,78],tight:[146,162,80],tube:[1,109],near:.9,
    steps:[[151,5,36],[254,5.6,40],[363,6.3,45],[472,7.1,51]]},
@@ -6921,7 +7542,7 @@ const profiles={
 const glassMemory=new Map();
 function lensFor(k){
  if(!glassMemory.has(k)){
-  const p=profiles[k];glassMemory.set(k,{k,p,mm:p.base,requested:0,focus:.66,switches:{},mf:false,lock:false,resistance:.22});
+  const p=profiles[k];glassMemory.set(k,{k,p,mm:p.base,extended:k===1?0:1,requested:0,focus:.66,switches:{},mf:false,lock:false,resistance:.22});
  }
  return glassMemory.get(k)
 }
@@ -6938,16 +7559,109 @@ function focusText(l){
 function changeOptics(b){
  const c=b.camera;if(b.lens===c.lens||!b.isBody){c.exposureHold=null;c.play=-1;c.focused=false;c.menu='';c.size=1}
 }
+// RF16–28 uses a detent *before* the 16 mm mark, not a lock switch.
+// Keep travel from the park dot separate from the optical focal length.
+const parkStop=13,rfStart=16,parkOffset=23;
+const isStowed=l=>l.k===1&&l.extended<1;
+const lensParked=b=>b.photo&&isStowed(b.optics);
+const ringPosition=l=>isStowed(l)?parkStop+(rfStart-parkStop)*l.extended:l.mm;
+function parkWarning(b){
+ const c=b.camera;c.half=false;c.focused=false;c.pulse=0;
+ c.menu='';c.play=-1;b.stop('review');b.paint();
+ b.tell(gearText('镜头已收回，请转动变焦环至 16 mm','Turn the zoom ring to 16 mm'),1780,!!c.attached);
+}
+function parkOverlay(b,parent,rect,label){
+ const g=svgEl(parent,'g',{class:'lensPrompt',display:'none'});
+ rect(g,0,0,240,160,'#252827',1.7);
+ const tag=(x,y,t,size,color='#fafaf8')=>label(g,x,y,t,size,'middle',color);
+ tag(120,26,'RF16–28mm F2.8 IS STM',8.6,'#d2d5d4');
+ svgEl(g,'path',{d:'M85 68V48H99L103 44H137L142 48H155V68H85ZM94 50V66M99 50V66M103 49V66M108 48V66M132 49V66M137 49V66M142 50V66M146 50V66',stroke:'#faf9f5','stroke-width':.9,fill:'none'});
+ svgEl(g,'path',{d:'M96 74Q120 85 144 74L138 73M144 74L141 79',stroke:'#b8bbbb','stroke-width':1.5,fill:'none','stroke-linecap':'round'});
+ tag(120,104,gearText('将镜头设为拍摄位置','Set lens to shooting position'),11.1);
+ tag(120,125,gearText('转动变焦环至 16 mm','Rotate zoom ring to 16 mm'),9.4,'#dbdcd7');
+ return g
+}
+function applyPosition(b,x){
+ const l=b.optics;
+ if(l.k!==1)return;
+ const prior=l.extended;
+ l.extended=bound((x-parkStop)/(rfStart-parkStop));l.mm=limit(Math.round(x),rfStart,28);
+ if(prior!==l.extended)l.detent=!!(prior<1&&l.extended===1);
+ changeOptics(b)
+}
+function rackLens(b,to){
+ if(!b.current||b.locked||b.lens!==1)return;
+ const l=b.optics,from=ringPosition(l),park=to===parkStop,travel=Math.abs(to-from);
+ b.stop('zoomTick');b.tickGoal=to;b.tell('');b.clearHint();
+ const target=park?parkStop:limit(to,16,28);
+ if(!travel){b.tickGoal=null;return}
+ // One turn, with a short compression of travel at the mechanical stop.
+ const total=230+Math.sqrt(travel/15)*330;
+ b.motion('zoomTick',total,t=>{
+    const x=from+(target-from)*slow(t);
+    applyPosition(b,x);b.paint()
+ },()=>{
+    applyPosition(b,target);b.tickGoal=null;b.paint();
+    if(park||from<16)b.tell(park?gearText('镜头已收回','Lens retracted'):gearText(target+' mm　已到拍摄位置',target+' mm · Ready to shoot'),860,b.view==='finder'||b.view==='back')
+ })
+}
+function turnOut(b){rackLens(b,rfStart)}
+function bindRetraction(b){
+ const l=b.optics;
+ if(!b.isBody&&b.view==='main'){
+   b.meter(()=>isStowed(l)?gearText('转至 16 mm','Extend to 16 mm'):gearText('收回','Retract'),{
+     key:'parkLens',label:()=>isStowed(l)?gearText('将变焦环转到拍摄位置','Extend lens'):gearText('越过 16 mm 收回镜头','Turn past 16 mm to retract'),
+     tap:()=>rackLens(b,(b.tickGoal??ringPosition(l))<16?16:parkStop)
+   },'parkLens');
+ }
+ b.lockLens=()=>{if(isStowed(l)&&l.extended>0)l.extended=l.extended>.56?1:0};
+ b.watch(()=>{
+   attrs(b.svg,{'data-lens-ready':isStowed(l)?0:1,'data-extension':num(l.extended)});
+   b.bar.classList.toggle('stowed',isStowed(l))
+ })
+}
+function shortZoom(b,l){
+ const reach=()=>limit(b.box.clientWidth*.29,108,254);
+ return {key:'zoom',ring:'zoom',label:'变焦环',continuous:true,
+   hint:()=>isStowed(l)?gearText('向上拖过卡点，转至 16 mm','Drag up to the 16 mm mark'):gearText('变焦环 · 反向转过 16 mm 收回','Turn past 16 mm to retract'),
+   min:parkStop,max:28,span:reach,get:()=>ringPosition(l),value:()=>isStowed(l)?gearText('收纳位置','Retracted'):l.mm+' mm',
+   down(e,p){b.stop('zoomTick');b.tickGoal=null;p.origin=ringPosition(l)},
+   set(v,why){
+     if(why==='drag'||why==='cancel'){applyPosition(b,limit(v,parkStop,28));return}
+     if(why==='wheel'){applyPosition(b,v);return}
+     if(v===parkStop){rackLens(b,parkStop);return}
+     if(why==='key'&&v===28&&isStowed(l)){rackLens(b,v);return}
+     if(v<16||isStowed(l)){turnOut(b);return}
+     applyPosition(b,v)
+   },
+   up(e,p){
+     if(!p.moved){this.tap();return}
+     if(isStowed(l))rackLens(b,l.extended>=.55?16:parkStop);
+   },
+   cancel(p){applyPosition(b,p.origin<16?(p.origin>=14.5?16:parkStop):p.origin);b.paint()},
+   step(d){
+     if(isStowed(l)){if(d>0)turnOut(b);else rackLens(b,parkStop);return}
+     if(l.mm===16&&d<0){rackLens(b,parkStop);return}
+     applyPosition(b,limit(l.mm+Math.sign(d),16,28))
+   },
+   tap(){
+     if(isStowed(l)){turnOut(b);return}
+     const marks=[16,20,24,28];rackLens(b,marks.find(v=>v>(b.tickGoal??l.mm))??16)
+   }
+ }
+}
+
 function zoomAction(b){
+ if(b.lens===1)return shortZoom(b,b.optics);
  const l=b.optics,[min,max]=l.p.range;
- return {key:'zoom',label:'变焦环',hint:()=>l.lock?'变焦已锁定':'变焦环 · 拖动或滚轮',value:()=>l.mm+' mm',
+ return {key:'zoom',ring:'zoom',label:'变焦环',hint:()=>l.lock?'变焦已锁定':'变焦环 · 拖动或滚轮',value:()=>l.mm+' mm',
    min,max,continuous:true,get:()=>l.mm,span:()=>limit(b.box.clientWidth*.31,105,280)*(l.k===3?.85+l.resistance:1),
    set(x){
-     if(l.lock){b.tell('变焦已锁定，拨动 LOCK 解锁');return}
+     if(!unlockZoom(b))return;
      changeOptics(b);l.mm=limit(Math.round(x),min,max)
    },step(d){this.set(l.mm+d*Math.max(1,Math.round((max-min)/48)))},
    tap(){
-     if(l.lock){this.set(l.mm);return}
+     if(!unlockZoom(b))return;
      const ms=b.zoomTicks||[min,Math.round((min+max)/2),max],from=l.mm;
      const to=ms.find(m=>m>(b.tickGoal??from))??min;
      b.tickGoal=to;
@@ -6962,8 +7676,9 @@ function zoomAction(b){
 }
 function irisAction(b,key='aperture',label='光圈预览'){
  const l=b.optics;
- return {key,label,hint:()=>label+' · 拖动或滚轮',value:()=>fText(l),min:()=>fRange(l)[0],max:()=>fRange(l)[1],get:()=>fIndex(l),px:11,
+ return {key,ring:'iris',label,hint:()=>label+' · 拖动或滚轮',value:()=>fText(l),min:()=>fRange(l)[0],max:()=>fRange(l)[1],get:()=>fIndex(l),px:11,
   set(i){
+   if(isStowed(l))return parkWarning(b);
    const powered=b.isBody||['kit','top','back'].includes(b.view);
    if(powered&&!b.camera.power)return b.tell('相机已关机');
    if(b.camera.lock&&powered)return b.tell('拨盘已锁定');
@@ -6974,8 +7689,8 @@ function irisAction(b,key='aperture',label='光圈预览'){
 }
 function focusAction(b){
  const l=b.optics;
- return {key:'focus',label:'对焦环',hint:'对焦环 · 近至远',value:()=>focusText(l),get:()=>l.focus,continuous:true,min:0,max:1,stepBy:.04,
- set(v){changeOptics(b);l.focus=bound(v)},
+ return {key:'focus',ring:'focus',label:'对焦环',hint:'对焦环 · 近至远',value:()=>focusText(l),get:()=>l.focus,continuous:true,min:0,max:1,stepBy:.04,
+ set(v){if(isStowed(l))return parkWarning(b);changeOptics(b);l.focus=bound(v)},
  tap(){this.set(l.focus>.94?.1:l.focus+.15)}}
 }
 // Pressure and light on the overlapping aperture leaves. Each line
@@ -7074,7 +7789,7 @@ function wireOpticalSwitches(b,root,l){
      const i=limit(Math.round(x),0,opts.length-1);
      if(label==='变焦锁'){
        if(i===0&&l.k===2&&l.mm!==24){l.mm=24;changeOptics(b);b.tell('已收至 24 mm 并锁定')}
-       if(i===0&&l.k===12){l.mm=b.zoomTicks.reduce((a,x)=>Math.abs(x-l.mm)<Math.abs(a-l.mm)?x:a);changeOptics(b)}
+       if(i===0&&l.k===12&&!b.zoomTicks.includes(l.mm)){b.tell(gearText('请先转到标有焦距的位置','Set an engraved focal length before locking'));return}
        l.lock=i===0
      }
      if(label==='对焦模式'||label==='CONTROL'){l.mf=opts[i]==='MF';changeOptics(b)}
@@ -7129,17 +7844,22 @@ function wireLens(b,root,parts,front=false){
     const scale=parts.focal[0],x=+scale.dataset.x,H=+scale.dataset.h;
     bandTarget(b,layer,[x-6.2,x+6.2,H],{...zoom,key:'scale',label:'焦距刻度'},'none');
     b.zoomTicks=parts.mark.map(m=>Number(m.textContent.trim()));
+    zoomRuler(b,parts.mark);
+    if(k===12){
+       const tube=parts.movingCell[0]||mount;
+       bandTarget(b,tube,[14,69,88],{...zoom,key:'pullZoom',pull:true,label:'推拉变焦',hint:()=>gearText('向前拉远 · 向后推近','Pull out to zoom in'),tap:()=>b.tell(gearText('拖动前筒推拉变焦','Drag the front barrel to zoom'),1000)},'none')
+    }
    }
    if(p.control){
     let action=ctrl;
     if(k===1){
-     const choose=()=>l.switches.CONTROL===2?focus:ctrl;
-     action={key:'control',label:()=>choose().label,value:()=>choose().value(),min:()=>setting(choose().min),max:()=>setting(choose().max),get:()=>choose().get(),set:(v,m)=>choose().set(v,m),continuous:true,tap:()=>choose().tap(),step:d=>{const a=choose();a.set(a.get()+(a.stepBy||1)*d)}}
+     const choose=()=>(l.switches.CONTROL??1)===1?ctrl:focus;
+     action={key:'control',ring:()=>choose().ring,label:()=>choose().label,value:()=>choose().value(),min:()=>setting(choose().min),max:()=>setting(choose().max),get:()=>choose().get(),set:(v,m)=>choose().set(v,m),continuous:true,tap:()=>choose().tap(),step:d=>{const a=choose();a.set(a.get()+(a.stepBy||1)*d)}}
     }
     bandTarget(b,layer,p.control,action,'cross')
    }
    if(p.focus)bandTarget(b,k===15?mount:layer,p.focus,focus,k===10?'none':'rib');
-   if(p.tight)bandTarget(b,layer,p.tight,{key:'resistance',label:'变焦阻尼',min:0,max:1,continuous:true,get:()=>l.resistance,set:v=>l.resistance=bound(v),stepBy:.15,value:()=>l.resistance>.58?'TIGHT':'SMOOTH',tap:()=>l.resistance=l.resistance>.5?0:1});
+   if(p.tight)bandTarget(b,layer,p.tight,{key:'resistance',ring:'resistance',label:'变焦阻尼',min:0,max:1,continuous:true,get:()=>l.resistance,set:v=>l.resistance=bound(v),stepBy:.15,value:()=>(l.resistance>.58?'TIGHT':'SMOOTH')+' '+Math.round(100*l.resistance)+'%',tap:()=>l.resistance=l.resistance>.5?0:1});
    wireOpticalSwitches(b,root,l);
 
  }
@@ -7149,22 +7869,24 @@ function wireLens(b,root,parts,front=false){
    b.turnTracks=etched.turnTracks;b.sleeve=etched.sleeve;b.reseat=etched.reseat;
    b.watchers.push(...etched.watchers)
  }else finishLens(b,root,parts,front);
- if(front)enableRotation(pupilAction,root,0,0,12);
+ if(front)pupilAction.radial=radialRing(root);
  const cap=b.hit(front?layer:mount,'ellipse',[0,0,p.r*(front?1:rx)*.98,p.r*.976],pupilAction);
  cap.classList.add('irisDrag');
  const measured=parts.focal[0];
+ const parkDot=k===1&&measured?svgEl(measured,'g',{class:'parkIndex','data-offset':+parts.mark[0].dataset.offset+parkOffset}):null;
+ if(parkDot)svgEl(parkDot,'circle',{cx:0,cy:0,r:1.36,fill:'#202526',stroke:'none'});
  let memory='';
  b.watch(()=>{
-  const mm=l.mm,signature=[mm,l.focus,fNumber(l),b.camera.pulse].join('/');
+  const mm=l.mm,signature=[mm,l.extended,l.focus,fNumber(l),b.camera.pulse].join('/');
   if(memory===signature)return;memory=signature;
   if(!front&&measured){
    const x=+measured.dataset.x,H=+measured.dataset.h,marks=parts.mark,vals=b.zoomTicks;
    const ix=limit(vals.findIndex(v=>v>mm)<0?vals.length-1:vals.findIndex(v=>v>mm),1,vals.length-1);
    const t=(mm-vals[ix-1])/(vals[ix]-vals[ix-1]);
-   const delta=+marks[ix-1].dataset.offset*(1-t)+(+marks[ix].dataset.offset)*t;
+   const delta=+marks[ix-1].dataset.offset*(1-t)+(+marks[ix].dataset.offset)*t+(k===1?(1-l.extended)*parkOffset:0);
    turnGrip(parts,k,1-delta/Number(measured.dataset.shift));
-   for(const m of marks){
-     const a=(+m.dataset.offset-delta)/H,c=Math.cos(a),s=Math.sin(a);
+   for(const m of parkDot?[...marks,parkDot]:marks){
+     const a=(+m.dataset.offset-delta)/H+(measured._index||0),c=Math.cos(a),s=Math.sin(a);
      attrs(m,{transform:'matrix('+[rx*s,-c,1,0,x+H*rx*c,H*s].map(num).join(' ')+')'});
      m.style.opacity=slow(bound((1.565-Math.abs(a))/.24));m._digits?.(a)
    }
@@ -7173,13 +7895,14 @@ function wireLens(b,root,parts,front=false){
     const [axis,R,proj]=tube.dataset.geom.split(',').map(Number);
     const [lo,hi]=p.tube;
     // Interpolate the two published end stops around a short middle setting.
-    const d=num(k===1?hi+(lo-hi)*(Math.pow(mm-24,2)-16)/48:k===15?18*Math.pow((mm-35)/(mm<35?17:20),2):lo+(hi-lo)*focalFraction(l));
+    const d=num(k===1?l.extended*(hi+(lo-hi)*(Math.pow(mm-24,2)-16)/48):k===15?18*Math.pow((mm-35)/(mm<35?17:20),2):lo+(hi-lo)*focalFraction(l));
     if(b.view==='main'){
       const start=k===1?lo:Number(tube.dataset.geom.split(',')[3]);
       tube.dataset.geom=[axis,R,proj,start,d].join(',')
     }
     attrs(tube.firstElementChild,{d:sleevePath(axis,R,proj,d)});
-    for(const cell of parts.movingCell)shift(cell,-d)
+    for(const cell of parts.movingCell)shift(cell,-d);
+    if(!b.intro)tube._sleeve?.(d)
    }
   }else if(!front&&k===10){
     turnGrip(parts,k,l.focus);
@@ -7191,7 +7914,7 @@ function wireLens(b,root,parts,front=false){
   const ratio=FSTOPS[fRange(l)[0]]/fNumber(l);
   updatePupil(parts,ratio,b.camera.pulse||0);
   if(glass)glass.dataset.fnumber=fNumber(l);
-  root.dataset.focal=mm;root.dataset.aperture=fNumber(l);root.dataset.focus=num(l.focus)
+  root.dataset.focal=isStowed(l)?'':mm;root.dataset.aperture=isStowed(l)?'':fNumber(l);root.dataset.focus=num(l.focus)
  });
  if(!front&&b.view!=='kit'&&p.tube){
    const supplied=parts.travelTube[0].dataset.geom.split(',').slice(-2).map(Number);
@@ -7199,7 +7922,252 @@ function wireLens(b,root,parts,front=false){
    if(out){b.base=[x-out,y,w+out,h].join(' ');b.svg.setAttribute('viewBox',b.base)}
  }
  if(!front&&b.view!=='kit')singleLens(b,root,parts);
+ if(!front)registerTripod(b,b.rig||b.standalone);
  if(front)addHood(b,root,parts,true)
+}
+
+
+// Drive modes and exposure are shared between the quick strip, Q and MENU.
+// Indices follow the drive selection on each body. Times are in milliseconds.
+const driveNames=c=>c.id===14?['单拍','连拍','2 秒自拍']:['单拍','高速连拍＋','高速连拍','低速连拍','2 秒自拍'];
+const driveShort=(c,d=c.drive)=>c.id===14?['单拍','连拍','2s'][d]:['单拍','H+','H','L','2s'][d];
+const shutterNames=['机械','电子前帘','电子'];
+const enGear=()=>document.documentElement.lang.startsWith('en');
+const gearText=(zh,en)=>enGear()?en:zh;
+const timedMode=c=>c.drive===driveNames(c).length-1;
+const continuousMode=c=>!!c.drive&&!timedMode(c);
+const isElectric=c=>c.id!==14&&c.curtain===2;
+const peakRate=(c,d=c.drive)=>{
+ if(!d||d===driveNames(c).length-1)return 0;
+ if(c.id===14)return 3.7;
+ const row=c.id===8?[[15,6.5,3],[15,8,3],[30,15,3]]:[[12,6,3],[12,8.2,3],[30,15,5]];
+ return row[c.curtain][d-1]
+};
+const driveRate=(b,d=b.camera.drive)=>Math.min(peakRate(b.camera,d),exposure(b).speed);
+const driveSummary=(c,d=c.drive)=>d===0?gearText('单拍','Single'):driveShort(c,d)==='连拍'?gearText('连拍','Cont.'):driveShort(c,d);
+const driveChoice=(c,d)=>!d?gearText('单拍','Single'):d===driveNames(c).length-1?gearText('2 秒自拍','2 s timer'):c.id===14?gearText('连拍','Continuous'):driveShort(c,d)+'　'+gearText(d===3?'低速连拍':'高速连拍',d===3?'Low speed':'High speed');
+const driveInfo=(b)=>{
+ const c=b.camera;
+ if(c.id===14)return gearText('机械快门 · 按住快门连续拍摄','Mechanical · Hold to shoot');
+ if(b.body===8&&b.lens!==10)return gearText('机身上限 · 转接镜头实速可能降低','Body limits · Adapted lenses may be slower');
+ if(exposure(b).speed<(isElectric(c)?(c.id===8?30:250):1000))return gearText('机身上限 · 慢快门会降低连拍速度','Slower exposures may limit the rate');
+ return gearText('标称最高速度 · 按住快门连拍','Maximum rates · Hold to shoot')
+};
+// Large/Fine JPEG reference counts under the manufacturers' test conditions.
+// This is a timing model, not a measured memory-card transfer rate.
+const jpegRun=c=>c.id===14?34:c.id===8?(isElectric(c)?126:224):(isElectric(c)?200:760);
+const albumLimit=1000;
+const remainingFrames=c=>String(Math.max(0,albumLimit-c.shots.length)||'↻');
+function addCapture(b,f,burst=null){
+ const c=b.camera;
+ f.number=++c.count;f.curtain=c.id===14?0:c.curtain;
+ if(burst){
+   f.run=burst.first;f.shot=++burst.n;f.cadence=burst.rate;f.at=+(burst.next-burst.t0).toFixed(2);
+   // Save positioning rather than another copy of the pixels. On the line
+   // drawing, each exposure catches the boat at its own point on the lake.
+   if(f.id==='ink'){
+     c.water=(c.water??0)+Math.min(.39,.34*3.7/burst.rate);
+     f.skiff=c.skiff=+(Math.sin(c.water/32)*32).toFixed(3);
+   }
+   burst.last=f
+ }
+ c.shots.push(f);if(c.shots.length>albumLimit)c.shots.shift();
+ return f
+}
+function bindDrive(b){
+ const c=b.camera;
+ const current=()=>!c.power?'—':driveSummary(c);
+ const button=b.meter(current,{key:'drivePicker',label:()=>gearText('驱动模式','Drive mode'),value:()=>driveChoice(c,c.drive),hint:()=>gearText('单拍、连拍与自拍','Single, continuous and timer'),tap:toggle},'driveKey');
+ attrs(button,{'aria-haspopup':'dialog','aria-expanded':'false'});
+ let popup=null;
+ function close(restore=false){
+   if(!popup)return;
+   const old=popup;popup=null;if(old.hidePopover&&old.matches(':popover-open'))old.hidePopover();old.remove();
+   attrs(button,{'aria-expanded':'false'});if(restore)button.focus({preventScroll:true})
+ }
+ function place(){
+   if(!popup)return;
+   const r=button.getBoundingClientRect(),w=popup.offsetWidth,h=popup.offsetHeight;
+   const top=r.top>h+15?r.top-h-7:r.bottom+h<innerHeight-8?r.bottom+7:Math.max(7,innerHeight-h-10);
+   popup.style.left=limit(r.right-w+7,7,Math.max(7,innerWidth-w-7))+'px';
+   popup.style.top=top+'px'
+ }
+ function toggle(){
+   if(popup){close();return}
+   if(!c.power)return b.tell('请先开启相机');
+   if(c.lock)return b.tell('拨盘已锁定');
+   cancelCountdown(b);b.stop('review');b.clearHint();b.tell('');
+   const panel=popup=htmlEl(b.box,'div','driveFly');
+   attrs(panel,{role:'dialog','aria-label':gearText('驱动模式','Drive mode')});
+   if(panel.showPopover){panel.setAttribute('popover','manual');panel.showPopover()}
+   for(const key of ['pointerdown','pointerup','click','touchstart','touchend','wheel'])panel.addEventListener(key,e=>e.stopPropagation());
+   const legend=htmlEl(panel,'div','driveTitle',gearText('驱动模式','Drive mode'));
+   const unit=htmlEl(legend,'span','driveUnit',gearText('张 / 秒','fps'));
+   const choices=htmlEl(panel,'div','driveChoices');
+   const labels=driveNames(c);
+   const rows=labels.map((s,i)=>{
+     const el=htmlEl(choices,'button','driveOption');
+     attrs(el,{type:'button','data-choice':i,'aria-pressed':String(i===c.drive)});
+     htmlEl(el,'span','driveLabel',driveChoice(c,i));
+     const speed=htmlEl(el,'span','driveRate');
+     el.onclick=()=>{
+       if(!c.power||b.locked)return close();
+       if(c.menu||c.play>=0){c.menu='';c.play=-1;c.pending=null;c.nav.draft=null}
+       c.drive=i;close(el.matches(':focus-visible'));b.paint();
+       if(continuousMode(c))b.tell(gearText('按住快门连拍，松开停止','Hold shutter to shoot, release to stop'),1250);
+     };
+     return {el,speed}
+   });
+   const types=htmlEl(panel,'div','shutterChoices');
+   const toggles=(c.id===14?[]:shutterNames).map((t,i)=>{
+     const el=htmlEl(types,'button','curtainOption',gearText(t,['Mechanical','1st curtain','Electronic'][i]));
+     attrs(el,{type:'button','data-curtain':i});el.onclick=()=>{c.curtain=i;redraw();b.paint()};return el
+   });
+   types.hidden=!toggles.length;
+   const note=htmlEl(panel,'p','driveNote');
+   function redraw(){
+     toggles.forEach((el,i)=>attrs(el,{'aria-pressed':String(i===c.curtain)}));
+     rows.forEach(({el,speed},i)=>{const v=driveRate(b,i);word(speed,v?String(v):'');el.dataset.rate=v});
+     word(note,driveInfo(b));place()
+   }
+   attrs(button,{'aria-expanded':'true'});redraw();
+   if(button.matches(':focus-visible'))rows[c.drive].el.focus({preventScroll:true})
+ }
+ b.closeDrive=close;
+ b.listen(document,'pointerdown',e=>{if(popup&&!popup.contains(e.target)&&!button.contains(e.target))close()},{capture:true});
+ b.listen(document,'focusin',e=>{if(popup&&!popup.contains(e.target)&&e.target!==button)close()});
+ b.listen(window,'resize',place);
+ b.listen(window,'keydown',e=>{
+   if(!popup)return;
+   if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close(true);return}
+   const opts=Array.from(popup.querySelectorAll('button'));
+   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+     e.preventDefault();e.stopImmediatePropagation();
+     const dir=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
+     opts[e.key==='Home'?0:e.key==='End'?opts.length-1:wrap(opts.indexOf(document.activeElement)+dir,opts.length)].focus({preventScroll:true})
+   }
+   if(e.code==='Space'||e.key==='Enter'||e.key==='Tab')e.stopPropagation()
+ },{capture:true});
+ b.watch(()=>{
+   const live=b.sequence;
+   attrs(b.svg,{'data-drive-mode':c.drive,'data-fps':driveRate(b),'data-curtain':c.id===14?0:c.curtain,'data-burst':live?.n||0,'data-run':live?.first||0,'data-writing':live?.writing?'1':'0'});
+   button.classList.toggle('running',!!live?.n);
+   if(live?.n){word(button,'×'+live.n);if(!b.tip.hidden)word(b.tip,gearText('松开快门停止连拍','Release shutter to stop'))}
+ })
+}
+
+// One hold owns the shutter, even if the first press has to attach the lens.
+// Exposure times follow a monotonic clock. Rendering may skip a refresh, never
+// multiply clicks. Visibility and lost capture disarm before any catch-up.
+function runExposures(b,h,now){
+ const c=b.camera;
+ if(!h.t0||now<h.next||h!==b.sequence)return;
+ // After a suspend, no large catch-up burst. The hold can only own one bench.
+ if(h.tick&&now-h.tick>500){h.next=now;h.runStart=now;h.sinceWrite=0}
+ h.tick=now;
+ while(h.next<=now+.01){
+   const snap=frameOf(b);
+   addCapture(b,snap,h);h.sinceWrite++;
+   h.lastAt=h.next;
+   if(h.sinceWrite>=h.limit){
+     h.writeUntil=h.next+Math.max(420,1000/h.rate*2.25);
+     h.next=h.writeUntil;h.sinceWrite=0
+   }else h.next+=1000/h.rate
+ }
+ h.writing=now<h.writeUntil
+}
+function endSequence(b,how='cancel'){
+ const h=b.sequence;if(!h)return false;
+ const c=b.camera,okay=how==='up'&&b.current&&!b.locked&&c.power&&!document.hidden;
+ if(okay&&h.t0)runExposures(b,h,performance.now());
+ b.sequence=null;b.stop('armShutter');b.stop('rapid');h.abort.abort();
+ c.half=false;c.focused=false;c.pulse=0;
+ if(how==='reset')return true;
+ if(h.last&&okay){
+   const change=['main','top'].includes(b.view)&&b.isBody;
+   reviewCaptured(b,h.last,change);
+   b.tell(gearText('连拍 '+h.n+' 张','Burst · '+h.n+(h.n===1?' frame':' frames'))+'　'+h.rate+' fps',1450,b.view==='finder'&&!throughGlass(b))
+ }else if(okay&&!h.waiting)takePhoto(b);
+ else if(b.current){b.tell('');b.paint()}
+ return true
+}
+function holdShutter(b,e,p){
+ const c=b.camera;
+ if(!c.power||b.locked||b.counter||adapterOnly(b)||!continuousMode(c))return false;
+ if(b.sequence)return true;
+ if(lensParked(b)){if(p)p.suppress=true;parkWarning(b);return true}
+ b.settle();b.stop('expose');b.stop('review');b.stop('release');b.closeDrive?.();b.tell('');c.pulse=0;
+ halfPress(b);
+ const h=b.sequence={abort:new AbortController(),first:c.count+1,n:0,next:0,t0:0,writeUntil:0,sinceWrite:0,waiting:false,keyboard:!p,button:e.code,lens:b.lens};
+ const on=(node,type,fn)=>node.addEventListener(type,fn,{capture:true,signal:h.abort.signal});
+ const stop=()=>endSequence(b,'cancel');
+ on(window,'blur',stop);on(window,'pagehide',stop);
+ on(document,'visibilitychange',()=>{if(document.hidden)stop()});
+ on(window,'keydown',event=>{
+   if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();stop();if(p){p.suppress=true;b.cancel()}return}
+   if(h.keyboard&&event.code===h.button){event.preventDefault();event.stopImmediatePropagation()}
+ });
+ if(h.keyboard)on(window,'keyup',event=>{
+    if(event.code!==h.button)return;event.preventDefault();event.stopImmediatePropagation();endSequence(b,'up')
+ });
+ if(p){
+   on(window,'pointerup',event=>{if(h.redirected&&p.id===event.pointerId)endSequence(b,'up')});
+   on(window,'pointercancel',event=>{if(p.id===event.pointerId)stop()})
+ }
+ const ready=()=>{
+   if(b.sequence!==h)return;
+   if(!b.current||b.lens!==h.lens||!c.power||b.locked||document.hidden||lensParked(b))return stop();
+   c.lens=b.lens;c.half=true;focusHere(b);h.waiting=false;
+   h.t0=h.next=performance.now();h.rate=driveRate(b);h.limit=jpegRun(c);
+   if(h.rate<=0)return stop();
+   const step=()=>{
+     if(b.sequence!==h)return;
+     if(!b.current||document.hidden||!c.power||b.lens!==h.lens||b.locked||c.menu||c.play>=0||lensParked(b))return stop();
+     const now=performance.now(),n=h.n,old=c.pulse,writing=h.writing;
+     runExposures(b,h,now);h.writing=now<h.writeUntil;
+     // Electronic viewfinders use a small edge mark. Only the optical mirror
+     // blacks out, over a short stroke, never the whole page.
+     const dt=now-h.lastAt,span=c.id===14?99:Math.min(54,400/h.rate);
+     c.pulse=(!reduced.matches&&!isElectric(c)&&dt>=0&&dt<span)?num(Math.sin(Math.PI*dt/span)*(c.id===14?.87:.11)):0;
+     if(n!==h.n||c.pulse!==old||writing!==h.writing)b.paint();
+     b.anims.set('rapid',requestAnimationFrame(step))
+   };
+   step()
+ };
+ b.after('armShutter',160,()=>{
+   if(h!==b.sequence)return;
+   if(!b.current||b.locked||!c.power)return stop();
+   if(!c.attached&&b.view!=='kit'){
+     if(['back','finder'].includes(b.view)){
+       c.lens=b.lens;c.attached=true;c.ringOnly=false;markPair(b)
+     }else{
+       h.waiting=h.redirected=true;if(p)b.release();
+       h.transfer=true;
+       try{fit(b,b.lens,ready)}finally{h.transfer=false}
+       return
+     }
+   }
+   ready()
+ });
+ return true
+}
+function driveKeyboard(b,e){
+ if(!b?.photo||b.locked||b.pointer||b.view==='rear'||b.view==='glass'||!b.isBody&&b.view==='main')return false;
+ const t=e.target,control=t.closest?.('[data-action]');
+ if(!b.camera.power||t.closest?.('input,select,textarea,[contenteditable],.driveFly'))return false;
+ if(e.key.toLowerCase()==='h'&&!b.camera.menu&&!e.repeat&&!b.sequence&&!adapterOnly(b)){
+   const c=b.camera;c.drive=c.drive===1?0:1;c.play=-1;
+   b.tell(c.drive?gearText('按住空格或快门连拍','Hold Space or the shutter'):gearText('单拍','Single shot'),1000);b.paint();return true
+ }
+ const shutter=['shotKey','shutter'].includes(control?.dataset.action);
+ if(e.code!=='Space'&&!(shutter&&e.key==='Enter'))return false;
+ if(!shutter&&t.closest?.('a,button,[role=slider],[data-action]'))return false;
+ if(!continuousMode(b.camera)||b.counter)return false;
+ return e.repeat||holdShutter(b,e,null)
+}
+function outsideShutter(e,p){
+ const r=p.node.getBoundingClientRect(),pad=p.kind==='touch'?17:11;
+ return e.clientX<r.left-pad||e.clientX>r.right+pad||e.clientY<r.top-pad||e.clientY>r.bottom+pad
 }
 
 
@@ -7218,7 +8186,7 @@ function cameraFor(k){
 }
 const nearest=(xs,x)=>xs.reduce((i,v,j)=>Math.abs(Math.log(v/x))<Math.abs(Math.log(xs[i]/x))?j:i,0);
 const evText=c=>c.ev===0?'±0':(c.ev>0?'+':'−')+(Math.abs(c.ev)/3).toFixed(1);
-const focalText=l=>l.mm+' mm';
+const focalText=l=>isStowed(l)?gearText('收纳','Parked'):l.mm+' mm';
 const media=c=>photos.find(it=>it.id===c.scene)||((c.scene!=='ink')?photos[0]:null);
 function exposure(b){
  const c=b.camera;if(c.exposureHold)return c.exposureHold;
@@ -7237,7 +8205,7 @@ function frameOf(b){
  // Keep the boat in frame on the small stock illustration. The gallery
  // stills have more image area to sample and use the full zoom.
  const z=source?crop:1+.33*(crop-1);
- return {...exp,mm:l.mm,lens:b.lens,mode:c.mode,drive:c.drive,tone:c.tone,afMode:c.afMode,ev:c.ev,wb:c.wb,focus:l.focus,mf:l.mf,depth:c.focusDepth,
+ return {...exp,mm:l.mm,lens:b.lens,mode:c.mode,skiff:c.skiff||0,drive:c.drive,tone:c.tone,afMode:c.afMode,ev:c.ev,wb:c.wb,focus:l.focus,mf:l.mf,depth:c.focusDepth,
   x:c.x,y:c.y,z,fx:c.fx,fy:c.fy,src:source?.src||'',title:source?.title[0]||'湖上',number:c.count,id:source?.id||'ink'}
 }
 function nextScene(b){
@@ -7258,11 +8226,12 @@ function cameraStrip(b){
     return
  }
  const z=l.k!==10?zoomAction(b):null;
- b.meter(()=>focalText(l),z?{...z,key:'focalValue',label:'焦距'}:null,'focalValue');
- b.meter(()=>fText(l),irisAction(b,'fValue','光圈'),'fValue');
+ if(l.k===1)bindRetraction(b);
+  b.meter(()=>focalText(l),z?{...z,key:'focalValue',label:'焦距'}:null,'focalValue');
+ b.meter(()=>isStowed(l)?'F—':fText(l),irisAction(b,'fValue','光圈'),'fValue');
  if(isBarrel){
-   b.meter(()=>l.mf?'MF '+focusText(l):focusText(l),{...focusAction(b),key:'focusValue'},'focusValue');
-   if(v==='main')b.meter('拖动镜环',null,'quietAdvice')
+   b.meter(()=>isStowed(l)?'—':l.mf?'MF '+focusText(l):focusText(l),{...focusAction(b),key:'focusValue'},'focusValue');
+   if(v==='main'&&l.k!==1)b.meter('拖动镜环',null,'quietAdvice')
  }else{
    if(v==='finder'&&l.mf)b.meter(()=>focusText(l),{...focusAction(b),key:'focusValue'},'focusValue');
    else if(v==='top'||v==='back'||v==='kit'||v==='finder')b.meter(()=>c.mode,modeAction(b),'modeValue');
@@ -7273,6 +8242,7 @@ function cameraStrip(b){
     const scene=b.meter('换景',{key:'scene',label:'换取景画面',tap:()=>nextScene(b)},'sceneKey');
     if(v==='kit')b.watch(()=>scene.style.display=c.flipped&&!b.rig?.parked?'':'none')
    }
+   bindDrive(b);
    b.meter(()=>c.power?'快门':'开机',{...releaseAction(b),key:'shotKey'},'shotKey');
  }
 }
@@ -7316,7 +8286,7 @@ function quickDial(b){
  const cycle=(key,label,list)=>dial(b,key,label,()=>c[key],0,list.length-1,v=>{c[key]=v},()=>list[c[key]]);
  const focus=l.mf?focusAction(b):cycle('afMode','自动对焦',['ONE SHOT',servoName(b)]);
  return [speedAction(b),irisAction(b),isoAction(b),cycle('wb','白平衡',wbNames),focus,compensate(b),
-   cycle('drive','驱动模式',slrChoices.drive.slice(1)),cycle('tone','照片风格',slrChoices.tone.slice(1)),
+   cycle('drive','驱动模式',driveNames(c)),cycle('tone','照片风格',slrChoices.tone.slice(1)),
    l.k===10?modeAction(b):zoomAction(b)][c.field??1]
 }
 function quickTurn(b,dir){
@@ -7361,19 +8331,23 @@ function mainWheel(b,rear=false){
  const c=b.camera,iris=irisAction(b,'dial','光圈'),speed=speedAction(b),ev=compensate(b),iso=isoAction(b);
  const history={label:'回看照片',min:0,max:()=>Math.max(0,c.shots.length-1),get:()=>c.play,set:v=>{b.stop('review');c.play=wrap(Math.round(v),c.shots.length);c.size=1},value:()=>String(c.play+1)+' / '+c.shots.length};
  const choice=dial(b,'white','白平衡',()=>c.wb,0,wbNames.length-1,v=>{c.wb=v;c.menu='wb'},()=>wbNames[c.wb]);
- const current=()=>c.menu==='menu'?settingsWheel(b,rear):c.menu==='bin'?{label:'选择删除操作',min:0,max:1,get:()=>c.erase,set:v=>c.erase=wrap(Math.round(v),2),value:()=>c.erase?'删除':'取消'}:c.play>=0?history:c.menu==='q'?quickDial(b):c.menu==='wb'?choice:c.menu==='iso'?iso:rear?c.mode==='M'?iris:ev:c.mode==='Av'?iris:c.mode==='P'?ev:speed;
- return {key:rear?'rearDial':'mainDial',label:()=>current().label,hint:()=>(rear?'速控转盘':'主拨盘')+' · '+current().label,
+ const current=()=>slrChoices[c.menu]?{
+    label:slrChoices[c.menu][0],min:0,max:slrChoices[c.menu].length-2,get:()=>c[c.menu],
+    set:v=>c[c.menu]=wrap(Math.round(v),slrChoices[c.menu].length-1),value:()=>slrChoices[c.menu][c[c.menu]+1]
+  }:c.menu==='menu'?settingsWheel(b,rear):c.menu==='bin'?{label:'选择删除操作',min:0,max:1,get:()=>c.erase,set:v=>c.erase=wrap(Math.round(v),2),value:()=>c.erase?'删除':'取消'}:c.play>=0?history:c.menu==='q'?quickDial(b):c.menu==='wb'?choice:c.menu==='iso'?iso:rear?c.mode==='M'?iris:ev:c.mode==='Av'?iris:c.mode==='P'?ev:speed;
+ return enableRotation({key:rear?'rearDial':'mainDial',label:()=>current().label,hint:()=>(rear?'速控转盘':'主拨盘')+' · '+current().label,
   value:()=>setting(current().value),min:()=>setting(current().min),max:()=>setting(current().max),get:()=>current().get(),px:11,
   set(v){if(!c.power)return b.tell('相机已关机');if(c.menu==='q'&&c.lock)return b.tell('拨盘已锁定');const a=current(),menu=c.menu;a.set(v);if(menu==='q'||menu==='iso')c.menu=menu},
   tap(){this.set(this.get()===this.max()?this.min():this.get()+1)}
- }
+ },null)
 }
 function wake(b,on=!b.camera.power){
+ endSequence(b);b.closeDrive?.();
  cancelCountdown(b);const c=b.camera;c.power=on;c.exposureHold=null;c.half=false;c.focused=false;c.pulse=0;c.menu='';c.play=-1;c.lock=false;
  b.stop('expose');b.stop('release');b.stop('bodyMove');b.paint();b.tell(on?'已开机':'已关机',850)
 }
 function focusHere(b,x,y){
- const c=b.camera;if(!c.power||adapterOnly(b))return;
+ const c=b.camera;if(!c.power||adapterOnly(b)||lensParked(b))return;
  c.play=-1;c.menu='';c.size=1;
  c.fx=limit(x??c.fx,.075,.925);c.fy=limit(y??c.fy,.13,.84);
  if(throughGlass(b)){
@@ -7385,23 +8359,26 @@ function focusHere(b,x,y){
  b.paint();
 }
 function halfPress(b){
- const c=b.camera;if(!c.power||b.locked||b.counter||adapterOnly(b))return;
+ const c=b.camera;if(!c.power||b.locked||b.counter||adapterOnly(b)||lensParked(b))return;
  c.half=true;focusHere(b);
  b.stop('review');b.paint()
 }
 function cancelHalf(b){const c=b.camera;c.half=false;c.focused=false;b.paint()}
 function releaseAction(b){
  const c=b.camera;
- return {key:'shutter',label:()=>c.power?'快门':'开机',hint:()=>!c.power?'点按开机':c.half?(b.optics.mf?'手动对焦':'已合焦')+' · 松开拍照':'按住对焦，松开拍照',
-  down(){halfPress(b)},
+ return {key:'shutter',label:()=>c.power?'快门':'开机',hint:()=>!c.power?'点按开机':lensParked(b)?gearText('转到 16 mm 后拍摄','Extend to 16 mm'):b.sequence?.n?gearText('松开停止','Release to stop'):continuousMode(c)?gearText('按住快门连拍','Hold for continuous shooting'):c.half?(b.optics.mf?'手动对焦':'已合焦')+' · 松开拍照':'按住对焦，松开拍照',
+  down(e,p){if(!holdShutter(b,e,p))halfPress(b)},
+  drag(e,p){if(b.sequence&&outsideShutter(e,p)){p.suppress=true;endSequence(b);b.tell(gearText('连拍已停止','Continuous shooting stopped'),760)}},
   up(e,p){
-    const r=p.node.getBoundingClientRect(),outside=e.clientX<r.x-10||e.clientX>r.right+10||e.clientY<r.y-10||e.clientY>r.bottom+10;
+    if(p.suppress)return;
+    const outside=outsideShutter(e,p);
+    if(endSequence(b,outside?'cancel':'up'))return;
     if(outside){cancelHalf(b);b.tell('已取消拍摄',700)}else takePhoto(b)
-  },tap:()=>takePhoto(b),cancel:()=>cancelHalf(b)}
+  },tap:()=>takePhoto(b),cancel:()=>{endSequence(b);cancelHalf(b)}}
 }
 // Physical cross keys on the 600D open drive, focus and style choices.
 // Keep selection on the LCD while the cross keys change the highlighted item.
-const slrChoices={drive:['驱动模式','单拍','2 秒自拍'],afMode:['自动对焦','ONE SHOT','AI SERVO'],tone:['照片风格','标准','黑白']};
+const slrChoices={drive:['驱动模式','单拍','连拍','2 秒自拍'],afMode:['自动对焦','ONE SHOT','AI SERVO'],tone:['照片风格','标准','黑白']};
 function cancelCountdown(b){
  if(!b.counter)return false;
  b.stop('selfTimer');b.counter=0;b.camera.half=b.camera.focused=false;b.tell('');b.paint();return true
@@ -7421,6 +8398,7 @@ function takePhoto(b,timed=false){
  if(!c.power){wake(b,true);return}
  if(cancelCountdown(b)){b.tell('自拍已取消',880);return}
  if(adapterOnly(b))return b.tell('转接环上还没有镜头');
+ if(lensParked(b))return parkWarning(b);
  c.lens=b.lens;
  if(!c.half)halfPress(b);c.half=false;
  if(!c.attached&&b.view!=='kit'){
@@ -7428,8 +8406,8 @@ function takePhoto(b,timed=false){
    if(b.view==='back'||b.view==='finder')markPair(b);
    else{fit(b,b.lens,()=>takePhoto(b));return}
  }
- if(c.drive&&!timed){selfTimer(b);return}
- const snap=frameOf(b);snap.number=++c.count;c.shots.push(snap);if(c.shots.length>24)c.shots.shift();
+ if(timedMode(c)&&!timed){selfTimer(b);return}
+ const snap=addCapture(b,frameOf(b));
  c.pulse=0;b.stop('review');
  const front=b.view==='main'&&b.isBody;
  const change=!['kit','back','finder'].includes(b.view);
@@ -7527,6 +8505,9 @@ function slrPanel(b,root,rect,label){
  line('M10 141H29V151H10V141M29 144h2v4h-2M13 143v6m3 -6v6m3 -6v6m3 -6v6m3 -6v6','#4b4e4d',1.05);
  const drive=svgEl(s,'g',{class:'selfTimerMark',display:'none'});
  rect(drive,147,103,38.6,22.8,'#fffefd',1);svgEl(drive,'path',{d:'M162 110a5 5 0 1 0 2 1M161 114l-2.6 -6M161 114l1 1',stroke:'#353837','stroke-width':1.2,fill:'none'});label(drive,173,118,'2s',9.2,'middle');
+ const stack=svgEl(s,'g',{class:'contFrames',display:'none'});
+ rect(stack,147,103,38.6,22.8,'#fffefd',1);
+ svgEl(stack,'path',{d:'M157 111h13v10h-13zM160 108h13v10h-2M163 105h13v10h-2',fill:'none',stroke:'#393c3c','stroke-width':1.14});
  const mono=svgEl(s,'g',{class:'pictureStyle',display:'none'});
  rect(mono,194,103,37,22.8,'#fffefd',1);label(mono,212,118,'B/W',8.8,'middle');
  const focal=text(48,150,'',10,'start'),m=text(131,150,'',9),n=text(229,151,'',10.2,'end');
@@ -7535,8 +8516,8 @@ function slrPanel(b,root,rect,label){
    if(!show)return;
    word(mode,f.mode);word(time,'1/'+f.speed);word(av,'F'+f.av);word(iso,f.iso);
    word(wb,wbNames[f.wb]);word(foc,f.mf?'MF':c.half?'AF ●':f.afMode?'AI SERVO':'ONE SHOT');
-   attrs(drive,{display:c.drive?'inline':'none'});attrs(mono,{display:c.tone?'inline':'none'});
-   word(focal,f.mm+' mm');word(m,c.half?(f.mf?'MF':'AF  ●'):'RAW + L');word(n,'[ '+(c.shots.length===24?'∞':String(24-c.shots.length).padStart(2,'0'))+' ]');
+   attrs(drive,{display:timedMode(c)?'inline':'none'});attrs(stack,{display:continuousMode(c)?'inline':'none'});attrs(mono,{display:c.tone?'inline':'none'});
+   word(focal,f.mm+' mm');word(m,b.sequence?.n?(b.sequence.writing?'BUSY':'× '+b.sequence.n):c.half?(f.mf?'MF':'AF  ●'):'JPEG  L');word(n,'[ '+remainingFrames(c)+' ]');
    word(isoComp,'±0');shift(pip,limit(f.ev*19/3,-57,57))
  }
 }
@@ -7558,8 +8539,9 @@ function screenOf(b,parent,x,y,w,small=false){
  <path d="M0 101L29 92 55 78 79 89 99 77 121 88 139 87 161 101Q189 106 240 82V111H0Z" fill="#f6f6f4"/>
  <path d="M0 103H240V160H0Z" fill="#faf9f5"/>
  <path d="M9 114H44M26 118H57M42 128H93M61 131H85M106 128H165M153 133H181M172 124H232M143 117H188M164 114H212M88 145H134M124 148H159M35 140H55" stroke="#8d8f8f" stroke-width=".55"/>
- <path d="M106 107H135L129 113H112Z" fill="#606363"/><path d="M118 104V71L107 104ZM121 76V104H133Z" fill="#fffefa"/><path d="M118 68V76L128 72Z" fill="#5c5f5e" stroke="none"/>
+ <g class="sailboat"><path d="M106 107H135L129 113H112Z" fill="#606363"/><path d="M118 104V71L107 104ZM121 76V104H133Z" fill="#fffefa"/><path d="M118 68V76L128 72Z" fill="#5c5f5e" stroke="none"/><path d="M109 115.5h22m-20 2.2h15" stroke-width=".46" stroke="#8d8f8f"/></g>
  <path d="M31 42q3 -2 6 1q3 -3 6 -2M49 33q2 -1 4 1q2 -2 5 -1"/>`;
+ const sailboat=q(fallback,'.sailboat');
  const img=svgEl(frame,'image',{width:240,height:160,preserveAspectRatio:'xMidYMid slice',class:'galleryScene'});
  // Preview only. A monochrome channel mix responds to white balance
  // without tinting the glass, the paper, or the photographs in the gallery.
@@ -7594,6 +8576,7 @@ function screenOf(b,parent,x,y,w,small=false){
  rect(overlays,0,0,240,19,'#fefefce8');rect(overlays,0,140,240,20,'#fefefcf2');
  svgEl(overlays,'path',{d:'M0 19H240M0 140H240',stroke:'#7f8281','stroke-width':.55});
  const md=label(overlays,6,13.5,'Av',11),zm=label(overlays,33,13.4,'',9.2),af=label(overlays,102,13,'',8.2),cnt=label(overlays,204,13,'',8.7,'end');
+ const drLabel=label(overlays,84,13.1,'',7.1,'middle');
  const tv=label(overlays,6,154,'',10.6),ap=label(overlays,54,154,'',10.6),ev=label(overlays,129,155,'',8.5,'middle'),iso=label(overlays,233,154,'',9.8,'end');
  svgEl(overlays,'path',{d:'M214 5.8H230V13.1H214ZM230.4 8H232V11H230.4M216 7.7V11.2H218.5V7.7ZM220 7.7V11.2H222.5V7.7ZM224 7.7V11.2H226V7.7Z',stroke:'#3f4242','stroke-width':.87,fill:'none'});
  svgEl(overlays,'path',{d:'M99 144v3M104 145v2M109 145v2M114 144v3M119 145v2M124 145v2M129 143v4M134 145v2M139 145v2M144 144v3M149 145v2M154 145v2M159 144v3',stroke:'#3e4141','stroke-width':.81});
@@ -7605,7 +8588,7 @@ function screenOf(b,parent,x,y,w,small=false){
  const bracket='M-13 -4V-10H-5M5 -10H13V-4M13 4V10H5M-5 10H-13V4';
  svgEl(cross,'path',{d:bracket,fill:'none',stroke:'#fffffdc9','stroke-width':2.46});
  const aim=svgEl(cross,'path',{d:bracket,fill:'none',stroke:'#2a2d2d','stroke-width':1.24});
- const badge=svgEl(content,'g',{class:'photoIndex'});rect(badge,5,5,104,16,'#fefefce0',1.8);svgEl(badge,'path',{d:'M10 9L17 13L10 17Z',fill:'#3e4140'});const idx=label(badge,22,16,'',9.1);
+ const badge=svgEl(content,'g',{class:'photoIndex'});rect(badge,5,5,133,16,'#fefefce0',1.8);svgEl(badge,'path',{d:'M10 9L17 13L10 17Z',fill:'#3e4140'});const idx=label(badge,22,16,'',9.1);
  const star=label(content,226,33,'★',13,'middle','#6d7070'),over=label(content,228,151,'',10,'end','#f9f8f7');
  const slr=b.body===14&&!finder?slrPanel(b,content,rect,label):null;
  const empty=b.body===8?svgEl(content,'g',{class:'bodyOnly',display:'none'}):null;
@@ -7616,6 +8599,7 @@ function screenOf(b,parent,x,y,w,small=false){
    label(empty,120,91,'未安装镜头',10,'middle','#c0c3c3');
    label(empty,12,153,'F —',10,'start','#f1f1ef')
  }
+ const retract=b.body===0?parkOverlay(b,content,rect,label):null;
  const display=svgEl(content,'g',{class:'insideMenu'});
  const clockMark=svgEl(content,'g',{class:'shutterTimer',display:'none'});
  rect(clockMark,98,58,44,44,'#272a2ad9',22);
@@ -7629,6 +8613,7 @@ function screenOf(b,parent,x,y,w,small=false){
     if(!c.power)return wake(b,true);
     if(c.menu){const p=e?.clientX?xy(shell,e):{x:0,y:0};touchMenu(b,p.x,p.y);b.paint();return}
     if(c.play>=0)return review(b);
+    if(lensParked(b)){turnOut(b);return}
     if(adapterOnly(b)){if(b.view!=='kit')b.show('kit');return}
     if(slr)c.liveView=true;
     if(e?.clientX)setPoint(e);else focusHere(b)
@@ -7662,12 +8647,14 @@ function screenOf(b,parent,x,y,w,small=false){
  const target=b.hit(shell,'rect',[0,0,240,160,1.5],touch);target.classList.add('touchScreen');
  b.watch(()=>{
    const f=captureFrame(b),replay=c.play>=0,live=!replay;
-   const noLens=!!(empty&&adapterOnly(b)&&live);
+   const parked=lensParked(b)&&live,noLens=parked||!!(empty&&adapterOnly(b)&&live);
+   if(retract)attrs(retract,{display:c.power&&parked&&!c.menu?'inline':'none'});
+   shift(sailboat,f.skiff||0);
    if(empty)attrs(empty,{display:noLens?'inline':'none'});
    const showInfo=c.info&&!c.menu&&(!finder||replay);
    attrs(clockMark,{display:b.counter&&!optical?'inline':'none'});word(digit,b.counter||'');
    const status=!!(slr&&!c.liveView&&live&&!c.menu);
-   slr?.(status,f);attrs(shell,{'data-delay':b.counter||0,'data-drive':f.drive,'data-tone':f.tone,'data-afmode':f.afMode,'data-panel':status?'settings':c.menu||(replay?'review':noLens?'no-lens':'finder')});
+   slr?.(status,f);attrs(shell,{'data-delay':b.counter||0,'data-drive':f.drive,'data-tone':f.tone,'data-afmode':f.afMode,'data-panel':status?'settings':c.menu||(replay?'review':parked?'retracted':noLens?'no-lens':'finder')});
    // The optical finder sees the open lens and roughly 95% of its field.
    // A depth preview stops the diaphragm down temporarily without changing
    // the exposure, recorded framing, or Live View on the rear display.
@@ -7701,7 +8688,7 @@ function screenOf(b,parent,x,y,w,small=false){
    attrs(badge,{opacity:replay&&c.info!==2?1:0});
    attrs(star,{opacity:replay&&f.rate?1:0});word(over,replay&&c.size>1&&c.info!==2?'×'+c.size:'');
    word(idx,'100–'+String(f.number).padStart(4,'0')+'    '+(c.play+1)+' / '+c.shots.length);
-   word(md,f.mode);word(zm,f.mm+' mm');word(af,c.half&&!f.mf?'AF ●':afTitle(b,f));word(cnt,replay?String(f.number).padStart(4,'0'):'[ '+(b.counter||(c.shots.length===24?'∞':24-c.shots.length))+' ]');shift(needle,limit(f.ev*5,-30,30));
+   word(drLabel,f.drive?driveSummary(c,f.drive):'');word(md,f.mode);word(zm,f.mm+' mm');word(af,c.half&&!f.mf?'AF ●':afTitle(b,f));word(cnt,replay?String(f.number).padStart(4,'0'):b.sequence?.n?(b.sequence.writing?'BUSY':'× '+b.sequence.n):'[ '+(b.counter||remainingFrames(c))+' ]');shift(needle,limit(f.ev*5,-30,30));
    word(tv,'1/'+f.speed);word(ap,'F'+f.av);word(ev,evText(f));word(iso,'ISO '+f.iso);
    attrs(point,{opacity:!finder&&live&&!c.menu&&(showInfo||c.focused)?1:0});
    const area=f.mf?0:c.area,fx=area===2?120:limit(c.fx*240,area?35:14,area?205:226),fy=area===2?80:limit(c.fy*160,area?44:29,area?116:131);
@@ -7711,8 +8698,8 @@ function screenOf(b,parent,x,y,w,small=false){
    attrs(aim,{'stroke-width':c.focused?1.86:1.24});
    attrs(aim,{stroke:f.mf?'#525454':c.focused?'#187343':'#2c2f2e'});
    attrs(mask,{opacity:optical?0:c.power?num(c.pulse*.97):1});attrs(signal,{opacity:!finder&&c.pulse>.12?1:0});
-   attrs(shell,{'data-count':c.count,'data-mode':c.power?(c.menu||(replay?'review':noLens?'no-lens':'live')):'off','data-image':noLens?'none':f.id,'data-number':f.number,'data-mm':noLens?'':f.mm,'data-av':noLens?'':f.av,'data-iso':f.iso,'data-focus':c.focused?'locked':f.mf?'MF':'ready'});
-   const key=[c.menu,c.field,f.focus,c.wb,f.mm,f.ev,f.mf,f.av,f.iso,f.speed,c.play,c.mode,c.info,c.drive,c.afMode,c.tone,c.erase,c.nav.page,c.nav.rows.join(','),c.nav.draft,c.reviewTime,c.brightness,c.grid,c.area,c.shots.length].join(':');
+   attrs(shell,{'data-count':c.count,'data-burst-index':f.shot||0,'data-burst-id':f.run||0,'data-shutter':f.curtain??(c.id===14?0:c.curtain),'data-mode':c.power?(c.menu||(replay?'review':parked?'retracted':noLens?'no-lens':'live')):'off','data-image':noLens?'none':f.id,'data-number':f.number,'data-mm':noLens?'':f.mm,'data-av':noLens?'':f.av,'data-iso':f.iso,'data-focus':c.focused?'locked':f.mf?'MF':'ready'});
+   const key=[c.menu,c.field,f.focus,c.wb,f.mm,f.ev,f.mf,f.av,f.iso,f.speed,c.play,c.mode,c.info,c.drive,c.curtain,c.afMode,c.tone,c.erase,c.nav.page,c.nav.rows.join(','),c.nav.draft,c.reviewTime,c.brightness,c.grid,c.area,c.shots.length].join(':');
    if(key!==panel){
     panel=key;display.replaceChildren();
     if(c.menu==='menu'){drawSettings(b,display,rect,label);return}
@@ -7751,7 +8738,7 @@ function screenOf(b,parent,x,y,w,small=false){
      }
      const wb=wbNames[f.wb],focus=afTitle(b,f);
      if(c.menu==='q'){
-        const grid=[['1/'+f.speed,'F'+f.av,'ISO '+f.iso],[wb,focus,evText(f)+' EV'],[f.drive?'2 秒自拍':'单拍',f.tone?'黑白':'标准',l.k===10?f.mode:f.mm+' mm']];
+        const grid=[['1/'+f.speed,'F'+f.av,'ISO '+f.iso],[wb,focus,evText(f)+' EV'],[driveNames(c)[f.drive],f.tone?'黑白':'标准',l.k===10?f.mode:f.mm+' mm']];
         grid.forEach((items,i)=>items.forEach((v,j)=>button(9+j*75,37+i*31,71,28,v,i*3+j===(c.field??1),i?9.6:11.2)));
         const a=quickDial(b);
         txt(10,151,'取消',10.1);txt(120,151,a.label,10.3,'middle',red);txt(230,151,'SET  确认',10,'end');return
@@ -8103,7 +9090,7 @@ function finderMarks(b){
       attrs(needle,{x:112.88+limit(f.delta*12,-24,24)});
       attrs(dot,{opacity:+lit});attrs(lock,{opacity:+!!c.exposureHold});attrs(mono,{opacity:+!!f.tone});
       shutter(f.speed);aperture(Number.isInteger(f.av)&&f.av<10?f.av.toFixed(1):f.av);
-      iso(f.iso);left(b.counter||Math.min(9,24-c.shots.length)||9)
+      iso(f.iso);left(b.counter||Math.min(9,Math.max(0,jpegRun(c)-(b.sequence?.sinceWrite||0))))
     }
  }
  const group=svgEl(root,'g',{class:'electronicHUD'});
@@ -8124,7 +9111,7 @@ function finderMarks(b){
  path(level,'M75 80H96M144 80H165M83 77V83M157 77V83','#282b2b',1.1);
  path(level,'M75 80H96M144 80H165M83 77V83M157 77V83','#d8dbda',.61);
  return f=>{
-   const live=c.power&&c.play<0&&!c.menu&&c.pulse<.22;
+   const live=c.power&&c.play<0&&!c.menu&&c.pulse<.22&&!lensParked(b);
    attrs(root,{display:live?'inline':'none'});
    if(!live)return;
    attrs(group,{opacity:+!!c.info});attrs(level,{opacity:+(c.info===2)});
@@ -8135,8 +9122,8 @@ function finderMarks(b){
    attrs(aim,{transform:'translate('+npt(x,y)+') scale('+num(s)+')',opacity:c.focused||c.info?1:0});
    attrs(focus,{stroke:tint,'stroke-width':num((c.focused?1.01:.78)/s)});
    attrs(aim.firstElementChild,{'stroke-width':num(1.33/s)});attrs(point,{fill:tint,opacity:+(area===0)});
-   word(mode,c.mode);word(af,afTitle(b,f));word(drive,c.drive?'2″':f.tone?'B/W':wbNames[f.wb]);
-   word(source,f.mm+' mm');word(count,'[ '+(b.counter||(c.shots.length===24?'∞':24-c.shots.length))+' ]');
+   word(mode,c.mode);word(af,afTitle(b,f));word(drive,timedMode(c)?'2″':continuousMode(c)?driveShort(c)+' '+driveRate(b):f.tone?'B/W':wbNames[f.wb]);
+   word(source,f.mm+' mm');word(count,b.sequence?.n?(b.sequence.writing?'BUSY':'× '+b.sequence.n):'[ '+(b.counter||remainingFrames(c))+' ]');
    word(speed,'1/'+f.speed);word(ap,'F'+f.av);word(iso,'ISO  '+f.iso);
    attrs(meter,{x:116.88+limit(f.delta*34/3,-34,34)});
    attrs(lock,{opacity:+!!c.exposureHold});attrs(confirm,{opacity:+(c.focused&&!f.mf)})
@@ -8185,7 +9172,7 @@ function finderCommands(b,e){
 // A camera remembers its last tab and row. Only SET commits the highlighted
 // option. MENU backs out one level without applying a draft to the live scene.
 const monitorLevels=[.55,.7,.85,1,1.15,1.3,1.45];
-const setupDefaults={reviewTime:1,brightness:3,grid:0,area:0,info:1,drive:0,afMode:0,tone:0,iso:2,speed:9,ev:0,wb:0,exposureHold:null};
+const setupDefaults={reviewTime:1,brightness:3,grid:0,area:0,info:1,drive:0,curtain:2,afMode:0,tone:0,iso:2,speed:9,ev:0,wb:0,exposureHold:null};
 const servoName=b=>b.body===14?'AI SERVO':'SERVO';
 const afTitle=(b,f)=>f.mf?'MF':f.afMode?servoName(b):'ONE SHOT';
 const settingsCatalog=b=>{
@@ -8200,14 +9187,14 @@ const settingsCatalog=b=>{
  const pages=[
   ['shoot','拍摄 1','#a83226',[
    edit('iso','ISO 感光度',isoList.map(String)),
-   edit('drive','驱动模式',['单拍','自拍：2 秒']),
+   edit('drive','驱动模式',driveNames(c)),
    edit('wb','白平衡',wbNames),
    edit('tone','照片风格',['标准','单色'])
   ]],
   ['shoot','拍摄 2','#a83226',[
    edit('reviewTime','图像确认时间',['关闭','2 秒','4 秒','持续显示']),
    edit('grid','显示网格',['关闭','3 × 3','6 × 4']),
-   ...(slr?focusItems:[])
+   ...(slr?focusItems:[edit('curtain','快门模式',shutterNames)])
   ]],
   ...slr?[]:[['af','自动对焦','#a83226',focusItems]],
   ['play','回放','#a83226',[
@@ -8293,7 +9280,7 @@ function settingsTap(b,x,y){
  if(i>=0&&i<tab.items.length){n.rows[n.page]=i;applySettings(b)}
 }
 function optionCells(item){
- const count=item.values.length,cols=count>4?4:2,rows=Math.ceil(count/cols);
+ const count=item.values.length,cols=count===5?3:count>4?4:2,rows=Math.ceil(count/cols);
  const w=228/cols,h=35;
  return item.values.map((_,j)=>[6+j%cols*w,84-rows*h/2+Math.floor(j/cols)*h,w-3,h-4])
 }
@@ -8347,7 +9334,7 @@ function drawSettings(b,display,rect,label){
      const active=j===n.draft,now=!reset&&j===c[item.id];
      rect(display,x,y,w,h,active?tab.accent:'#2d302f',2);
      if(now)rect(display,x+3,y+h-3,w-6,2,applied,1);
-     text(x+w/2,y+h/2+3.6,item.values[j],11.4,'middle',active?white:now?applied:white)
+     text(x+w/2,y+h/2+3.6,item.values[j],item.id==='drive'?10.2:11.4,'middle',active?white:now?applied:white)
    });
    text(120,129,reset?'SET　执行选中操作':'选中　'+item.values[n.draft],9.8,'middle',quiet)
  }
@@ -8361,8 +9348,8 @@ function cameraDirection(b,dx,dy){
  const c=b.camera;if(!c.power)return;
  if(c.menu==='menu'){
    if(c.nav.draft!==null&&dy){
-      const {n,item}=menuState(b),length=item.values.length,cols=length>4?4:2;
-      if(length>cols){const i=n.draft+dy*cols;n.draft=limit(i<0?i+cols*2:i>=length?i-cols*2:i,0,length-1);return}
+      const {n,item}=menuState(b),length=item.values.length,cols=length===5?3:length>4?4:2;
+      if(length>cols){const i=n.draft+dy*cols;n.draft=limit(n.draft>=cols?n.draft-cols:n.draft+cols,0,length-1);return}
    }
    return settingsTurn(b,dx,dy)
  }
@@ -10153,9 +11140,10 @@ function jointTools(uid,rx){
      const t=1.135+j*(rf?.078:.124);
      out+=sector(.3,47.1,42.6,t,t+.049,'#a2a5a4',.25,'#626565')
    }
-   out+=ellipse(rf?0:rx*19,-65.2,1.24,1.51,red,.29,red);
-   if(!rf)out+=path(`M${point(0,63,-.96)}l1.65 .8v3.3l-1.65 -.84Z`,'#fff',.62,ink);
-   if(!ring)out+=path('M2 -'+outside+'h7','none',1.51,red)+seam(4.1,outside+.22,.49,soft,-1.49,-1.21);
+   const faceIndex=mountDatum;
+   out+=ellipse(rx*64.7*Math.cos(faceIndex),64.7*Math.sin(faceIndex),1.24,1.51,red,.29,red);
+   if(!rf)out+=path(`M${point(0,63,faceIndex+whitePitch)}l1.65 .8v3.3l-1.65 -.84Z`,'#fff',.62,ink);
+   if(!ring)out+=path('M'+point(2,outside+.08,mountDatum)+'h6','none',1.51,red)+seam(4.1,outside+.22,.49,soft,-1.49,-1.21);
    return `<g class="receiver" data-type="${type}">${out}</g></g>`
  }
  function male(k=-1){
@@ -10175,28 +11163,56 @@ function jointTools(uid,rx){
  function body(k){return socket(k===14?'EF':'RF')}
  return {path,ellipse,face,band,seam,screw,arc,point,sector,socket,body,male,metal,caseFill,nickel,charcoal,hatch,ink,soft,paper,red}
 }
+// Standard mount adapter, without a control ring. The front and rear
+// engravings are in separate lands of the casting, as on CT1-B066-A.
+const mountDatum=-.963,rfSeatTravel=.79,efSeatTravel=.805,whitePitch=.306;
 function adapterArt(uid,j,rx,len){
- const {band,seam,path,point,socket,metal,caseFill,nickel,ink,soft,paper,red}=j;
- const x=rx*71.2+15.6;
- let skin=band(len-5,len,66.4,metal,.6)+band(3,len-2,70.4,caseFill,.91)+band(5,len-7,71.2,'url(#'+uid+'grip)',.63);
- skin+=band(5,len-7,71.2,'url(#'+uid+'rubber)',0);
- skin+=seam(7.34,71.2,.49,soft)+seam(len-9,71.2,.51,soft)+seam(len-4.3,70.4,.49);
- skin+=band(1.5,5.5,69.7,metal,.62)+socket('EF',true);
- const latch=num(x-2.3);
- skin+=`<g class="adapterLettering"><g transform="translate(${num(x-1.1)} -31) rotate(-90) skewX(7)">${castSignature(0,-2.4,22.4,ink)}</g>
-  <g transform="translate(${num(x+9)} -11) rotate(-90)" fill="${ink}" stroke="none" text-anchor="middle" font-family="Arial">
-   <text font-size="3.9" letter-spacing=".18">MOUNT ADAPTER</text><text y="6.9" font-size="6.85" font-weight="600">EF-EOS R</text>
+ const {band,seam,path,socket,metal,caseFill,nickel,ink,soft,paper,red}=j;
+ const split=num(len*.59);
+ let skin=band(len-3.8,len,66.8,metal,.64)+band(3.6,len-2.7,70.55,caseFill,.83);
+ skin+=band(4.5,split,71.2,'url(#'+uid+'grip)',.55)+band(split,len-5.4,70.9,'url(#'+uid+'grip)',.57);
+ skin+=band(4.75,len-5.9,71.06,'url(#'+uid+'rubber)',0,'none');
+ skin+=seam(split,71.22,.53,soft)+seam(split+.7,71,.24,paper)+seam(len-5.1,70.68,.47,soft);
+ skin+=band(1.3,5,69.6,metal,.62)+socket('EF',true);
+ skin+=`<g class="adapterLettering" fill="${ink}" stroke="none"></g>
+  <g class="adapterLever" fill="${paper}">
+   ${path('M-11.1 -15Q-5 -12.7 .6 -13.1L7.9 -13.6Q10.5 -13.9 10.6 -10.4V10.4Q10.7 13 8.3 13.3L-10.7 14.6',nickel,.5,soft)}
+   <g class="efReleaseKey">
+     ${path('M-8.6 -10.5L5.5 -10.1Q8 -9.7 8.2 -7.4V7.6Q8 9.8 5.4 10L-8 10.4Q-9.2 9.9 -9.2 8.3V-8.5Z',caseFill,.68)}
+     ${path('M-1.8 -10.4H3V10.4H-1.8Q-3.1 7 -3.2 0T-1.8 -10.4Z',paper,.5)}
+     ${path('M-6 -8.9L-5.6 8.8M.35 -8.65V8.72','none',.36,soft)}
+   </g>
   </g>
-  <path d="M${num(latch-8.4)} 18Q${num(latch-8.4)} 16 ${num(latch-5.6)} 16h11.6q3 .3 3 3l-1.61 14q-.5 3-3 3h-12q-2.7 0-2.7 -3Z" fill="${nickel}" stroke-width=".66"/>
-  <g class="efReleaseKey"><path d="M${latch-6.7} 18h12.4q1.8 .1 1.8 2l-1.45 12q-.63 2-2 2h-12q-1.38 0-1.4-1.7Z" stroke-width=".65" fill="${paper}"/>
-  ${path(Array.from({length:6},(_,i)=>'M'+num(latch-5.1+i*1.95)+' 20l-1.33 11.6').join(''),'none',.53,soft)}</g>
- </g>`;
- skin+=`<g class="adapterIndex" stroke-width=".42">
-  <ellipse class="efDot" rx="2.04" ry="1.14" fill="${red}" stroke="#454848"/>
-  <path class="efsSquare" d="M-2.17 -1.7h3.9l.63 3.4h-3.9Z" fill="white"/>
-  <path class="rfDash" d="M-2.58 0h5.16" fill="none" stroke="${red}" stroke-width="1.77"/>
- </g>`;
+  <g class="adapterIndex" stroke-width=".42">
+   <ellipse class="efDot" rx="1.87" ry="1.87" fill="${red}" stroke="#4a4d4d"/>
+   <rect class="efsSquare" x="-1.96" y="-1.96" width="3.92" height="3.92" rx=".32" fill="#fffefa" stroke="${ink}" stroke-width=".77"/>
+   <path class="rfDash" d="M-2.64 0h5.28" fill="none" stroke="${red}" stroke-linecap="round" stroke-width="2.17"/>
+  </g>`;
  return `<g class="adapterJacket" stroke="${ink}" stroke-width=".6" fill="${paper}">${skin}</g>`
+}
+function surfaceMark(node,x,a,r,rx,min=.06){
+ const C=Math.cos(a),S=Math.sin(a);
+ attrs(node,{transform:'matrix('+[1,0,-rx*S,Math.max(min,C),x+r*rx*C,r*S].map(num).join(' ')+')',opacity:num(slow(bound((C+.026)/.16)))})
+}
+function letterAdapter(root,j,rx,len){
+ const print=q(root,'.adapterLettering'),r=71.18;
+ const ad=engravedLine(print,'MOUNT ADAPTER EF-EOS R',4.63,560,.025,j.ink,{max:62.2});
+ const logo=enamelSignature(print,18.5,r,rx,28.8,j.ink);
+ const lever=q(root,'.adapterLever'),dot=q(root,'.efDot'),square=q(root,'.efsSquare'),rear=q(root,'.rfDash');
+ const socket=q(root,'.socketFace'),index=q(root,'.adapterIndex');
+ let before;
+ return function pose(angle){
+    if(angle===before)return;before=angle;
+    const phi=mountDatum+angle;
+    logo.pose(phi);
+    stampCylinder(ad,len*.744,phi+.131,70.91,rx);
+    surfaceMark(lever,15.72,phi+1.342,71.38,rx);
+    surfaceMark(dot,8.52,phi,r,rx,.35);
+    surfaceMark(square,8.52,phi+whitePitch,r,rx,.35);
+    surfaceMark(rear,len-10.82,phi+rfSeatTravel,70.99,rx);
+    attrs(index,{'data-position':num(phi),'data-lock':num(phi+rfSeatTravel)});
+    attrs(socket,{transform:'scale('+rx+' 1) rotate('+num(angle*180/Math.PI)+') scale('+1/rx+' 1)'})
+ }
 }
 function hingedScreen(uid,metric,j){
  const {dims,hinge}=metric,{path,metal,ink,paper,soft}=j;
@@ -10242,6 +11258,7 @@ function lensShoulder(b,svg,barrel,S,j){
  fadePart(b,heel,260,886);
  const index=svgEl(svg,'g',{class:'mountIndex','pointer-events':'none'});
  if(k===13||k===15)svgEl(index,'rect',{x:-1.96,y:-1.56,width:3.92,height:3.12,rx:.4,stroke:'#2e3131','stroke-width':.67,fill:'#fff'});
+ else if(k<9)svgEl(index,'rect',{x:-2.45,y:-1.19,width:4.9,height:2.38,rx:1.17,fill:'#a83226',stroke:'#4c4f4f','stroke-width':.26});
  else svgEl(index,'ellipse',{cx:0,cy:0,rx:2.12,ry:1.82,fill:'#a83226',stroke:'#a83226','stroke-width':.47});
  const marks=({1:[153,-34],2:[176,-49],3:[323,-36],9:[154,58],10:[56,49],11:[325,-43],12:[421,-28],13:[173,-47],15:[120,-24]})[k];
  const old=q(barrel,'[data-roll^="'+marks.join(',')+',"]');if(old)old.style.display='none';
@@ -10252,14 +11269,12 @@ function lensShoulder(b,svg,barrel,S,j){
  fadePart(b,index,1800,410);
  return {heel,index,rollers,r1}
 }
-function setIndex(node,k,axis,rx,r1,turn){
+function setIndex(node,k,axis,rx,r,angle){
  const white=k===13||k===15;
- const alpha=Math.asin(Math.max(-.984,(white?-51.6:-65.2)/r1));
- const phase=alpha+turn;
- shift(node,axis-(k===15?4:6.05)+rx*r1*Math.cos(phase),r1*Math.sin(phase));
- const m=node.firstElementChild;
- if(white)attrs(m,{height:num(2.2+Math.cos(phase)*1.27),y:num(-1.1-.635*Math.cos(phase))});
- else attrs(m,{ry:num(1.11+.79*Math.cos(phase))})
+ const a=angle+(white?whitePitch:0),C=Math.cos(a),S=Math.sin(a);
+ const d=k===15?4.57:6.62;
+ attrs(node,{transform:'matrix('+[1,0,-rx*S,Math.max(.41,C),axis-d+rx*r*C,r*S].map(num).join(' ')+')','data-angle':num(a)});
+ node.firstElementChild.style.opacity=num(slow(bound((C+.034)/.163)))
 }
 function singleLens(b,svg,parts){
  const k=b.lens,S=assemblyScale(k),{axis,rx,sx,sy}=S;
@@ -10270,11 +11285,15 @@ function singleLens(b,svg,parts){
  const barrel=svgEl(svg,'g',{class:'singleBarrel','data-lens':k,'data-length':S.length,'data-diameter':S.diameter,transform:'scale('+sx+' '+sy+')'});
  barrel.append(...children);
  const fit=lensShoulder(b,svg,barrel,S,j);
- shift(fit.heel,axis);setIndex(fit.index,k,axis,rx,fit.r1,b.body===8?.83:.5);
+ shift(fit.heel,axis);setIndex(fit.index,k,axis,rx,fit.r1,benchView(k)+(k<9?rfSeatTravel:efSeatTravel));
  const hit=b.hit(svg,'path',ringBand(axis-7.3,axis+6.9,fit.r1-1.8,rx,.62),{key:'fit',label:'装到 '+titles[b.body],tap:()=>fitToCamera(b)});
  hit.setAttribute('aria-label','装到 '+titles[b.body]);
  const near=box[0]*sx,far=axis+14.2+rx*50+9.3;
  b.base=[near,box[1]*sy,far-near,box[3]*sy].map(num).join(' ');
+ if(k===3||k===12){
+    const v=b.base.split(' ').map(Number),y=Math.min(v[1],-145*sy);
+    v[3]+=v[1]-y;v[1]=y;b.base=v.map(num).join(' ')
+ }
  attrs(svg,{viewBox:b.base,'data-native':k,'data-flange':num(axis)});
  b.standalone={barrel,S,parts,fit};
  addHood(b,barrel,parts)
@@ -10285,7 +11304,7 @@ function makeRig(b){
  const S=assemblyScale(k),{rx,cos,axis,sx,sy,flange}=S,ad=is7?48*cos:0;
  const B=bodyProjection(b.body,rx,cos),j=jointTools(uid,rx),lcd=hingedScreen(uid,B,j);
  const seat=axis+ad,reach=Math.max(0,...(p.tube||[0]),p.travel||0),margin=Math.ceil(sy*p.r*rx+reach*sx)+29;
- const y0=Math.floor(Math.min(B.top-13,-S.diameter-10)),y1=Math.ceil(Math.max(B.base+12,k===12?141*sy+10:k===3?136*sy+10:S.diameter+10));
+ const y0=Math.floor(Math.min(B.top-13,-S.diameter-10,k===12||k===3?-142*sy-5:0)),y1=Math.ceil(Math.max(B.base+12,k===12?141*sy+10:k===3?136*sy+10:S.diameter+10));
  const end=seat+lcd.x+25,base=[-margin,y0,margin+end,y1-y0];
  const inspection=[axis-54,-89,ad+151,178];
  const svg=svgOf(`<svg xmlns="${NS}" fill="none" aria-label="${titles[b.body]} 搭配 ${shorts[k]}${is7?' · EF-EOS R 转接环':''}" viewBox="${base.join(' ')}" data-body="${b.body}" data-millimetres="2" data-foreshortening="${cos}" class="mountedRig" stroke-linecap="round" stroke-linejoin="round"></svg>`);
@@ -10314,7 +11333,7 @@ function makeRig(b){
    adPlug=plug(adapter,'adapterTail',ad);
    const casing=svgEl(adapter,'g',{class:'adapterCore'});
    casing.innerHTML=adapterArt(uid,j,rx,ad);
-   adIndex={dot:q(adapter,'.efDot'),square:q(adapter,'.efsSquare'),rear:q(adapter,'.rfDash'),print:q(adapter,'.adapterLettering')}
+   adIndex=letterAdapter(adapter,j,rx,ad);
  }
  const nose=svgEl(svg,'g',{class:'lensJoint'});
  const male=plug(nose,'lensTail',0);
@@ -10391,7 +11410,7 @@ function leaveAdapter(b,instant=false){
  if(!R.adapter)return;
  // The EF release lever only clears the front bayonet. The RF flange
  // stays locked. The user can now mount another lens or release the ring.
- R.parked=true;R.exchange=true;R.fromLens=null;R.next=null;
+ b.closeDrive?.();R.parked=true;R.exchange=true;R.fromLens=null;R.next=null;
  c.attached=false;c.ringOnly=true;c.play=-1;c.half=false;c.focused=false;
  b.hood?.settle();
  for(const el of [R.barrel,R.nose,R.heel,R.index])attrs(el,{display:'none','aria-hidden':'true'});
@@ -10401,7 +11420,7 @@ function leaveAdapter(b,instant=false){
  attrs(b.svg,{'data-phase':'adapter','data-progress':1,'data-exchange':'false','data-lens-gap':76,'aria-label':'EOS R7 · 已安装 EF-EOS R 转接环'});
  b.phase='adapter';
  const link=q(b.bar,'button[data-view="kit"]');word(link,'卸环');attrs(link,{'aria-label':'卸下转接环'});
- for(const el of qa(b.bar,'.hoodLink,.focalValue,.fValue,.modeValue,.timeValue,.isoValue,.shotKey,[data-action="scene"]'))el.style.display='none';
+ for(const el of qa(b.bar,'.hoodLink,.focalValue,.fValue,.modeValue,.timeValue,.isoValue,.driveKey,.shotKey,[data-action="scene"]'))el.style.display='none';
  b.meter('装回镜头',{key:'fitParked',label:()=>shorts[b.lens],tap:()=>fit(b,b.lens)},'sceneKey');
  const trim=b.hit(R.adapter,'ellipse',[1,0,Math.max(14,55*R.rx),55],{key:'insertLens',label:'接回 '+shorts[b.lens],tap:()=>fit(b,b.lens)});
  trim.classList.add('parkSocket');
@@ -10433,7 +11452,7 @@ function wireRig(b){
  b.hit(chassis,'ellipse',[sx,sy,10,7],releaseAction(b));
  b.hit(chassis,'rect',[wx-9,wy-5,18,10,2],mainWheel(b));
  controlAt(b,chassis,ux-2,uy,9.8,15,'unfit','按下镜头释放按钮',()=>unmount(b));
- if(adapter)controlAt(b,adapter,rx*71+12,26,10.1,11.3,'adapterRelease',()=>R.parked?'接回镜头':'只卸镜头 · 保留转接环',()=>releaseAdapterLens(b));
+ if(adapter)controlAt(b,adapter,rx*71.38*Math.cos(mountDatum+1.342)+15.72,71.38*Math.sin(mountDatum+1.342),10.4,13.7,'adapterRelease',()=>R.parked?'接回镜头':'只卸镜头 · 保留转接环',()=>releaseAdapterLens(b));
  R.bodyLock=q(chassis,'.releaseKey');R.efLock=adapter&&q(adapter,'.efReleaseKey');
  const face=q(chassis,'.sideKey'),orig=face.getAttribute('transform');
  b.watch(()=>{
@@ -10479,7 +11498,7 @@ function rotateScale(R,t){
  if(!t&&!R.scalePose)return;
  const rx=perspective(+R.barrel.dataset.lens),h=+fs.dataset.h,x=+fs.dataset.x;
  if(!R.scalePose){
-   R.scalePose=R.parts.mark.map(node=>{
+   R.scalePose=[...R.parts.mark,...fs.querySelectorAll(".parkIndex")].map(node=>{
     const m=node.transform.baseVal[0].matrix;
     return {node,u:Math.atan2(m.a/rx,-m.b),original:node.getAttribute('transform'),alpha:node.style.opacity}
    });
@@ -10497,7 +11516,7 @@ function rotateScale(R,t){
  }
  for(const [n,p] of R.guide){
    if(!t){if(p)n.setAttribute('transform',p);else n.removeAttribute('transform')}
-   else shift(n,rx*h*(Math.cos(t)-1),h*Math.sin(t))
+   else{const a=t+(fs._index||0);shift(n,rx*h*(Math.cos(a)-1),h*Math.sin(a))}
  }
  if(!t)R.scalePose=null
 }
@@ -10569,28 +11588,28 @@ function poseRig(b,t){
  shift(chassis,seat,0);shift(R.nose,axis+d);shift(R.heel,axis+d);
  insert(R.male,unseated);
  attrs(q(chassis,'.socketFace'),{opacity:gap2>.002?1:0});
- // The front of the adapter has EF and EF-S marks. Both stay still for the
- // first turn. Only the second turn moves the complete optical assembly.
- const pitch=adapter?.34:.5,first=adapter?.49:0,roll=pitch*lock;
- const redMark=-65.2,whiteMark=-51.6;
+ // First bayonet: EF or EF-S on the still adapter. Align the resulting
+ // pair with the body while it slides, then twist both as one. During an
+ // exchange the retained adapter stays locked to the camera.
+ const pitch=b.body===14?efSeatTravel:rfSeatTravel;
+ const adTurn=adapter&&!exchange?-pitch*(.36+.64*step(.431,.672))*(1-lock):0;
  if(adapter){
    shift(adapter,axis+d+gap1);insert(R.adPlug,gap2);
    attrs(q(adapter,'.socketFace'),{opacity:gap1>.002?1:0});
-   const marks=R.adIndex;
-   const guide=(node,x,r,a)=>shift(node,x+r*rx*Math.cos(a+roll),r*Math.sin(a+roll));
-   guide(marks.dot,9.8,71.2,Math.asin(redMark/71.2));
-   guide(marks.square,9.8,71.2,Math.asin(whiteMark/71.2));
-   guide(marks.rear,R.ad-9.6,70.6,-1.527);
-   const u=roll-pitch;
-   attrs(marks.print,{transform:`matrix(1 0 ${num(-rx*Math.sin(u))} ${num(Math.cos(u))} ${num(rx*71.2*(Math.cos(u)-1))} ${num(71.2*Math.sin(u))})`})
+   R.adIndex(adTurn)
  }
- const initialSpin=R.fromLens&&!exchange?(first+pitch)*(1-step(.005,.252)):0;
- const turn=first*(twist-1)+roll-pitch+initialSpin;
- setIndex(index,b.lens,axis+d,rx,R.r1,first*twist+roll+initialSpin);
+ const spin=adapter?adTurn+efSeatTravel*(twist-1):pitch*(lock-1);
+ // The side drawing and the rig use different viewing elevations. Transfer
+ // the complete engraved surface before the bayonet reaches its registration.
+ const start=R.fromLens&&!exchange?1-step(.005,.252):0;
+ const turn=spin+(benchView(b.lens)-mountDatum-spin)*start;
+ const stampAngle=mountDatum+turn+(adapter?efSeatTravel:pitch);
+ setIndex(index,b.lens,axis+d,rx,R.r1,stampAngle);
+ attrs(b.svg,{'data-lens-turn':num(turn),'data-adapter-turn':num(adTurn)});
  // Only angular travel changes the printing and rib geometry. Sliding
  // the barrel must move the parent, without rewriting each glyph.
  if(R.turn!==turn){
-   rollFittings(R,turn);rotateScale(R,turn);b.turnTracks?.(turn);b.hood?.turn(turn)
+   rollFittings(R,turn);R.tripodTurn?.(turn);rotateScale(R,turn);b.turnTracks?.(turn);b.hood?.turn(turn)
  }
  const ring=R.parts.diaphragm[0];
  if(ring&&!b.cut)rot(ring,turn*57.29578+33*(1-Number(ring.dataset.opening||1)));
@@ -10773,7 +11792,8 @@ function rearOptic(b){
  const k=b.lens,l=b.optics,uid=b.uid+'aft',rf=k<4,efs=k===13||k===15,poly=k===15;
  const [diameter]=kitOptics[k],S=assemblyScale(k),radius=diameter,shade=shadeTypes[k],hood=l.hood&&shade?shade[3]*S.sy:0;
  const R=Math.max(radius,hood),foot=k===3||k===12,depth=foot?Math.max(R+3,k===3?151:166):R+4;
- const fmt=rf?'RF':efs?'EF-S':'EF',v=[-R-18,-R-10,2*R+36,depth+R+18];
+ const limitR=Math.ceil(Math.hypot(depth-2,k===12?36:33)+7);
+ const fmt=rf?'RF':efs?'EF-S':'EF',v=foot?[-limitR,-limitR,2*limitR,2*limitR]:[-R-18,-R-10,2*R+36,depth+R+18];
  const main=svgOf(`<svg xmlns="${NS}" viewBox="${v.join(' ')}" fill="none" class="rearOptic" stroke-linecap="round" stroke-linejoin="round" data-interface="${fmt}" aria-label="${shorts[k]} · 后卡口"></svg>`);
  const defs=svgEl(main,'defs',{}),ink='#2d3030',paper='#fffefd',soft='#6c6f6e',hair='#929494';
  const grad=(id,s,radial=false)=>tintRamp(defs,uid+id,s,radial);
@@ -10817,24 +11837,31 @@ function rearOptic(b){
    }else if(k===2||k===3)rect(outer,-hood-1.2,-3.4,4.7,6.8,1.9,metal,.49);
    if(!shade[5])path(outer,arc(hood-4.14,-146,-95),'none',.51,soft)
  }
+ let bridge;
  if(foot){
    const tip=depth-2,span=k===3?33:36;
-   const knob=ring(outer,'collarScrew','rotate('+(k===12?41:51)+') translate(0 -'+(k===12?103:93)+')');
-   rect(knob,-9,-7,18,12,1,black);
+   bridge=ring(outer,'rearTripod');
+   const knob=ring(bridge,'collarScrew','rotate('+(k===12?39.46:140.08)+') translate(0 -'+(k===12?98:96)+')');
+   rect(knob,-8.6,-7,17.2,17,2.9,metal);
+   path(knob,'M-8 -1H8M-8 1H8','none',.38,soft);
    rect(knob,-12.7,-15,25.4,12,2,black);
    for(let i=-11;i<11.1;i+=1.14)path(knob,'M'+num(i)+' -14v9.6','none',.5);
    path(knob,'M-11 -6H11M-9 -2H9','none',.48,soft);
-   const bracket=`M-47 67C-43 83 -20 93 -20 110V${tip-22}Q-20 ${tip-18} -${span} ${tip-16}H${span}Q20 ${tip-18} 20 ${tip-22}V110C20 93 43 83 47 67Z`;
-   path(outer,bracket,black,.81);rect(outer,-span,tip-16,span*2,12,2.4,black,.83);
-   if(k===12)path(outer,`M-${span} ${tip-6}l4 4 -3 2h${2*span-2}l-3 -2 4 -4M-${span-2} ${tip-2}h${2*span-4}`,black,.69);
-   path(outer,`M-14 107V${tip-23}Q-14 ${tip-20} -21 ${tip-18}M14 107V${tip-23}Q14 ${tip-20} 21 ${tip-18}M-31 ${tip-12}H31`,'none',.53,soft)
+   const bracket=`M-40 77C-38 88 -20 94 -20 110V${tip-22}Q-20 ${tip-18} -${span} ${tip-16}H${span}Q20 ${tip-18} 20 ${tip-22}V110C20 94 38 88 40 77Q0 91 -40 77Z`;
+   path(bridge,bracket,black,.81);rect(bridge,-span,tip-16,span*2,12,2.4,black,.83);
+   if(k===12)path(bridge,`M-${span} ${tip-6}l4 4 -3 2h${2*span-2}l-3 -2 4 -4M-${span-2} ${tip-2}h${2*span-4}`,black,.69);
+   path(bridge,`M-14 107V${tip-23}Q-14 ${tip-20} -21 ${tip-18}M14 107V${tip-23}Q14 ${tip-20} 21 ${tip-18}M-31 ${tip-12}H31`,'none',.53,soft)
  }
- const rim=ring(main,'rearHousing');
+ // From behind the lens, the tripod collar is nearer than the large front
+ // bell but behind the mount. Keep hit testing in the same depth order.
+ const rim=ring(main,'rearHousing');attrs(rim,{'pointer-events':'none'});
  circle(rim,radius,black,.93);
  circle(rim,radius-1.18,'none',.41,soft);
  if(k===12){
    circle(rim,116,'none',.75);circle(rim,112,paper,.65);
    circle(rim,104,black,.64);circle(rim,101.3,'none',.46);
+   circle(rim,92.6,black,.64);circle(rim,91.3,'none',.33,soft);
+   rim.append(bridge);
    circle(rim,89,paper,.87);circle(rim,86,metal,.42);
    for(const sign of [-1,1]){
      const side=ring(rim,'strapLug','scale('+sign+' 1) translate(78 -10)');
@@ -10844,6 +11871,7 @@ function rearOptic(b){
    circle(rim,radius-3.15,'none',1.37,'#a83226');
    circle(rim,radius-4.85,'none',.36);
  }else if(k===13)circle(rim,radius-3.13,'none',1.49,'#969998');
+ if(k===3){rim.append(bridge);circle(rim,radius-5.98,black,.64);circle(rim,radius-6.74,'none',.4,soft)}
  const h=Math.min(k===12?81:radius-2.17,80.65);
  const index=ring(rim,'rearIndex');
  for(let i=0;i<196;i++)path(index,'M'+pt(h-.47,i*360/196)+'L'+pt(h-2.25,i*360/196),'none',.29,soft);
@@ -10923,17 +11951,29 @@ function rearOptic(b){
 }
 function wireRearOptic(b){
  const k=b.lens,root=b.svg,l=b.optics,part=q(root,'.rearIris'),glass=q(root,'.rearGroup');
- const preview=enableRotation(irisAction(b,'iris','后组光圈预览'),root,0,0,13,8);
+ const preview=irisAction(b,'iris','后组光圈预览');
+ preview.radial=radialRing(root,0,0,8,13);
+ const bridge=q(root,'.rearTripod');
+ if(bridge){
+    const {dial,screw}=tripodAction(b);
+    const grip=q(bridge,'.collarScrew');
+    const plate=svgEl(bridge,'g',{class:'rearFoot'});
+    for(const el of [...bridge.children])if(el!==grip&&el!==plate)plate.append(el);
+    b.connect(grip,screw);b.connect(plate,{...dial,radial:radialRing(root,0,0,24,-15)});
+    // Positive on the side turns the foot toward the observer. Looking
+    // down the rear the same displacement is counterclockwise.
+    b.watch(()=>attrs(bridge,{transform:'rotate('+num(-l.collar)+')'}))
+ }
  b.hit(root,'circle',[0,0,39.3],preview).classList.add('irisDrag');
  // A true annulus keeps the mount gesture separate from the optical one.
  const annulus=(r,i)=>'M-'+r+' 0a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 -'+2*r+' 0Z M-'+i+' 0a'+i+' '+i+' 0 1 1 '+2*i+' 0a'+i+' '+i+' 0 1 1 -'+2*i+' 0Z';
  b.hit(root,'path',annulus(66,39.3),{key:'fitRear',label:'点后卡口装机',hint:()=>b.body===8?'装到 EOS R7 · 经 EF-EOS R':'点卡口装机',tap:()=>fit(b,k)});
- if(kitOptics[k][0]>70.5)b.hit(root,'path',annulus(kitOptics[k][0],66),focusAction(b));
+ if(kitOptics[k][0]>70.5){const focus=focusAction(b);focus.radial=radialRing(root,0,0,8,3.5);const ann=b.hit(root,'path',annulus(kitOptics[k][0],66),focus);if(bridge)bridge.before(ann)}
  b.watch(()=>{
    updatePupil({diaphragm:[part],catchlight:[]},FSTOPS[fRange(l)[0]]/fNumber(l));
    const travel=(k===10?.051:k===15?.036:.014)*(l.focus-.66);
    attrs(glass,{transform:'scale('+num(1+travel)+')'});
-   attrs(root,{'data-aperture':fNumber(l),'data-focal':l.mm,'data-focus':num(l.focus)})
+   attrs(root,{'data-aperture':isStowed(l)?'':fNumber(l),'data-focal':isStowed(l)?'':l.mm,'data-focus':num(l.focus)})
  })
 }
 // An elevated rear view keeps the slots, battery release catches and power
@@ -10958,7 +11998,7 @@ function airframeTail(b){
    }
    for(let i=0;i<4;i++)studs+=cap(8*Math.cos(i*1.57+.6),3.42*Math.sin(i*1.57+.6),1.05);
    const wing=path('M2 4C11 3 24 3 36 2C63 -1 85 -8 95 -13C97 -15 95 -18 92 -18C68 -20 41 -16 21 -9Q11 -6 4 -5Z',caseFill,1.02)+
-     path('M82 -18Q94 -19 96 -16Q97 -14 87 -10L82 -12Z','#808383',.64,'#585b5a')+
+     path('M82 -18Q94 -19 96 -16Q97 -14 87 -10L82 -12Z','#ed7728',.64,'#b65a24')+
      path('M13 -3Q50 -16 81 -16M14 2C42 -2 67 -6 83 -12','none',.67,edge);
    return group(`translate(${a} ${t}) rotate(${angle})`,
      path('M-17 -1V17Q-15 24 0 24Q15 24 17 17V-1Z',joint,1.05)+
@@ -11288,7 +12328,7 @@ function wireAction(b){
     word.forEach((n,i)=>{attrs(n.parentElement,{transform:'translate(284 99) rotate('+num(u+advances[i]/2)+')'});u+=advances[i];attrs(n,{'font-size':7.78,'font-weight':550,'text-rendering':'geometricPrecision'})})
   }
   b.hit(g,'rect',[58,6,67,17,5],press);
-  b.hit(g,'circle',[284,99,89],diaphragm);
+  b.hit(g,'circle',[284,99,89],enableRotation(diaphragm,g,284,99,22,21));
   b.hit(g,'rect',[37,49,133,143,5],{key:'qs',label:'切换拍照或录像',tap:()=>actionMode(b)})
  }
  b.watch(()=>{
@@ -11433,7 +12473,7 @@ html[lang=en] #folio .fhead button{white-space:nowrap}
  '暂时无法显示照片|Photo unavailable','暂时读不到作品列表|Gallery unavailable','重新加载这张照片|Reload photo','重新加载作品列表|Reload gallery','正在加载照片|Loading photo','，点此重试| — Retry',
  '点照明键|Tap light','肩屏照明键|LCD light','转动后拨轮，改变曝光补偿|Adjust exposure compensation','点后拨轮|Tap rear dial','切换 Av 与 M|Toggle Av / M','切换 Tv 与 Av|Toggle Tv / Av','点模式盘|Tap dial','转动摇杆外圈的速控转盘|Turn control dial','点摇杆外圈|Tap ring','打开或收起白平衡选择|Toggle white balance','点 WB 键|Tap WB','开始或停止录制示意|Toggle recording demo','点录制键|Tap record','逐格转动补偿拨轮|Adjust compensation','点拨轮或 ±|Tap dial or ±','降低示意补偿值|Decrease compensation','提高示意补偿值|Increase compensation','转动灯头，方向键逐档调节|Tilt head with arrow keys','拖灯头或点角度|Drag or tap angle','拖灯头或点转轴|Drag or tap pivot','度|degrees','查看电量灯|Battery level','点电源键|Tap power','演示桨叶开合|Fold or unfold blades','点桨毂|Tap hub','肩屏|LCD','后拨轮|Dial','模式盘|Mode','摇杆|Stick','按键|Key','面板|Panel','转轴|Pivot','机尾|Tail','螺钉|Screw','桨毂|Hub','放大| zoom'
  ].map(line=>line.split('|')));
- Object.assign(phrases,{"正面":"Front","机顶":"Top","机背":"Back","镜身":"Barrel","前镜片":"Front","后卡口":"Mount","拆下":"Detach","卸环":"Remove adapter","转接环":"Adapter","侧面":"Side","装镜头":"Fit lens","装机":"Mount","控制面板":"Controls","机尾":"Rear","桨根":"Hinges","全貌":"Overview","取景":"View","镜组":"Lenses","缩回":"Reset","观察角度":"Views","大图与短评":"Details","放大查看这件器材":"Enlarge this item","放大取景":"Enlarge finder","卡口细节":"Mount detail","放大屏幕":"LCD +","放大拨盘":"Enlarge dial","卡口触点":"Contacts","电池舱":"Battery","光圈细节":"Iris","局部放大":"Zoom","拨片细节":"Switches","云台细节":"Gimbal","取景界面":"Display","灯头细节":"Flash head","镜圈细节":"Front ring","脚架环":"Collar","换机":"Switch","换入":"In","换出":"Out","至今":"Present","重新绘制线稿":"Redraw sketch","重绘":"Redraw","日光":"Daylight","阴天":"Cloudy","钨丝灯":"Tungsten","湖上":"On the lake","请先开启相机":"Turn the camera on","收屏":"Fold in","翻屏":"Flip LCD","收起显示屏":"Fold in LCD","翻开显示屏":"Open LCD","装回镜头":"Fit lens","焦距":"Focal length","光圈":"Aperture","拖动镜环":"Turn ring","换景":"Scene","换取景画面":"Change scene","快门":"Shutter","开机":"Power","相机已关机":"Camera off","拨盘已锁定":"Dial locked","拍摄模式":"Mode","快门速度":"Shutter speed","曝光补偿":"Exposure comp.","自动对焦":"AF","白平衡":"White balance","驱动模式":"Drive","照片风格":"Picture Style","回看照片":"Playback","选择删除操作":"Choose erase action","删除":"Delete","取消":"Cancel","速控转盘":"Quick control dial","主拨盘":"Main dial","已开机":"Power on","已关机":"Power off","点按开机":"Power on","手动对焦":"MF","已合焦":"In focus","已取消拍摄":"Canceled","单拍":"Single","标准":"Standard","黑白":"Mono","自拍已取消":"Timer canceled","转接环上还没有镜头":"No lens on adapter","已拍下第":"Shot","先按回放键选择照片":"Press playback first","已删除这张试拍":"Shot deleted","未安装镜头":"No lens","取景屏":"Monitor","点按返回取景":"Return to live view","拍摄设置":"Shooting","速控":"Quick control","删除试拍":"Delete shot","拍摄信息":"Info","拍摄":"Shoot","再次按删除键确认":"Press erase again","确认":"OK","快门与光圈":"Shutter and aperture","感光度":"ISO","返回":"Back","请先装上镜头":"Fit a lens first","镜头处于手动对焦":"Manual focus","装上":"Attach","镜头释放按钮":"Lens release","切换对焦模式":"Change focus mode","对焦模式":"Focus mode","景深预览":"DOF preview","电源开关":"Power switch","锁定拨盘":"Lock dial","已锁定拨盘":"Dial locked","拨盘已解锁":"Dial unlocked","肩屏照明键":"LCD light","显示拍摄信息":"Show shooting info","菜单":"Menu","切换拍摄信息":"Toggle info","自动对焦模式":"AF mode","自动对焦操作":"AF operation","请将镜头切到":"Set lens to","自动对焦点选择":"AF points","自动对焦区域":"AF area","手动选点":"Manual point","自动选择":"Auto","单点自动对焦":"1-point AF","区域自动对焦":"Zone AF","整个区域":"Whole area","尚无试拍照片":"No photos","遮光罩":"Hood","卸镜":"Detach","卸下镜头":"Detach lens","拆镜头":"Detach lens","卸下转接环":"Detach adapter","对准卡口":"Line up","旋合锁定":"Lock","解锁镜头":"Unlock","释放卡口":"Release","配套镜头":"Lenses","配套机身":"Bodies","查看":"View","光学取景器":"Optical finder","电子取景器":"EVF","取景器":"Finder","请先装回镜头":"Fit lens first","回看":"Play","相册":"Album","回看试拍":"Playback","拍照":"Shoot","悬停":"Hover","起飞":"Fly","起飞或停桨":"Fly or stop","云台回中":"Center gimbal","按电源键查看电量":"Press power for battery","点桨毂收放桨叶":"Tap hub to fold blades","试闪":"Test","继续":"Resume","录制":"Record","操作快门":"Shutter","照片":"Photo","录像":"Video","切换拍摄模式":"Change mode","继续取景":"Resume view","手机变焦":"Zoom","超广角":"Ultra-wide","主摄":"Main","长焦":"Tele","点按取景对焦":"Tap to focus","广角":"Wide","最近拍摄":"Recent","切换前后镜头":"Switch camera","后置镜头":"Rear lenses","点灯头试闪":"Test flash","转到控制面板":"Show controls","灯头俯仰":"Tilt","拖动灯头":"Drag head","灯头":"Head","闪光灯已关闭":"Flash off","手动输出":"Manual power","补偿归零":"Reset EV","减小补偿":"Lower EV","增加补偿":"Raise EV","试闪键":"Test flash","电源":"Power","闪光模式":"Flash mode","灯头变焦":"Zoom","照片模式":"Photo","录像模式":"Video","停止计时":"Stop","录制键":"Record","调整光圈预览":"Preview aperture","快速切换":"Switch","取景倍率":"Zoom","切换拍照或录像":"Toggle photo or video","云台":"Gimbal","降落停桨":"Land","收放桨叶":"Fold","查看电量":"Battery","变焦环":"Zoom ring","变焦已锁定":"Zoom locked","光圈预览":"Aperture preview","对焦环":"Focus ring","解锁":"Unlock","变焦锁":"Zoom lock","焦距刻度":"Focal scale","变焦阻尼":"Zoom torque","使用手记":"Field notes","大图":"Details","回放":"Play","退出":"Exit","退出取景器":"Exit","机身":"Body","焦点":"AF point","配套":"Pair with","变焦":"Zoom","ISO 感光度":"ISO speed","2 秒自拍":"Timer 2s","大图与短评 · ":"Details · ","机背与侧键":"Back & sides","拆下遮光罩":"Remove hood","装遮光罩":"Fit hood","装上遮光罩":"Fit hood","关闭大图":"Close","卸下":"Remove","放大":"Enlarge","回到机背":"Exit finder","按 V 进出":"Press V to toggle","摄像头":"Camera","屏幕":"LCD","图像确认":"Review","图像确认时间":"Review time","屏幕亮度":"Brightness","网格线":"Grid","显示网格线":"Grid","单色":"Mono","自然":"Neutral","连拍":"Continuous","模式拨盘":"Mode dial","翻转屏幕":"Flip LCD","拍照后回看":"Review","翻转屏":"LCD","重播":"Replay","秒":"s","返回机背":"Back","拍摄菜单":"Shoot","返回取景":"Exit","快门按钮":"Shutter button","开关":"Switch","闪光灯":"Flash","镜头":"Lens","关闭":"Close","清除":"Clear","缩小":"Zoom out","拖动":"Drag","机身释放钮":"Mount release","对焦":"Focus","转动":"Turn","照片数量":"Image count","撤销":"Undo","减小":"Decrease","增大":"Increase","相机":"Camera","卡口":"Mount","快门键":"Shutter","释放镜头":"Release lens","收起":"Close","展开":"Open","合上":"Close"});
+ Object.assign(phrases,{"正面":"Front","机顶":"Top","机背":"Back","镜身":"Barrel","前镜片":"Front","后卡口":"Rear","拆下":"Detach","卸环":"Unfit","转接环":"Adapter","侧面":"Side","装镜头":"Fit lens","装机":"Mount","控制面板":"Controls","机尾":"Rear","桨根":"Hinges","全貌":"Overview","取景":"View","镜组":"Lenses","缩回":"Reset","观察角度":"Views","大图与短评":"Details","放大查看这件器材":"Enlarge this item","放大取景":"Enlarge finder","卡口细节":"Mount detail","放大屏幕":"LCD +","放大拨盘":"Enlarge dial","卡口触点":"Contacts","电池舱":"Battery","光圈细节":"Iris","局部放大":"Zoom","拨片细节":"Switches","云台细节":"Gimbal","取景界面":"Display","灯头细节":"Flash head","镜圈细节":"Front ring","脚架环":"Collar","换机":"Switch","换入":"In","换出":"Out","至今":"Present","重新绘制线稿":"Redraw sketch","重绘":"Redraw","日光":"Daylight","阴天":"Cloudy","钨丝灯":"Tungsten","湖上":"On the lake","请先开启相机":"Turn the camera on","收屏":"Fold","翻屏":"Flip","收起显示屏":"Fold in LCD","翻开显示屏":"Open LCD","装回镜头":"Fit lens","焦距":"Focal length","光圈":"Aperture","拖动镜环":"Turn ring","换景":"Scene","换取景画面":"Change scene","快门":"Shutter","开机":"Power","相机已关机":"Camera off","拨盘已锁定":"Dial locked","拍摄模式":"Mode","快门速度":"Shutter speed","曝光补偿":"Exposure comp.","自动对焦":"AF","白平衡":"White balance","驱动模式":"Drive","照片风格":"Picture Style","回看照片":"Playback","选择删除操作":"Choose erase action","删除":"Delete","取消":"Cancel","速控转盘":"Quick control dial","主拨盘":"Main dial","已开机":"Power on","已关机":"Power off","点按开机":"Power on","手动对焦":"MF","已合焦":"In focus","已取消拍摄":"Canceled","单拍":"Single","标准":"Standard","黑白":"Mono","自拍已取消":"Timer canceled","转接环上还没有镜头":"No lens on adapter","已拍下第":"Shot","先按回放键选择照片":"Press playback first","已删除这张试拍":"Shot deleted","未安装镜头":"No lens","取景屏":"Monitor","点按返回取景":"Return to live view","拍摄设置":"Shooting","速控":"Quick control","删除试拍":"Delete shot","拍摄信息":"Info","拍摄":"Shoot","再次按删除键确认":"Press erase again","确认":"OK","快门与光圈":"Shutter and aperture","感光度":"ISO","返回":"Back","请先装上镜头":"Fit a lens first","镜头处于手动对焦":"Manual focus","装上":"Attach","镜头释放按钮":"Lens release","切换对焦模式":"Change focus mode","对焦模式":"Focus mode","景深预览":"DOF preview","电源开关":"Power switch","锁定拨盘":"Lock dial","已锁定拨盘":"Dial locked","拨盘已解锁":"Dial unlocked","肩屏照明键":"LCD light","显示拍摄信息":"Show shooting info","菜单":"Menu","切换拍摄信息":"Toggle info","自动对焦模式":"AF mode","自动对焦操作":"AF operation","请将镜头切到":"Set lens to","自动对焦点选择":"AF points","自动对焦区域":"AF area","手动选点":"Manual point","自动选择":"Auto","单点自动对焦":"1-point AF","区域自动对焦":"Zone AF","整个区域":"Whole area","尚无试拍照片":"No photos","遮光罩":"Hood","卸镜":"Detach","卸下镜头":"Detach lens","拆镜头":"Detach lens","卸下转接环":"Detach adapter","对准卡口":"Line up","旋合锁定":"Lock","解锁镜头":"Unlock","释放卡口":"Release","配套镜头":"Lenses","配套机身":"Bodies","查看":"View","光学取景器":"Optical finder","电子取景器":"EVF","取景器":"Finder","请先装回镜头":"Fit lens first","回看":"Play","相册":"Album","回看试拍":"Playback","拍照":"Shoot","悬停":"Hover","起飞":"Fly","起飞或停桨":"Fly or stop","云台回中":"Center gimbal","按电源键查看电量":"Press power for battery","点桨毂收放桨叶":"Tap hub to fold blades","试闪":"Test","继续":"Resume","录制":"Record","操作快门":"Shutter","照片":"Photo","录像":"Video","切换拍摄模式":"Change mode","继续取景":"Resume view","手机变焦":"Zoom","超广角":"Ultra-wide","主摄":"Main","长焦":"Tele","点按取景对焦":"Tap to focus","广角":"Wide","最近拍摄":"Recent","切换前后镜头":"Switch camera","后置镜头":"Rear lenses","点灯头试闪":"Test flash","转到控制面板":"Show controls","灯头俯仰":"Tilt","拖动灯头":"Drag head","灯头":"Head","闪光灯已关闭":"Flash off","手动输出":"Manual power","补偿归零":"Reset EV","减小补偿":"Lower EV","增加补偿":"Raise EV","试闪键":"Test flash","电源":"Power","闪光模式":"Flash mode","灯头变焦":"Zoom","照片模式":"Photo","录像模式":"Video","停止计时":"Stop","录制键":"Record","调整光圈预览":"Preview aperture","快速切换":"Switch","取景倍率":"Zoom","切换拍照或录像":"Toggle photo or video","云台":"Gimbal","降落停桨":"Land","收放桨叶":"Fold","查看电量":"Battery","变焦环":"Zoom ring","变焦已锁定":"Zoom locked","光圈预览":"Aperture preview","对焦环":"Focus ring","解锁":"Unlock","变焦锁":"Zoom lock","焦距刻度":"Focal scale","变焦阻尼":"Zoom torque","使用手记":"Field notes","大图":"Details","回放":"Play","退出":"Exit","退出取景器":"Exit","机身":"Body","焦点":"AF point","配套":"Pair with","变焦":"Zoom","ISO 感光度":"ISO speed","2 秒自拍":"Timer 2s","大图与短评 · ":"Details · ","机背与侧键":"Back & sides","拆下遮光罩":"Remove hood","装遮光罩":"Fit hood","装上遮光罩":"Fit hood","关闭大图":"Close","卸下":"Remove","放大":"Enlarge","回到机背":"Exit finder","按 V 进出":"Press V to toggle","摄像头":"Camera","屏幕":"LCD","图像确认":"Review","图像确认时间":"Review time","屏幕亮度":"Brightness","网格线":"Grid","显示网格线":"Grid","单色":"Mono","自然":"Neutral","连拍":"Continuous","模式拨盘":"Mode dial","翻转屏幕":"Flip LCD","拍照后回看":"Review","翻转屏":"LCD","重播":"Replay","秒":"s","返回机背":"Back","拍摄菜单":"Shoot","返回取景":"Exit","快门按钮":"Shutter button","开关":"Switch","闪光灯":"Flash","镜头":"Lens","关闭":"Close","清除":"Clear","缩小":"Zoom out","拖动":"Drag","机身释放钮":"Mount release","对焦":"Focus","转动":"Turn","照片数量":"Image count","撤销":"Undo","减小":"Decrease","增大":"Increase","相机":"Camera","卡口":"Mount","快门键":"Shutter","释放镜头":"Release lens","收起":"Close","展开":"Open","合上":"Close","推拉变焦":"Push-pull zoom","松开脚架环":"Loosen collar","锁紧脚架环":"Lock collar","高速连拍＋":"High-speed continuous +","高速连拍":"High-speed continuous","低速连拍":"Low-speed continuous","转动变焦环":"Turn the zoom ring","转至 16 mm":"Extend to 16 mm","收起镜头":"Retract lens","镜头已收起":"Lens retracted","变焦阻力":"Zoom torque","脚架环锁紧旋钮":"Collar lock knob","脚架环锁":"Collar lock","对焦 / 控制":"Focus / Control"});
  const matcher=new RegExp(Object.keys(phrases).sort((a,b)=>b.length-a.length).join('|'),'g');
  const translate=s=>s.replace(matcher,x=>phrases[x]).replace(/(\d) -inch/g,'$1-inch');
  function localize(n){
@@ -11482,6 +12522,21 @@ html[data-theme=dark] :is(#lookbook,#folio) .cameraLCD .cameraLCD{filter:none}
  html[lang=en] #roll .benchTools .monitorKey{min-width:19px;letter-spacing:0}
 }
 html[lang=en] #roll .benchTools .monitorKey{white-space:nowrap}
+@media(max-width:490px){
+ html[lang=en] #roll .benchTools .meterLine,html[lang=en] #folio .fbar #detailTools .meterLine{
+    gap:0 clamp(4px,1.6vw,8px);font:12px/1.3 Arial,sans-serif;font-variant-numeric:tabular-nums;justify-content:space-between
+ }
+ html[lang=en] :is(#roll,#folio) .benchTools .meterLine button{padding-inline:0;min-width:0;letter-spacing:0}
+ html[lang=en] :is(#roll,#folio) .benchTools .meterLine .driveKey{min-width:3.4ch}
+}
+@media(max-width:410px){
+ html[lang=en] :is(#roll,#folio) .benchTools .meterLine:has(.sceneKey) .isoValue{display:none}
+}
+@media(max-width:357px){
+ html[lang=en] #roll .benchTools .meterLine,html[lang=en] #folio .fbar #detailTools .meterLine{font-size:11px;gap:0 4px}
+ html[lang=en] :is(#roll,#folio) .benchTools .meterLine .shotKey{font-size:0;min-width:24px;justify-content:center}
+ html[lang=en] :is(#roll,#folio) .benchTools .meterLine .shotKey:before{margin:0;width:12px;height:12px}
+}
 
 
 </style>

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { $, $$, pick, icon, go, show, routes, quiet, setLabel, htmlEsc:esc }=Maxr;
+  const { $, $$, pick, icon, go, show, dismiss, routes, quiet, setLabel, htmlEsc:esc }=Maxr;
   const approved=["rayport", "rayorder", "raydisk", "rayguard", "raycore"];
   const apps=approved.map(id=>window.MAXR_APPS.find(a=>a.id===id)).filter(Boolean);
   if(!apps.length)return;
@@ -76,7 +76,9 @@
     const [task,place,impact]=tasks[id];
     return '<section class="task-brief"><h3>'+pick(...task)+'</h3><p>'+pick(...place)+'</p><p>'+pick(...impact)+'</p><strong>'+pick('仅供自用 · 暂无公开下载','Personal use · No public download')+'</strong></section>';
   }
+  let requestedProduct=null;
   function showProduct(id){
+    requestedProduct=null;
     const changed=details.dataset.product!==id;
     details.dataset.product=id;
     show(details);
@@ -96,11 +98,21 @@
     const app=apps.find(a=>a.id===hash.toLowerCase());
     if(app){activeDetails=app.id;choose(apps.indexOf(app),false);}
     if(!app)return false;
-    const notes=app.changes.map(note=>'<li><time datetime="'+note.date+'">'+note.date+'</time><span>'+summary(note.summary)+'</span></li>').join('');
+    const total=app.changes.length;
+    const recent=[...app.changes].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+    const caption=pick('精选开发记录 · 共 '+total+' 条','Selected milestones · '+total+' total');
+    const openAll=total>5?'<div class="highlight-tools"><button id="product-picks" type="button" aria-controls="highlights">'+
+      pick('查看该产品全部精选','View all milestones for this product')+'</button></div>':'';
+    const notes=recent.map(note=>'<li><time datetime="'+note.date+'">'+note.date+'</time><span>'+summary(note.summary)+'</span></li>').join('');
     const info=app.features.map(([title,body,en,detail])=>'<div><dt>'+esc(pick(title,en))+'</dt><dd>'+esc(pick(body,detail))+'</dd></div>').join('');
     const credit=app.id==='rayport'?$('.credit').outerHTML:'';
     $('#app-content').innerHTML='<div class="product-head">'+image(app)+'<div><h2 id="product-title">'+esc(name(app))+'</h2><p>'+esc(pick(...app.tag))+'　/　Windows　'+pick('维护中','Maintained')+'</p></div></div>'+
-      brief(app.id)+'<dl class="functions">'+info+'</dl>'+credit+(notes?'<h3>'+pick('精选开发记录','Selected milestones')+'</h3><ol class="notes">'+notes+'</ol>':'');
+      brief(app.id)+'<dl class="functions">'+info+'</dl>'+credit+(notes?'<h3>'+caption+'</h3><ol class="notes">'+notes+'</ol>'+openAll:'');
+    const all=$('#product-picks');
+    if(all)all.onclick=()=>{
+      if(requestedProduct)return;
+      requestedProduct=app.id;dismiss();
+    };
     showProduct(app.id);document.title=name(app)+' | Maxr';
     return true;
   });
@@ -109,7 +121,10 @@
     document.title=pick('软件与程序设计 | Maxr','Software | Maxr');
     const appId=activeDetails,source=openedBy;
     activeDetails=openedBy=null;
+    const requested=requestedProduct;
+    requestedProduct=null;
     if(!appId||$('dialog[open]'))return;
+    if(requested===appId){showHighlights(appId);return}
     const target=source?.isConnected&&source.getClientRects().length?source:$('.piece[tabindex="0"]',visual);
     if(!target)return;
     target.focus({preventScroll:true});
@@ -121,7 +136,26 @@
   const picks=$('#highlights'),feed=$('#highlight-list'),byYear=$('#highlight-year'),byApp=$('#highlight-app');
   const more=$('#more-highlights'),less=$('#less-highlights'),shown=$('#highlight-count');
   const pageSize=8;
-  let limit=pageSize;
+  let limit=pageSize,previousFilters=null;
+  const restore=document.createElement('button');
+  restore.type='button';restore.id='restore-highlights';restore.hidden=true;
+  restore.setAttribute('aria-controls','highlight-list');
+  function applyHighlights({year,id,count}){
+    byYear.value=year;byApp.value=id;limit=count;
+    restore.hidden=!previousFilters;
+    renderMilestones();
+    byApp.focus({preventScroll:true});
+    picks.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function showHighlights(id){
+    if(!previousFilters)previousFilters={year:byYear.value,id:byApp.value,count:limit};
+    applyHighlights({year:'',id,count:pageSize});
+  }
+  restore.onclick=()=>{
+    if(!previousFilters)return;
+    const previous=previousFilters;previousFilters=null;
+    applyHighlights(previous);
+  };
   function filters(){
     const year=byYear.value,id=byApp.value;
     byYear.replaceChildren(new Option(pick('全部年份','All years'),''));
@@ -131,6 +165,7 @@
     byYear.value=year;byApp.value=id;
     byYear.setAttribute('aria-label',pick('按年份筛选','Filter by year'));
     byApp.setAttribute('aria-label',pick('按产品筛选','Filter by product'));
+    restore.textContent=pick('恢复原筛选','Restore previous filters');
     less.textContent=pick('收起','Show fewer');
   }
   function renderMilestones(start=0){
@@ -156,7 +191,7 @@
     }
   }
   if(milestones.length){
-    picks.hidden=false;
+    picks.hidden=false;shown.after(restore);
     byApp.onchange=byYear.onchange=()=>{limit=pageSize;renderMilestones()};
     more.onclick=()=>{const start=feed.children.length;limit=start+pageSize;renderMilestones(start)};
     less.onclick=()=>{limit=pageSize;renderMilestones();byYear.focus({preventScroll:true});picks.scrollIntoView({block:'start',behavior:'instant'})};

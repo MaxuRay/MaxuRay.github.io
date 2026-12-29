@@ -3777,7 +3777,8 @@ let lastWidth=innerWidth;window.addEventListener('resize',()=>{if(lastWidth!==in
 #roll .pairing.joinChoices{column-gap:clamp(7px,1vw,17px);align-items:center}
 #roll .pairChoice{display:inline-flex;align-items:center;white-space:nowrap;gap:0}
 #roll .pairChoice button:after{content:none}
-#roll .pairChoice [data-pair]{cursor:grab;touch-action:none;user-select:none}
+#roll .pairChoice [data-pair]{cursor:grab;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none}
+#roll .pairChoice .carryReady{color:var(--red);box-shadow:inset 0 -1px #969998}
 #roll .pairChoice button.isMounted,#roll .pairChoice button:hover,#roll .pairChoice button.carried{color:var(--red)}
 #roll .pairChoice button.isMounted{box-shadow:inset 0 -1px #969998}
 #roll .pairChoice .goPiece{display:grid;place-items:center;font:14px/1 Georgia;color:#515453;padding:4px 3px 4px 6px;min-height:26px;min-width:21px;transition:transform .2s ease}
@@ -4169,7 +4170,42 @@ svg .pickPart.touchScreen.inHand:not(:focus-visible){stroke:none;fill:transparen
 body.showcase{--red:#97432f}
 #lookbook .twigs button[aria-current=true]::after{background-color:#97432f}
 #lookbook #chronology .branch:has([aria-current=true]) time,#lookbook #filters button[aria-pressed=true] sup{color:#97432f}
-
+/* Let the browser pan tall pages. The catalogue claims a horizontal turn
+   only after the direction is known. The loupe keeps its own pinch logic. */
+#roll [data-action].pageGesture,#roll [data-action].pageGesture .switchCover{
+ touch-action:pan-y pinch-zoom;-webkit-touch-callout:none
+}
+#roll .mainArt .gearTip.byTouch{
+ left:50%;top:1px;max-width:calc(100% - 8px);min-width:104px;
+ text-align:center;overflow:hidden;text-overflow:ellipsis;
+ font-variant-numeric:tabular-nums;line-height:1.55;pointer-events:none
+}
+#roll .meterLine .swipeNote{
+ display:inline-block;min-width:0;margin-left:auto;
+ font-size:11px;line-height:1.45;white-space:nowrap;
+ color:#737675;letter-spacing:.012em;pointer-events:none
+}
+#roll .meterLine .swipeSlot{
+ flex:1 1 0;min-width:0;container:lens-note / inline-size;
+ text-align:right;white-space:nowrap;pointer-events:none
+}
+/* Let the actual focal reading, locale and focus distance decide what fits. */
+@container lens-note (max-width:111px){
+ #roll .benchTools:not(.stowed) .meterLine .swipeNote{display:none}
+}
+@container lens-note (max-width:67px){
+ #roll .meterLine .swipeNote{display:none}
+}
+@supports not (container-type:inline-size){
+ #roll .meterLine .swipeSlot{flex:0 1 auto;margin-left:auto}
+ #roll .meterLine:has(.parkLens) .swipeNote{display:none}
+ @media(max-width:369px),(max-height:510px){#roll .meterLine .swipeSlot{display:none}}
+}
+/* Raster the first use of the metal and glass shaders in the idle slot.
+   The layer is inert and its opacity rounds to zero on an 8-bit display. */
+#roll .mountWait{position:absolute;left:0;top:0;contain:strict;opacity:.001;overflow:hidden;pointer-events:none;transform:translateZ(0)}
+#roll .mountWait>svg{position:absolute;inset:0 1%;width:98%;height:100%;overflow:hidden}
+#roll .mountWait *{pointer-events:none!important}
 
 </style>
 <script id="gearLab">
@@ -4310,43 +4346,71 @@ class Bench{
    const queue=[this.lens,...(this.isBody?meta[this.body][3].filter(k=>k!==this.lens):[])];
    // Keep the shell usable between idle slices. Etching each ring and
    // shading the casting can finish later without holding up a click.
+   let priority=0,tries=0;
    const plan=()=>{
-     if(!queue.length&&!pending)return;
-     this.idleMount=window.requestIdleCallback?requestIdleCallback(next,{timeout:240}):setTimeout(next,80)
+     if(!queue.length)return;
+     const pressed=performance.now()<priority;
+     this.idleMount=window.requestIdleCallback?requestIdleCallback(next,{timeout:pressed?16:240}):setTimeout(next,pressed?16:80)
    };
    const next=slot=>{
-     if(!this.alive||this.svg!==page||this.view!=='main')return;
-     if(slot&&!slot.didTimeout&&slot.timeRemaining()<(pending?7:4)&&++tries<4){plan();return}
+     this.idleMount=0;
+     if(!this.alive||this.svg!==page||this.view!=='main'||!queue.length)return;
+     if(document.hidden||this.grip||this.pointer||this.dialMotion){
+       this.after('resumeWarm',document.hidden?450:90,plan);return
+     }
+     const lens=queue[0],entry=ready.get(lens);
+     if(slot&&!slot.didTimeout&&slot.timeRemaining()<(entry?7:4)&&++tries<4){plan();return}
      tries=0;
-     if(pending){
-       const draft=pending;
+     let finished=false;
+     if(entry){
+       const draft=entry.draft;
        if(!draft.rig.etched){
          const {barrel,parts}=draft.rig;
          prepareCell(barrel,draft.lens,parts);
          finishLens(draft,barrel,parts,false);
          draft.rig.etched={turnTracks:draft.turnTracks,reseat:draft.reseat,sleeve:draft.sleeve,watchers:draft.watchers};
-       }else{
+       }else if(!draft.rig.shaded){
          finishInk(draft,draft.svg);
-         draft.rig.shaded=true;pending=null
+         draft.rig.shaded=true;
+         if(!onTouchGlass())finished=true
+       }else{
+         if(!this.sequence&&!this.camera.menu&&this.camera.play<0&&!this.pointer&&!this.grip)
+           armMount(this,entry,lens);
+         finished=true
        }
      }else{
-       const lens=queue.shift(),draft=Object.create(this,{lens:{value:lens}});
+       const draft=Object.create(this,{lens:{value:lens}});
        Object.assign(draft,{view:'kit',uid:this.uid+'ready'+lens+'-',fineLines:[],rig:null,
          intro:false,art:[],watchers:[],sleeve:null,turnTracks:null,reseat:null,toneIndex:0});
        const svg=draft.svg=makeRig(draft);measureLensMarks(draft);
-       ready.set(lens,{svg,rig:draft.rig,uid:draft.uid,fineLines:draft.fineLines});
-       pending=draft
+       ready.set(lens,{svg,rig:draft.rig,uid:draft.uid,fineLines:draft.fineLines,draft})
      }
+     if(finished){delete entry.draft;queue.shift();priority=0}
      plan()
    };
-   let tries=0,pending=null;plan()
+   this.preferMount=lens=>{
+      if(!onTouchGlass()||!this.current||this.view!=='main')return;
+      const at=queue.indexOf(lens);
+      if(at>0)queue.unshift(...queue.splice(at,1));
+      const stage=ready.get(lens)?.stage;
+      if(stage)showBuffer(this,stage);
+      else if(at>=0){
+        // Work on the actual choice in the gaps between touchstart and
+        // release. Keep partially drawn alternatives for a later visit.
+        priority=performance.now()+210;
+        if(this.idleMount)(window.cancelIdleCallback||clearTimeout)(this.idleMount);
+        this.stop('resumeWarm');plan()
+      }
+   };
+   plan()
  }
  reset(){
+   dropContact(this);
    this.closeDrive?.();this.closeDrive=null;
    if(this.sequence&&!this.sequence.transfer)endSequence(this,'reset');
    this.lockLens?.();this.lockLens=null;this.wheelState=null;this.dialMotion=null;this.bar.classList.remove('stowed');
    if(this.idleMount)(window.cancelIdleCallback||clearTimeout)(this.idleMount);
-   this.idleMount=0;this.readyMount=null;
+   this.preferMount=null;this.buffer?.box.remove();this.buffer=null;this.idleMount=0;this.readyMount=null;
    this.paperStop?.();this.paperStop=null;
    if(this.pointer)this.cancel();
    this.aborter?.abort();
@@ -4355,7 +4419,7 @@ class Bench{
    this.tip?.remove();this.message?.remove();this.tip=null;this.pointed=null;this.box.classList.remove('fitting');this.phase='';this.removing=false;
    this.standalone=this.hood=this.rig=this.face=this.rearKeys=this.backLCD=null;this.fineLines=[];this.reframe=this.reseat=this.sleeve=this.turnTracks=null;
    this.watchers=[];this.actions=[];this.aborter=new AbortController();
-   this.tickGoal=null;this.intro=false;this.pressure=null;this.demo=null;this.focused=null;this.cut=null;this.locked=false;this.isBusy=false;this.running=false;
+   this.tickGoal=null;this.intro=false;this.drawing=false;this.pressure=null;this.demo=null;this.focused=null;this.cut=null;this.locked=false;this.isBusy=false;this.running=false;
    this.counter=0;this.noSwipe=0;this.box.classList.remove('studyPan');this.syncHand=null;this.updateDevice=null;this.layout=null;this.finishBuild=null;this.powerButton=null;
  }
  destroy(){this.reset();this.alive=false;this.aborter.abort()}
@@ -4371,17 +4435,23 @@ class Bench{
    }
    const oldFocus=document.activeElement;
    const backTo=oldFocus&&oldFocus.matches(':focus-visible')&&this.bar.contains(oldFocus)&&oldFocus.dataset.view;
-   const warm=view==='kit'?this.readyMount?.get(this.lens):null;
+   const entry=view==='kit'?this.readyMount?.get(this.lens):null;
+   const warm=entry?.stage?null:entry;
    if(this.photo&&this.view&&this.view!==view&&view!=='back'){
      this.camera.menu='';this.camera.play=-1;this.camera.size=1;this.camera.half=false;
    }
    this.reset();this.view=view;
+   // A first tap on a body may arrive before the idle work. Assemble its
+   // geometry off the page, then use the existing dissolve for the last
+   // hatch marks and switch padding. The mechanical clock is unchanged.
+   const arriving=view==='kit'&&opts.fit&&this.isBody&&!opts.after&&!opts.exchange&&
+     !opts.mountedRing&&!warm?.rig?.shaded&&!reduced.matches&&directInk(this);
    const key=this.k,panel=view==='top'||view==='back',uid=warm?.uid||'maxr'+(++serial)+'-';this.uid=uid;
    const angle=+(view==='back');
    const owner=panel&&this.photo?this.body:key;
    let svg;
    if(warm){svg=warm.svg;this.rig=warm.rig;this.fineLines=warm.fineLines}
-   else if(view==='kit'){svg=makeRig(this);if(!this.large&&!reduced.matches)measureLensMarks(this)}
+   else if(view==='kit'){svg=makeRig(this);if(!this.large&&!reduced.matches)measureLensMarks(this,arriving)}
    else if(view==='finder')svg=finderSheet(this);
    else if(panel)svg=svgOf(panelStudy(owner,uid,angle));
    else if(view==='rear')svg=rearOptic(this);
@@ -4389,7 +4459,9 @@ class Bench{
    else if(view==='glass')svg=svgOf(etching(this.lens,uid,true));
    else svg=svgOf(graphic(key,uid));
    this.svg=svg;
-   this.box.replaceChildren(svg);this.box.dataset.view=view;
+   if(arriving)this.rig.arriving=true;
+   else this.box.replaceChildren(svg);
+   this.box.dataset.view=view;
    this.box.dataset.owner=key;
    attrs(svg,{role:'group','aria-label':svg.getAttribute('aria-label')||library[key].name});
    if(view==='screen'){svg.setAttribute('viewBox','10 -322 324 644');q(svg,'.phoneBack').style.visibility='hidden'}
@@ -4413,7 +4485,11 @@ class Bench{
     else wireLens(this,svg,this.fx,view==='glass')
    }else if(view==='tail')wireTail(this);
    else wireAccessory(this);
-   if(view!=='finder'){if(!this.rig?.shaded)finishInk(this,svg);else softenCastings(svg)}
+   if(arriving){
+     softenCastings(svg);this.box.replaceChildren(svg)
+   }else if(view!=='finder'){
+     if(!this.rig?.shaded)finishInk(this,svg);else softenCastings(svg)
+   }
    adaptBench(this);
    this.paint();
    if(opts.ink&&!reduced.matches&&inked.length){
@@ -4439,14 +4515,14 @@ class Bench{
      const span=delay+travel,demo=this.demo=archiveMovement(this),whole=span+(demo?.ms||0);
      attrs(svg,{'data-ink-ms':num(span),'data-ink-base':start,'data-rest-ms':num(whole)});
      demo?.pose(-1);
-     let inkDone=false;
+     this.drawing=true;
      this.motion('ink',whole,t=>{
        const now=t*whole;
-       if(!inkDone){
+       if(this.drawing){
           const pen=last*(start+(1-start)*bound((now-delay)/travel));
-          paint(inked,pen);developTrim(this,pen);this.layInk(pen);inkDone=now>=span
+          paint(inked,pen);developTrim(this,pen);this.layInk(pen);this.drawing=now<span
         }
-       if(demo&&inkDone)demo.pose((now-span)*1.26)
+       if(demo&&!this.drawing)demo.pose((now-span)*1.26)
      },()=>this.settle());
    }else if(!opts.instant&&!reduced.matches&&view!=='kit'){
      if(view==='finder')svg.animate([{opacity:.08,transform:'scale(.83)'},{opacity:1,transform:'scale(1)'}],{duration:385,easing:'cubic-bezier(.2,.65,.23,1)'});
@@ -4473,7 +4549,7 @@ class Bench{
    }
  }
  settle(){
-   if(!this.intro)return;this.intro=false;this.stop('ink');this.layInk(9999);this.pressure=null;paint(this.art,9999);
+   if(!this.intro)return;this.intro=this.drawing=false;this.stop('ink');this.layInk(9999);this.pressure=null;paint(this.art,9999);
    this.demo?.restore();this.demo=null;developTrim(this,9999);this.paint();this.reseat?.();
    if(isDrone(this.k)&&this.view==='main')startFlight(this,true)
  }
@@ -4497,6 +4573,7 @@ class Bench{
      const btn=htmlEl(nav,'button','angleLink',name);btn.dataset.view=id;
      attrs(btn,{'aria-pressed':String(id===this.view&&id!=='kit')});
      if(id==='kit')btn.classList.add('fitLink');
+     if(id==='kit'&&!this.large)quickFit(this,btn);
      btn.onclick=()=>{if(id==='kit'){
          if(this.view==='kit')unmount(this);
          else if((this.isBody&&this.camera.ringOnly)||(this.camera.attached&&this.camera.lens===this.lens))this.show('kit');
@@ -4535,13 +4612,13 @@ class Bench{
    const slider=!!act.get;
    if(node.namespaceURI===NS)attrs(node,{role:slider?'slider':'button',tabindex:0});
    else if(slider)attrs(node,{role:'slider'});
-   node.dataset.action=act.key;node.classList.toggle('turnable',slider);
+   node.classList.toggle('pageGesture',sharesPage(this,act));node.dataset.action=act.key;node.classList.toggle('turnable',slider);
    pointers.set(node,act);this.actions.push([node,act]);
    return node
  }
  refreshHint(node,act=pointers.get(node)){
    if(!act||!this.tip||node!==this.pointed)return;
-   const t=this.tip,val=setting(act.value),info=setting(act.hint)||setting(act.label);
+   const t=this.tip,val=setting(act.value),info=(this.pointer?.contact||this.grip?.held)&&act.ring?setting(act.label):setting(act.hint)||setting(act.label);
    word(t,info+(val?'　'+val:''));
    const mark=act.ring&&ringScale(this,act);
    t.classList.toggle('ringCaption',!!mark);
@@ -4551,6 +4628,10 @@ class Bench{
    if(!node||!act||this.locked||!this.tip||!this.message.hidden)return;
    const t=this.tip,bb=this.box.getBoundingClientRect(),rect=node.getBoundingClientRect();
    this.pointed=node;this.refreshHint(node,act);t.hidden=false;
+   if((this.pointer?.contact||this.grip?.held)&&act.ring){
+     t.classList.add('byTouch');t.style.transform='translateX(-50%)';return
+   }
+   t.classList.remove('byTouch');
    const top=rect.top-bb.top,under=rect.bottom-bb.top;
    let x=limit(rect.x+rect.width/2-bb.left,t.offsetWidth/2+3,Math.max(t.offsetWidth/2+3,bb.width-t.offsetWidth/2-3));
    let y=top>t.offsetHeight+8?top-t.offsetHeight-8:under+t.offsetHeight+8<bb.height?under+7:1;
@@ -4558,52 +4639,85 @@ class Bench{
    t.style.transform='translate3d('+Math.round(x-t.offsetWidth/2)+'px,'+Math.round(y)+'px,0)';
  }
  clearHint(){this.pointed=null;if(this.tip)this.tip.hidden=true}
+ engage(node,act,e,contact=false){
+   this.settle();this.tell('');
+   const keep=['zoom','scale','focalValue','pullZoom'].includes(act.key);
+   this.wheelState=null;
+   if(this.dialMotion||!keep)stopRings(this,keep);
+   const px={contact,id:e.pointerId,kind:e.pointerType,node,act,x:e.clientX,y:e.clientY,moved:false,origin:act.get?.(),client:e,limit:0};
+   this.pointer=px;node.classList.add('inHand');
+   if(e.pointerType==='mouse'&&document.activeElement?.matches('button,[data-action]'))document.activeElement.blur();
+   if(!contact)try{node.setPointerCapture(e.pointerId)}catch{}
+   act.down?.(e,px);if(act.ring)beginRing(this,px,e);if(this.pointer===px)this.hint(node,act,e)
+ }
+ travel(e){
+   const p=this.pointer;if(!p)return;
+   const dx=e.clientX-p.x,dy=e.clientY-p.y,act=p.act;
+   if(!p.moved&&Math.hypot(dx,dy)<(p.kind==='touch'?5:2.8))return;
+   p.moved=true;p.client=e;
+   if(!p.axis)p.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+   if(p.dial)dragRing(this,p,e);else if(act.drag)act.drag(e,p);
+   else if(act.set){
+     const distance=(p.axis==='x'?dx:-dy)*(act.direction||1);
+     const span=setting(act.span,p)||Math.max(82,Math.min(232,this.box.clientWidth*.28));
+     const range=setting(act.max)-setting(act.min);
+     const inc=act.px?distance/act.px:distance/span*range;
+     act.set(p.origin+(act.continuous?inc:Math.round(inc)),'drag')
+   }
+   if(p.moved&&this.tickGoal!=null){this.stop('zoomTick');this.tickGoal=null}
+   if(this.pointer!==p)return;
+   if(p.contact&&act.ring){
+     if(!p.paintFrame)p.paintFrame=requestAnimationFrame(()=>{
+       p.paintFrame=0;
+       if(this.pointer!==p||!this.current)return;
+       this.paint();this.paperFlush?.()
+     })
+   }else{this.paint();this.hint(p.node,act,e)}
+ }
+ lift(e){
+   const p=this.pointer,act=p.act;this.release();
+   if(act.up)act.up(e,p);else if(!p.moved)this.command(act,'tap',e);
+   this.paint();
+   if(this.current&&p.node.isConnected&&p.kind==='mouse'&&p.node.matches(':hover'))this.hint(p.node,act,e)
+ }
  events(){
    const handle=(e)=>e.target.closest?.('[data-action]');
+   if(!this.large)this.listen(window,'touchstart',e=>{if(e.touches.length>1){
+     dropContact(this);heldPair?.end(false);startPoint=null;
+     if(this.pointer?.kind==='touch')this.cancel()
+   }},{capture:true,passive:true});
    for(const c of [this.box,this.bar]){
      this.listen(c,'pointerdown',e=>{
-       const node=handle(e);if(!node||e.button!==0||!e.isPrimary||this.pointer)return;
-       e.stopPropagation();e.preventDefault();if(this.locked)return;
+       if(e.button!==0||!e.isPrimary||this.pointer||this.grip)return;
+       const {node,near}=e.pointerType==='touch'?dialTarget(this,e,handle(e)):{node:handle(e)};
        const act=pointers.get(node);if(!act)return;
-       this.settle();this.tell('');
-       const keep=['zoom','scale','focalValue','pullZoom'].includes(act.key);
-       this.wheelState=null;
-       if(this.dialMotion||!keep)stopRings(this,keep);
-       const px={id:e.pointerId,kind:e.pointerType,node,act,x:e.clientX,y:e.clientY,moved:false,origin:act.get?.(),client:e,limit:0};
-       this.pointer=px;node.classList.add('inHand');
-       if(e.pointerType==='mouse'&&document.activeElement?.matches('button,[data-action]'))document.activeElement.blur();
-       try{node.setPointerCapture(e.pointerId)}catch{}
-       act.down?.(e,px);if(act.ring)beginRing(this,px,e);if(this.pointer===px)this.hint(node,act,e)
+       e.stopPropagation();
+       if(e.pointerType==='touch'&&sharesPage(this,act)){openContact(this,node,act,e,near);return}
+       e.preventDefault();if(this.locked)return;
+       this.engage(node,act,e)
      });
      this.listen(c,'pointermove',e=>{
+       const g=this.grip;
+       if(g&&e.pointerId===g.p){
+         if(g.role==='waiting')noteMotion(g,e);
+         if(g.nativeId==null)moveContact(this,e);return
+       }
        const p=this.pointer;
        if(!p){const n=handle(e);if(e.pointerType==='mouse'&&n)this.hint(n,pointers.get(n),e);else this.clearHint();return}
-       if(p.id!==e.pointerId)return;
-       const dx=e.clientX-p.x,dy=e.clientY-p.y,act=p.act;
-       if(!p.moved&&Math.hypot(dx,dy)<(p.kind==='touch'?5:2.8))return;
-       p.moved=true;p.client=e;
-       if(!p.axis)p.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
-       if(p.dial)dragRing(this,p,e);else if(act.drag)act.drag(e,p);
-       else if(act.set){
-         const distance=(p.axis==='x'?dx:-dy)*(act.direction||1);
-         const span=setting(act.span,p)||Math.max(82,Math.min(232,this.box.clientWidth*.28));
-         const range=setting(act.max)-setting(act.min);
-         const inc=act.px?distance/act.px:distance/span*range;
-         act.set(p.origin+(act.continuous?inc:Math.round(inc)),'drag')
-       }
-       if(p.moved&&this.tickGoal!=null){this.stop('zoomTick');this.tickGoal=null}
-       if(this.pointer===p){this.paint();this.hint(p.node,act,e)}
+       if(p.id===e.pointerId&&!p.contact)this.travel(e)
      });
      this.listen(c,'pointerup',e=>{
-       if(this.pointer?.id!==e.pointerId)return;
-       e.stopPropagation();e.preventDefault();
-       const p=this.pointer,act=p.act;this.release();
-       if(act.up)act.up(e,p);else if(!p.moved)this.command(act,'tap',e);
-       this.paint();
-       if(this.current&&p.node.isConnected&&p.kind==='mouse'&&p.node.matches(':hover'))this.hint(p.node,act,e)
+       const g=this.grip;
+       if(g&&e.pointerId===g.p){if(g.nativeId==null)endContact(this,e);return}
+       if(this.pointer?.id!==e.pointerId||this.pointer.contact)return;
+       e.stopPropagation();e.preventDefault();this.lift(e)
      });
-     this.listen(c,'lostpointercapture',e=>{if(e.pointerId===this.pointer?.id)this.cancel()});
-     this.listen(c,'pointercancel',()=>this.cancel());
+     const interrupt=e=>{
+       if(e.pointerId===this.grip?.p&&this.grip.nativeId==null)dropContact(this);
+       if(e.pointerId===this.pointer?.id&&!this.pointer.contact)this.cancel()
+     };
+     this.listen(c,'lostpointercapture',interrupt);
+     this.listen(c,'pointercancel',interrupt);
      this.listen(c,'pointerleave',()=>{if(!this.pointer)this.clearHint()});
      this.listen(c,'focusin',e=>{const n=handle(e);if(n&&n.matches(':focus-visible'))this.hint(n,pointers.get(n))});
      this.listen(c,'focusout',()=>{if(!this.pointer)this.clearHint()});
@@ -4622,12 +4736,7 @@ class Bench{
        }
        this.paint();this.hint(n,act,e)
      },{passive:false});
-     // A number of WebKit and Chromium builds only apply touch-action to the
-     // outer SVG viewport. Cancel the native gesture on the picked part alone.
-     this.listen(c,'touchstart',e=>{if(handle(e)||this.pointer){
-       if(e.cancelable&&e.touches.length===1)e.preventDefault();e.stopPropagation();startPoint=null
-     }},{passive:false});
-     for(const event of ['touchend','touchcancel'])this.listen(c,event,e=>{if(handle(e)||this.pointer){e.stopPropagation();startPoint=null}},{passive:true});
+     installContacts(this,c,handle);
      this.listen(c,'click',e=>{
        const n=handle(e);
        if(n){e.preventDefault();e.stopPropagation();if(!e.detail&&!this.locked){this.settle();this.command(pointers.get(n),'tap',e);this.paint()}return}
@@ -4643,7 +4752,7 @@ class Bench{
        if(n.isConnected)this.hint(n,act)
      })
    }
-   this.listen(window,'blur',()=>{this.closeDrive?.();endSequence(this);stopRings(this);this.cancel();this.wheelState=null});
+   this.listen(window,'blur',()=>{dropContact(this);this.closeDrive?.();endSequence(this);stopRings(this);this.cancel();this.wheelState=null});
  }
  command(act,step,e){
    if(step!=='tap'){this.stop('zoomTick');this.tickGoal=null}
@@ -4656,7 +4765,7 @@ class Bench{
  }
  release(){
    const p=this.pointer;this.pointer=null;
-   if(p){p.node.classList.remove('inHand');if(p.node.hasPointerCapture(p.id))p.node.releasePointerCapture(p.id)}
+   if(p){if(p.paintFrame)cancelAnimationFrame(p.paintFrame);p.node.classList.remove('inHand');if(!p.contact&&p.node.hasPointerCapture(p.id))p.node.releasePointerCapture(p.id)}
    this.ignoreClick=performance.now()+300;this.clearHint()
  }
  cancel(){
@@ -4738,7 +4847,7 @@ function selectDetail(k,view){
  word($('#modelTitle'),item.name);
  word($('#modelMeta'),item.kind+'　 /　'+item.date.replaceAll('-','.')+' '+(item.how==='换机'?'换入':item.how)+'　—　'+(item.end?item.end.replaceAll('-','.')+' '+(item.out==='换机'?'换出':item.out):'至今'));
  word(q(folio,'.count'),two(order.indexOf(k)+1)+' / '+two(order.length));
- if(!folio.open){main?.settle();main?.cancel();main?.clearHint();folio.showModal()}
+ if(!folio.open){if(main)dropContact(main);main?.settle();main?.cancel();main?.clearHint();folio.showModal()}
  detail?.destroy();detail=new Bench(k,true);
  detail.show(view||'main',{instant:false});
 }
@@ -4748,6 +4857,7 @@ function switchDetail(dir){
  selectDetail(k,entryView(k))
 }
 function startLab(){
+ catalogueTouch();
  window.GearLab={page:loadPage,open:k=>selectDetail(k,main?.k===k?main.view:entryView(k)),
    photosReady:()=>{const b=active();if(b?.current&&b.photo&&!b.intro)b.paint()},
    leave:()=>{if(folio.open)folio.close();clearPage()},
@@ -4777,7 +4887,7 @@ function startLab(){
    if(b.photo&&!b.pointer&&!b.locked&&!drawer.classList.contains('visible')&&cameraKeys(b,e)){
      e.preventDefault();e.stopImmediatePropagation();b.paint();return
    }
-   if(e.key==='Escape'&&(b.pointer||b.cut||heldPair)){e.preventDefault();e.stopPropagation();if(heldPair)heldPair.end(false);else if(b.pointer)b.cancel();else zoomBench(b,b.cut);return}
+   if(e.key==='Escape'&&(b.pointer||b.grip||b.cut||heldPair)){e.preventDefault();e.stopPropagation();if(heldPair)heldPair.end(false);else if(b.grip)dropContact(b);else if(b.pointer)b.cancel();else zoomBench(b,b.cut);return}
    if(e.target.closest?.('[data-action]'))return;
    if(folio.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();switchDetail(e.key==='ArrowLeft'?-1:1);return}
    if(e.code==='Space'&&!e.repeat&&!b.locked&&!e.target.closest?.('button,a,input,textarea,select')&&!drawer.classList.contains('visible')){
@@ -4787,16 +4897,220 @@ function startLab(){
  window.addEventListener('hashchange',()=>{if(folio.open)folio.close()});
  document.addEventListener('visibilitychange',()=>{
    const b=active();if(!b?.current)return;
-   if(document.hidden){b.closeDrive?.();endSequence(b);b.cancel();heldPair?.end(false);b.clearHint();b.settle()}
+   if(document.hidden){dropContact(b);b.closeDrive?.();endSequence(b);b.cancel();heldPair?.end(false);b.clearHint();b.settle()}
    else if(isDrone(b.k)&&b.view==='main')startFlight(b,false)
  });
  $('#repeatArt').onclick=()=>{if(main?.view==='kit'){if(!main.locked)main.show('kit',{fit:!main.camera.ringOnly})}else loadPage(pageNo,true)};
 }
 
+// The small catalogue is both a page and an instrument. Give a contact one
+// owner for its entire life, even if the front cell moves out from under it.
+// The full-screen study has a separate two-finger pan/zoom controller.
+function sharesPage(b,a){
+ return !b.large&&!!a&&(!!a.ring||(!a.down&&!a.drag&&!a.up))
+}
+function contactPoint(e,p,id){
+ return {pointerType:'touch',pointerId:id,clientX:p.clientX,clientY:p.clientY,
+   timeStamp:e.timeStamp,target:p.target||e.target,shiftKey:false}
+}
+function openContact(b,node,a,e,near=false){
+ if(b.grip||b.pointer)return;
+ const g=b.grip={node,a,near,x:e.clientX,y:e.clientY,t:e.timeStamp,p:e.pointerId,firstMove:null,
+   start:e,role:'waiting',nativeId:null,hold:0,edge:pageEdge()};
+ if(a.get&&!b.locked)g.hold=setTimeout(()=>{
+   if(b.grip!==g||!b.current||b.locked||g.role!=='waiting')return;
+   if(g.firstMove!=null)return;
+   g.held=true;b.hint(g.node,g.a,g.start)
+ },270)
+}
+function noteMotion(g,e){
+ if(g.firstMove!=null||Math.hypot(e.clientX-g.x,e.clientY-g.y)<5)return;
+ g.firstMove=e.timeStamp-g.t;
+ clearTimeout(g.hold);
+ if(g.firstMove<255)g.held=false
+}
+function takeDial(b,g){
+ clearTimeout(g.hold);g.role='dial';
+ if(b.locked||!g.node.isConnected||!b.current){g.role='ignore';return}
+ b.engage(g.node,g.a,g.start,true);
+ const p=b.pointer;
+ if(!p)return;
+ if(g.held)p.held=true;
+ if(p.dial&&!g.held)p.dial.axis='x';
+ if(p.dial&&g.held&&g.a.pull)p.dial.verticalPull=true
+}
+function moveContact(b,e,native){
+ const g=b.grip;if(!g)return;
+ const x=e.clientX-g.x,y=e.clientY-g.y,dx=Math.abs(x),dy=Math.abs(y);
+ if(g.role==='waiting'){
+   if(Math.hypot(x,y)<6)return;
+   noteMotion(g,e);
+   // Don't act on the first near-diagonal sample. A vertical drag and a
+   // horizontal turn must never both fire on the same finger.
+   if(dx<12&&dy<12&&Math.abs(dx-dy)<2.5)return;
+   if(!g.a.get||b.locked||zoomedPage()||(!g.held&&dx<dy*1.10)){g.role='page';b.clearHint();return}
+   takeDial(b,g)
+ }
+ if(g.role!=='dial'||!b.pointer)return;
+ if(native?.cancelable)native.preventDefault();
+ b.travel(e)
+}
+function pageEdge(){
+ const y=roll.scrollTop,end=roll.scrollHeight-roll.clientHeight;
+ return end<=2?'both':y<=2?'top':y>=end-2?'bottom':'inside'
+}
+function zoomedPage(){return (window.visualViewport?.scale||1)>1.03}
+function turnPageFrom(x,y,t,e,start){
+ if(zoomedPage())return;
+ const dx=Math.abs(e.clientX-x),dy=e.clientY-y,travel=Math.abs(dy);
+ const edge=pageEdge(),next=dy<0;
+ // Scrollable content uses the browser, including inertia. A swipe that
+ // merely arrives at the end may never advance to another item.
+ if(start!==edge)return;
+ if(edge!=='both'){
+   if(edge!==(next?'bottom':'top')||travel<76||travel<dx*1.4)return
+ }else if(travel<(e.timeStamp-t<190?43:60)||travel<=dx*1.15)return;
+ step(next?1:-1)
+}
+function catalogueTouch(){
+ roll.ontouchstart=e=>{
+   const t=e.touches[0];
+   startPoint=e.touches.length===1&&!zoomedPage()?{x:t.clientX,y:t.clientY,id:t.identifier,time:e.timeStamp,edge:pageEdge()}:null
+ };
+ roll.ontouchcancel=()=>{startPoint=null};
+ roll.ontouchend=e=>{
+   const s=startPoint;startPoint=null;
+   const t=e.changedTouches[0];
+   if(!s||!t||t.identifier!==s.id||e.touches.length||zoomedPage())return;
+   const dx=t.clientX-s.x,dy=t.clientY-s.y;
+   if(Math.abs(dx)>Math.max(50,Math.abs(dy)*1.45))step(dx<0?1:-1);
+   else turnPageFrom(s.x,s.y,s.time,contactPoint(e,t,t.identifier),s.edge)
+ }
+}
+function endContact(b,e,native){
+ const g=b.grip;if(!g)return;
+ clearTimeout(g.hold);
+ const x=e.clientX-g.x,y=e.clientY-g.y,dx=Math.abs(x),dy=Math.abs(y);
+ if(g.role==='waiting'&&Math.hypot(dx,dy)>=6)moveContact(b,e,native);
+ b.grip=null;
+ if(g.role==='page'){
+   if(b.current&&g.node.isConnected)turnPageFrom(g.x,g.y,g.t,e,g.edge);
+   return
+ }
+ if(g.role==='ignore')return;
+ if(native?.cancelable)native.preventDefault();
+ if(g.role==='waiting'){
+   if(g.near||g.held||Math.hypot(dx,dy)>=6||b.locked||!g.node.isConnected){b.clearHint();return}
+   b.engage(g.node,g.a,g.start,true)
+ }
+ const p=b.pointer;if(!p?.contact)return;
+ if(p.held&&!p.moved){b.release();return}
+ if(p.moved&&(p.client.clientX!==e.clientX||p.client.clientY!==e.clientY))b.travel(e);
+ b.lift(e)
+}
+function dropContact(b){
+ const g=b.grip;if(!g)return;
+ b.grip=null;clearTimeout(g.hold);b.clearHint();
+ if(b.pointer?.contact)b.cancel()
+}
+// Thin curved bands project to as little as 10 px on an assembled kit.
+// Extend a drag into an empty margin only. Never cover another switch,
+// a correctly hit band, or the middle of a gap between two different rings.
+function nearBand(b,x,y){
+ for(const dx of [2,5,8]){
+   let hit=null;
+   for(const sign of [-1,1]){
+     const n=document.elementFromPoint(x+sign*dx,y)?.closest('[data-action]');
+     if(!n)continue;
+     if(!b.svg.contains(n)||!n.classList.contains('pickBand')||!pointers.get(n)?.ring)return;
+     if(hit&&pointers.get(hit)!==pointers.get(n))return;
+     hit=n
+   }
+   if(hit){
+     if(dx>2&&hit.getBoundingClientRect().width>30&&!hit.getAttribute('aria-hidden'))return;
+     return hit
+   }
+ }
+}
+function dialTarget(b,e,node){
+ const t=e.touches?e.touches[0]:e;
+ if(!t||b.large||b.locked||!b.photo||!(b.view==='kit'||b.view==='main'&&!b.isBody)||
+    !b.svg.contains(e.target)||zoomedPage())return {node};
+ // Some browsers retarget a fingertip to a nearby switch. Honour the
+ // centre of contact first, then allow a drag in the narrow blank margin.
+ const x=t.clientX,y=t.clientY,centre=document.elementFromPoint(x,y)?.closest('[data-action]');
+ if(centre&&b.svg.contains(centre)&&pointers.has(centre))return {node:centre};
+ const band=nearBand(b,x,y);
+ return band?{node:band,near:true}:{node}
+}
+function installContacts(b,c,handle){
+ // Browser scrolling may cancel Pointer Events even on a page that fits
+ // exactly. Touch end still carries the true final point in that case.
+ b.listen(c,'touchstart',e=>{
+   const hit=b.grip||dialTarget(b,e,handle(e)),n=hit.node;
+   if(!n&&!b.pointer&&!b.grip)return;
+   e.stopPropagation();startPoint=null;
+   if(e.touches.length!==1){dropContact(b);return}
+   const a=pointers.get(n),t=e.touches[0];
+   if(sharesPage(b,a)){
+     if(!b.grip)openContact(b,n,a,contactPoint(e,t,-1),hit.near);
+     if(b.grip)b.grip.nativeId=t.identifier
+     return
+   }
+   if(e.cancelable)e.preventDefault()
+ },{passive:false});
+ b.listen(c,'touchmove',e=>{
+   const g=b.grip;if(!g||g.nativeId==null||e.touches.length!==1)return;
+   const t=e.touches[0];if(t.identifier!==g.nativeId)return;
+   moveContact(b,contactPoint(e,t,g.p),e)
+ },{passive:false});
+ for(const kind of ['touchend','touchcancel'])b.listen(c,kind,e=>{
+   const g=b.grip;
+   if(!g&&!handle(e)&&!b.pointer)return;
+   e.stopPropagation();startPoint=null;
+   if(!g)return;
+   if(kind==='touchcancel'||e.touches.length){dropContact(b);return}
+   for(const t of e.changedTouches)if(t.identifier===g.nativeId){
+     endContact(b,contactPoint(e,t,g.p),e);break
+   }
+ },{passive:false});
+ b.listen(c,'contextmenu',e=>{if(b.grip&&e.cancelable)e.preventDefault()})
+}
+// A tap can hand off the drawing on touchend. Waiting for the compatibility
+// click can otherwise queue it behind another expensive intro frame.
+function quickFit(b,el){
+ let finger=null,guard=0;
+ b.listen(el,'touchstart',e=>{
+   finger=e.touches.length===1?e.touches[0]:null;
+   if(finger&&b.view==='main')b.preferMount?.(b.lens)
+ },{passive:true});
+ b.listen(el,'touchcancel',()=>{finger=null},{passive:true});
+ b.listen(el,'touchmove',e=>{
+   const t=e.touches[0];
+   if(finger&&(!t||t.identifier!==finger.identifier||Math.hypot(t.clientX-finger.clientX,t.clientY-finger.clientY)>8))finger=null
+ },{passive:true});
+ b.listen(el,'touchend',e=>{
+   const t=e.changedTouches[0],start=finger;finger=null;
+   if(!start||!t||t.identifier!==start.identifier||e.touches.length||!b.current||
+      Math.hypot(t.clientX-start.clientX,t.clientY-start.clientY)>8)return;
+   if(e.cancelable)e.preventDefault();
+   e.stopPropagation();startPoint=null;guard=performance.now()+440;el.onclick()
+ },{passive:false});
+ b.listen(el,'click',e=>{if(e.detail&&performance.now()<guard){e.preventDefault();e.stopImmediatePropagation()}},{capture:true})
+}
+
 // One retained drawing. The SVG still owns geometry, input, animation clocks,
 // focus order and LCD contents. Reuse its paths in a CPU-backed 2D surface
 // so first sight of a new metal gradient never stalls the GPU shader queue.
+// On touch screens the drawing fits a small viewport. Replaying every path
+// and glyph into a second canvas per frame competes with touch and the LCD.
+function directInk(b){
+ // On WebKit the cached layers give steadier frame delivery. Keep its
+ // current painter and avoid duplicating a tree in Chromium on touch.
+ return !b.large&&b.photo&&['kit','main'].includes(b.view)&&onTouchGlass()&&!/^Apple/.test(navigator.vendor||'')
+}
 function inkSurface(b){
+ if(directInk(b))return;
  const svg=b.svg;
  if(b.large||reduced.matches||!b.photo||!['main','kit'].includes(b.view)||!window.Path2D||!window.ResizeObserver)return;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:true});
@@ -5696,17 +6010,26 @@ function sidePlate(k,w,ink){
 // The drawing uses millimetre-like model units. Measure an unrolled label
 // once at high resolution. Only its projected glyph frames change on turns.
 const typeMetrics=document.createElement('canvas').getContext('2d');
+// The inscriptions use the same handful of typefaces and letter pairs on
+// the loose lens and on the coupled drawing. Keep exact browser metrics.
+const measuredType=new Map();
 function engravedLine(parent,str,height,weight,spacing,fill,options={}){
  const chars=Array.from(str),sizes=chars.map((_,i)=>height*(options.relative?.(i)||1));
  const em=128,ctx=typeMetrics;ctx.font=weight+' '+em+'px Arial, sans-serif';
  ctx.fontKerning='normal';
- const widths=chars.map((c,i)=>ctx.measureText(c).width/em*sizes[i]);
+ if(!measuredType.has(ctx.font))measuredType.set(ctx.font,new Map());
+ const store=measuredType.get(ctx.font);
+ const advance=text=>{
+   if(!store.has(text))store.set(text,ctx.measureText(text).width);
+   return store.get(text)
+ };
+ const widths=chars.map((c,i)=>advance(c)/em*sizes[i]);
  // A pair's kerning belongs to the gap, not to the width of its second
  // glyph. Leave counters open in very small cylindrical inscriptions.
  const advances=chars.map((c,i)=>{
    if(i===chars.length-1)return widths[i];
    const next=chars[i+1];
-   const kern=ctx.measureText(c+next).width-ctx.measureText(c).width-ctx.measureText(next).width;
+   const kern=advance(c+next)-advance(c)-advance(next);
    const tracking=spacing+(height<5?.013:0);
    return widths[i]+(tracking+kern/em)*Math.min(sizes[i],sizes[i+1])
  });
@@ -7386,11 +7709,19 @@ function beginRing(b,p,e){
    setting(a.span,p)||limit(box*.31,124,279);
  p.dial={scale,x:p.x,y:p.y,u:scale.at(p.origin),travel,sign:0,mm:lens.mm,
          focus:lens.focus,lock:lens.lock,request:lens.requested,mode:b.camera.mode,clicks:b.camera.clicks,reset:lens.switches['变焦锁']};
+ if(p.contact&&!a.pull){
+   const g=p.dial;
+   if(scale.zoom)g.travel*=1.28;
+   else if(scale.kind==='focus'||scale.kind==='resistance')g.travel*=1.2
+ }
  if(a.pull){
    const m=b.svg.getScreenCTM(),s=(b.rig||b.standalone)?.S?.sx||1;
    p.dial.travel=Math.max(60,(m?.a||1)*s*lens.p.tube[1]);
  }
- if(a.radial)p.dial.radial=a.radial(e,p);
+ if(a.radial){
+   const rect=p.contact&&p.node.getBoundingClientRect();
+   if(!rect||Math.abs(e.clientY-rect.y-rect.height/2)>rect.height*.105)p.dial.radial=a.radial(e,p)
+ }
 }
 function unlockZoom(b,distance=Infinity){
  const l=b.optics;
@@ -7414,8 +7745,8 @@ function dragRing(b,p,e){
  else{
     // Use one axis, even on a diagonal. At a stop discard excess travel, so
     // reversing by a pixel starts moving again without retracing the overshoot.
-    if(!g.axis)g.axis=(a.pull||Math.abs(dx)>Math.abs(dy))?'x':'y';
-    d=(a.pull?-dx:g.axis==='x'?dx:dy)/g.travel;
+    if(!g.axis)g.axis=((a.pull&&!g.verticalPull)||Math.abs(dx)>Math.abs(dy))?'x':'y';
+    d=(g.axis==='y'?dy:a.pull?-dx:dx)/g.travel;
  }
  if(!Number.isFinite(d)||!d)return;
  g.u=bound(g.u+d*(fine?.24:1));
@@ -7754,12 +8085,12 @@ function bandTarget(b,parent,band,act,texture='rib'){
  // Keep a centred accessible control and continue the same hit area at both edges.
  if(edge>.067){
   const ends=svgEl(parent,'path',{d:ringBand(a,z,h,rx,.045),class:'pickPart pickBand',fill:'transparent',stroke:'none','vector-effect':'non-scaling-stroke','aria-hidden':true,'data-action':act.key+'-edge'});
-  ends.classList.add('turnable');pointers.set(ends,act)
+  ends.classList.add('turnable');ends.classList.toggle('pageGesture',sharesPage(b,act));pointers.set(ends,act)
  }
  const hit=b.hit(parent,'path',ringBand(a,z,h,rx,edge),act);hit.classList.add('pickBand');
 
 }
-function measureLensMarks(b){
+function measureLensMarks(b,defer=false){
  const barrel=b.rig.barrel,x=b.optics.p.distance;
  const marks=qa(barrel,'.controlUnit,.controlUnit .thumb');
  if(x)marks.push(...qa(barrel,'[data-roll^="'+x+',0,"]>path[fill="none"]'));
@@ -7769,10 +8100,15 @@ function measureLensMarks(b){
  sheet.setAttribute('aria-hidden','true');
  const copies=marks.map(n=>sheet.appendChild(n.cloneNode(true)));
  for(const el of sheet.querySelectorAll('[id]'))el.removeAttribute('id');
- document.body.appendChild(sheet);
- try{copies.forEach((node,i)=>{
-   const r=node.getBBox();if(r.width||r.height)marks[i]._bounds=r
- })}finally{sheet.remove()}
+ // Keep the initial, unrolled outline. A switch may be on the far side
+ // of the barrel by the time the first layout is complete.
+ const read=()=>{
+   document.body.appendChild(sheet);
+   try{copies.forEach((node,i)=>{
+     const r=node.getBBox();if(r.width||r.height)marks[i]._bounds=r
+   })}finally{sheet.remove()}
+ };
+ if(defer)b.rig.readMarks=read;else read()
 }
 function wireOpticalSwitches(b,root,l){
  // Read all projected switch outlines together before inserting any notches.
@@ -7860,7 +8196,10 @@ function wireLens(b,root,parts,front=false){
    }
    if(p.focus)bandTarget(b,k===15?mount:layer,p.focus,focus,k===10?'none':'rib');
    if(p.tight)bandTarget(b,layer,p.tight,{key:'resistance',ring:'resistance',label:'变焦阻尼',min:0,max:1,continuous:true,get:()=>l.resistance,set:v=>l.resistance=bound(v),stepBy:.15,value:()=>(l.resistance>.58?'TIGHT':'SMOOTH')+' '+Math.round(100*l.resistance)+'%',tap:()=>l.resistance=l.resistance>.5?0:1});
-   wireOpticalSwitches(b,root,l);
+   if(b.rig?.readMarks){
+     const read=b.rig.readMarks;b.rig.readMarks=null;
+     b.rig.probe=()=>{read();wireOpticalSwitches(b,root,l)}
+   }else wireOpticalSwitches(b,root,l);
 
  }
  if(etched){
@@ -8231,7 +8570,14 @@ function cameraStrip(b){
  b.meter(()=>isStowed(l)?'F—':fText(l),irisAction(b,'fValue','光圈'),'fValue');
  if(isBarrel){
    b.meter(()=>isStowed(l)?'—':l.mf?'MF '+focusText(l):focusText(l),{...focusAction(b),key:'focusValue'},'focusValue');
-   if(v==='main'&&l.k!==1)b.meter('拖动镜环',null,'quietAdvice')
+   if(v==='main'){
+     if(!b.large&&matchMedia('(any-pointer:coarse)').matches){
+       const advice=b.meter(()=>l.k===1&&isStowed(l)?gearText('向右转出','Drag right'):
+         gearText('横拖调环 · 竖滑翻页','Slide ↔ · Page ↕'),null,'quietAdvice swipeNote');
+       const slot=htmlEl(b.readout,'div','swipeSlot');
+       slot.setAttribute('aria-hidden','true');slot.append(advice)
+     }else if(l.k!==1)b.meter('拖动镜环',null,'quietAdvice')
+   }
  }else{
    if(v==='finder'&&l.mf)b.meter(()=>focusText(l),{...focusAction(b),key:'focusValue'},'focusValue');
    else if(v==='top'||v==='back'||v==='kit'||v==='finder')b.meter(()=>c.mode,modeAction(b),'modeValue');
@@ -11555,6 +11901,12 @@ function transferBody(b,t){
 }
 function poseRig(b,t){
  const R=b.rig,{axis,seat,base,barrel,chassis,arm,adapter,index,rx,S,edge,lcd}=R;
+ if(R.arriving&&(t>=.012||b.removing)){
+   R.arriving=false;finishInk(b,b.svg)
+ }
+ if(R.probe&&(t>=.034||b.removing)){
+   R.probe();R.probe=null;b.paint()
+ }
  const step=(from,to)=>slow(bound((t-from)/(to-from)));
  // Accelerate the twist gently, brake before the latch, then seat it.
  const detent=(a,z)=>{
@@ -11659,8 +12011,12 @@ function moveRig(b,opts){
  if(!undone&&!reduced.matches&&!R.exchange){
    if(opts.fromLens){
     R.fromLens=R.solo=opts.fromLens;R.soloHood=!!b.optics.hood;
+    if(opts.previous){
+      R.barrel.animate([{opacity:.08},{opacity:1}],{duration:225,easing:'ease-out'});
+      fadeDrawing(b,opts.previous,225)
+    }
     for(const n of [R.chassis,R.adapter].filter(Boolean))n.animate([{opacity:0},{opacity:1}],{duration:432,easing:'ease-out'})
-   }else if(opts.previous?._paper&&!b.large){
+   }else if(opts.previous?._paper&&!b.large&&!directInk(b)){
     R.fromPaper=opts.previous._paper;R.fadeAt=performance.now()
    }else{
     b.svg.animate([{opacity:.055},{opacity:1}],{duration:410,easing:'ease-out'});
@@ -11711,15 +12067,78 @@ function fit(b,lens,after){
  const go=(exchange=null)=>{
    b.hood?.settle();const ontoBody=!b.isBody&&b.view==='main'&&!b.cut;
    const fromLens=ontoBody?readBounds(b.svg):null;
-   b.settle();const previous=!exchange&&!fromLens?b.svg:null;
+   // The entry demonstration only alters its own SVG. When a tap arrives
+   // mid-stroke, dissolve the exact frame under the finger, without forcing
+   // every remaining mark to its final opacity before the mount can begin.
+   const heldInk=b.intro&&!exchange&&b.view==='main'&&directInk(b);
+   const partial=heldInk&&b.drawing;
+   if(heldInk)b.stop('ink');else b.settle();
+   const previous=!exchange&&(!fromLens||partial)?b.svg:null;
    const mountedRing=c.ringOnly;
    c.lens=lens;c.attached=true;c.ringOnly=false;c.menu='';c.play=-1;c.size=1;c.focused=false;
-   b.show('kit',{fit:true,after,fromLens,previous,exchange,mountedRing})
+   const opts={fit:true,after,fromLens,previous,exchange,mountedRing};
+   if(!takeBuffer(b,b.readyMount?.get(lens),opts))b.show('kit',opts)
  };
  if(b.view==='kit'&&b.rig.parked&&!b.removing){go(takeSeat(b));return}
  if(b.view==='kit'&&(b.lens!==lens||b.removing))unmount(b,{go,lens});else if(!b.locked)go()
 }
 
+
+// Prepare one mobile mount in the same viewport, before the user's tap.
+// Only its drawing is staged. It has no live keyboard/touch listeners and
+// cannot change the chosen lens or publish a shot until it becomes main.
+const onTouchGlass=()=>matchMedia('(pointer:coarse)').matches||
+  (navigator.maxTouchPoints>0&&Math.min(innerWidth,innerHeight)<851);
+function armMount(owner,entry,lens){
+ const b=new Bench(owner.k);
+ b.box=document.createElement('div');b.bar=document.createElement('div');
+ b.reset();b.view='kit';b.uid=entry.uid;
+ Object.defineProperty(b,'lens',{value:lens,configurable:true});
+ b.svg=entry.svg;b.rig=entry.rig;b.fineLines=entry.fineLines;
+ b.base=b.svg.getAttribute('viewBox');b.owner=owner.k;
+ b.fx=findEffects(b.svg);
+ htmlEl(b.bar,'div','lookAngles');
+ b.box.className='mountWait';b.box.inert=true;b.box.setAttribute('aria-hidden','true');
+ b.box.dataset.view='kit';b.box.dataset.owner=owner.k;
+ b.box.append(b.svg);
+ const title=b.svg.getAttribute('aria-label')||library[owner.k].name;
+ attrs(b.svg,{role:'group','aria-label':title});
+ wireRig(b);softenCastings(b.svg);
+ b.rig.fromLens=owner.isBody?null:readBounds(owner.svg);
+ b.rig.swivel=Number(!!owner.camera.flipped);
+ b.tell=()=>{};
+ b.paint();poseRig(b,0);
+ delete b.tell;b.phase='';
+ b.primedHood=!!b.optics.hood;b.primedFlip=!!b.camera.flipped;
+ entry.stage=b;
+ if(lens===owner.lens)showBuffer(owner,b)
+}
+function showBuffer(owner,b){
+ if(!b||owner.buffer===b||!owner.box.isConnected)return;
+ if(owner.buffer)owner.buffer.box.remove();
+ const w=owner.box.clientWidth,h=owner.box.clientHeight;
+ b.box.style.width=w+'px';b.box.style.height=h+'px';
+ owner.box.before(b.box);owner.buffer=b
+}
+function takeBuffer(owner,entry,opts){
+ const b=entry?.stage;
+ if(!b||owner!==main||owner.view!=='main'||owner.large||owner.cut||owner.sequence||
+    opts.after||opts.exchange||opts.mountedRing||b.primedHood!==!!b.optics.hood||
+    b.primedFlip!==!!b.camera.flipped||reduced.matches)return false;
+ const prev=owner.box,bar=owner.bar,hood=q(b.bar,'.hoodLink');
+ if(owner.buffer===b)owner.buffer=null;
+ owner.destroy();
+ if(b.box.parentNode!==prev.parentNode)prev.before(b.box);
+ attrs(b.box,{role:'group','aria-label':prev.getAttribute('aria-label')});
+ prev.remove();
+ b.box.className='mainArt';b.box.style.cssText='';b.box.inert=false;b.box.removeAttribute('aria-hidden');
+ b.bar=bar;delete b.lens;
+ main=b;b.toolbar();
+ if(hood)q(bar,'.lookAngles').append(hood);
+ b.tip=htmlEl(b.box,'span','gearTip');b.tip.hidden=true;b.tip.setAttribute('aria-hidden','true');
+ b.events();adaptBench(b);b.paint();markPair(b);
+ moveRig(b,opts);inkSurface(b);return true
+}
 function markPair(b){
  if(b.view!=='kit'){
    const button=q(b.bar,'.fitLink'),entry=controlsFor(b).find(a=>a[0]==='kit');
@@ -11749,40 +12168,73 @@ function preparePairing(section,k){
    };
    let skip=0;
    link.onclick=e=>{if(!e.detail||performance.now()>skip){if(e.detail)link.blur();select()}};
-   link.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary||!main?.current||main.k!==k||heldPair)return;
+   const start=(e,touch)=>{
+    if(!main?.current||main.k!==k||heldPair)return;
     skip=0;
-    const node=main.box,start=[e.clientX,e.clientY],p=e.pointerId;
-    let mark=null,ready=false,done=false;
-    const move=ev=>{
-     if(ev.pointerId!==p)return;
-     if(!mark&&Math.hypot(ev.clientX-start[0],ev.clientY-start[1])>6){
+    const b=main,node=b.box,x=e.clientX,y=e.clientY,p=e.pointerId,edge=touch?pageEdge():null;
+    let mark=null,ready=false,done=false,scroll=false,hold=0;
+    if(touch){
+      b.preferMount?.(lens);
+      hold=setTimeout(()=>{if(!done&&!mark&&!scroll)link.classList.add('carryReady')},265)
+    }
+    const move=(ev,source)=>{
+     if(done||ev.pointerId!==p||scroll)return;
+     const dx=ev.clientX-x,dy=ev.clientY-y;
+     if(!mark&&Math.hypot(dx,dy)>7){
+       clearTimeout(hold);
+       if(touch&&Math.abs(dx)<Math.abs(dy)*1.1&&ev.timeStamp-e.timeStamp<250){
+         scroll=true;link.classList.remove('carryReady');return
+       }
        mark=htmlEl(document.body,'div','carryLens');mark.setAttribute('aria-hidden','true');
        const preview=svgOf(graphic(next,'carried'+(++serial)+'-'));mark.append(preview);
        paint(prep(preview,next),9999);effect(findEffects(preview),effectSpan(next),next,false);
        mark.style.width=(isBody?Math.max(88,Math.min(208,node.clientWidth*.27)):121)+'px';
-       node.classList.add('waitingForLens');main.settle();link.classList.add('carried')
+       node.classList.add('waitingForLens');b.settle();link.classList.add('carried')
      }
-     if(!mark)return;const r=node.getBoundingClientRect();
+     if(!mark)return;
+     if(source?.cancelable)source.preventDefault();
+     const r=node.getBoundingClientRect();
      mark.style.transform='translate3d('+ev.clientX+'px,'+ev.clientY+'px,0) translate(-50%,-66%)';
      ready=ev.clientX>r.x&&ev.clientX<r.right&&ev.clientY>r.y&&ev.clientY<r.bottom;node.classList.toggle('overMount',ready);
      mark.classList.toggle('canFit',ready)
     };
-    const end=(valid)=>{
-      if(done)return;done=true;heldPair=null;
-      if(mark||!valid)skip=performance.now()+480;
-      mark?.remove();node.classList.remove('waitingForLens','overMount');link.classList.remove('carried');
-      if(link.hasPointerCapture(p))link.releasePointerCapture(p);
+    const end=(valid,up)=>{
+      if(done)return;done=true;heldPair=null;clearTimeout(hold);
+      if(touch||mark||!valid)skip=performance.now()+480;
+      mark?.remove();node.classList.remove('waitingForLens','overMount');link.classList.remove('carried','carryReady');
+      if(!touch&&link.hasPointerCapture(p))link.releasePointerCapture(p);
       globalThis.removeEventListener('blur',cancel);
       for(const [name,fn] of handlers)link.removeEventListener(name,fn);
-      if(mark&&valid&&ready){link.blur();select()}
+      if(!valid||!b.current||main!==b)return;
+      if(scroll){turnPageFrom(x,y,e.timeStamp,up,edge);return}
+      if(mark?ready:touch&&up.timeStamp-e.timeStamp<475){link.blur();select()}
     };
     const cancel=()=>end(false);
-    const handlers=[['pointermove',move],['pointerup',ev=>{if(ev.pointerId===p)end(true)}],['pointercancel',cancel],['lostpointercapture',cancel]];
-    heldPair={end};for(const [name,fn] of handlers)link.addEventListener(name,fn);
-    globalThis.addEventListener('blur',cancel);link.setPointerCapture(p)
+    const onTouch=ev=>{
+      if(ev.touches.length>1)return cancel();
+      const data=ev.changedTouches[0];if(!data||data.identifier!==p)return;
+      ev.stopPropagation();startPoint=null;
+      const pt=contactPoint(ev,data,p);
+      move(pt,ev);
+      if(ev.type==='touchend'){
+        if(!scroll&&ev.cancelable)ev.preventDefault();
+        end(true,pt)
+      }
+    };
+    const handlers=touch?[['touchmove',onTouch],['touchend',onTouch],['touchcancel',cancel]]:
+      [['pointermove',move],['pointerup',ev=>{if(ev.pointerId===p)end(true,ev)}],['pointercancel',cancel],['lostpointercapture',cancel]];
+    heldPair={end};for(const [name,fn] of handlers)link.addEventListener(name,fn,{passive:false});
+    globalThis.addEventListener('blur',cancel);if(!touch)link.setPointerCapture(p)
+   };
+   link.addEventListener('pointerdown',e=>{
+     if(e.button===0&&e.isPrimary&&(e.pointerType!=='touch'||!('ontouchstart' in window)))start(e,false)
    });
-   for(const type of ['touchstart','touchend'])link.addEventListener(type,e=>{startPoint=null;e.stopPropagation()},{passive:true})
+   link.addEventListener('touchstart',e=>{
+     startPoint=null;e.stopPropagation();
+     if(e.touches.length!==1){heldPair?.end(false);return}
+     const pt=e.touches[0];start(contactPoint(e,pt,pt.identifier),true)
+   },{passive:true});
+   link.addEventListener('contextmenu',e=>{if(heldPair)e.preventDefault()})
  }
 }
 

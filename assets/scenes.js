@@ -16,7 +16,7 @@
     const wrap=$('.move-set',root),tile=$('.little-photo',root),advance=$('.advance',root);
     let step=0,down=null,handled=false;
     function show(s){
-      step=s;root.dataset.step=s;
+      step=s;root.dataset.step=s;root.removeAttribute('data-miss');
       $('p',root).textContent=[
         t('把照片拖到右边，看看 Lightroom 会怎样。','Drag the photo to the library to see what happens.'),
         t('旧路径失效，Lightroom 找不到这张原片了。','Lightroom can no longer find the original at its old path.'),
@@ -29,7 +29,7 @@
       handled=false;
       if(step||e.button||down)return;
       handled=true;
-      down={id:e.pointerId,x:e.clientX};tile.setPointerCapture(e.pointerId);wrap.classList.add('carrying')
+      down={id:e.pointerId,x:e.clientX,y:e.clientY};tile.setPointerCapture(e.pointerId);wrap.classList.add('carrying')
     };
     tile.onpointermove=e=>{
       if(!down||down.id!==e.pointerId)return;
@@ -38,13 +38,21 @@
     };
     function release(e){
       if(!down||down.id!==e.pointerId)return;
-      const dx=e.clientX-down.x;
+      const dx=e.clientX-down.x,dy=Math.abs(e.clientY-down.y);
       down=null;tile.style.transform='';wrap.classList.remove('carrying');
-      if(e.type==='pointerup'&&(dx>wrap.clientWidth*.26||Math.abs(dx)<6))show(1)
+      if(e.type==='pointerup'&&(dx>wrap.clientWidth*.26&&dy<wrap.clientHeight*.74||Math.abs(dx)<6&&dy<6))show(1)
     }
     tile.onpointerup=tile.onpointercancel=tile.onlostpointercapture=release;
     tile.onclick=e=>{if(!e.detail||!handled)show((step+1)%3);handled=false};
     advance.onclick=()=>show((step+1)%3);
+    root.locate=found=>{
+      if(step!==1)return;
+      if(found)show(2);
+      else{
+        root.dataset.miss='true';root.dataset.adjust=String(1+Number(root.dataset.adjust||0));
+        $('p',root).textContent=t('相机卡里已没有城市.CR3，请检查照片库。','City.CR3 is no longer on the card. Try the library.')
+      }
+    };
     root.undo=()=>show(Math.max(0,step-1));
     show(0)
    },
@@ -55,8 +63,21 @@
     ).join('')+'</div><div class="demo-foot"><p role="status"></p>'+chip('')+'</div>';
     const btns=$$('.drive',root),next=$('.advance',root);
     let index=0,step=0;
+    const states=[0,0];
+    root.inspect=()=>{
+      if(!index&&step===1){
+        $('p',root).textContent=t('仍有占用。请先关闭 Lightroom 里的示例照片。','Still busy. Close the sample photo in Lightroom first.');
+        root.dataset.adjust=String(1+Number(root.dataset.adjust||0))
+      }
+    };
     function show(i,s){
-      index=i;step=s;mark(i,btns);
+      index=i;step=s;states[i]=s;mark(i,btns);root.removeAttribute('data-adjust');
+      btns.forEach((b,k)=>{
+        const tag=b.querySelector('.drive-state')||document.createElement('span');
+        tag.className='drive-state';b.dataset.phase=states[k];
+        tag.textContent=[t('已连接','Online'),t('占用中','In use'),t('空闲','Free'),t('已弹出','Ejected')][states[k]];
+        if(!tag.parentNode)b.querySelector('span').append(tag)
+      });
       root.dataset.step=step;
       const lines=[
         t('两块同款硬盘。选一块，检查谁在用它。','Two matching drives. Pick one to check for open files.'),
@@ -67,7 +88,7 @@
       $('p',root).textContent=lines[s];
       next.textContent=[t('查占用','Check use'),t('关闭照片','Close photo'),t('模拟弹出','Simulate eject'),t('重来','Reset')][s];
     }
-    btns.forEach((b,i)=>b.onclick=()=>show(i,0));
+    btns.forEach((b,i)=>b.onclick=()=>show(i,states[i]));
     next.onclick=()=>show(index,index&&step===0?2:(step+1)%4);
     root.undo=()=>show(index,index&&step===2?0:Math.max(0,step-1));
     show(0,0)
@@ -80,15 +101,26 @@
     root.innerHTML='<div class="core-trace"><div class="meter-name"></div><div class="trace-bars"></div><p role="status"></p></div>'+
      '<div class="story-controls">'+[t('最近','Latest'),t('最密集','Busiest'),t('最早','First')].map(v=>chip(v,'time-step')).join('')+'</div>';
     const buttons=$$('.time-step',root);
+    const all=d.db;
+    root.series=()=>all.filter(row=>!root.dataset.filter||row.id===root.dataset.filter);
+    root.filterBy=code=>{
+     root.dataset.filter=code;
+     const curve=d.dates.map((_,i)=>({i,total:root.series().reduce((v,row)=>v+row.days[i],0)})).filter(x=>x.total);
+     choices.splice(0,3,curve.at(-1)||newest,[...curve].sort((a,b)=>b.total-a.total||b.i-a.i)[0]||peak,curve[0]||first);
+     buttons.forEach(b=>b.disabled=!curve.length);
+     const same=curve.find(d=>d.i===+root.dataset.date);
+     root.showDate(same?.i??curve.at(-1)?.i??+root.dataset.date)
+    };
     function show(i){
       const index=choices[i].i;root.showDate(index)
     }
     root.showDate=index=>{
-      const day={i:index,name:d.dates[index],total:d.db.reduce((n,p)=>n+p.days[index],0)};
+      index=Math.max(0,Math.min(d.dates.length-1,index));
+      const day={i:index,name:d.dates[index],total:root.series().reduce((n,p)=>n+p.days[index],0)};
       mark(choices.findIndex(a=>a.i===index),buttons);
       root.dataset.date=String(index);
-      const entries=d.db.filter(a=>a.days[day.i]);
-      $('.meter-name',root).innerHTML='<time>'+day.name+'</time><strong>'+day.total+t(' 次迭代',' releases')+'</strong>';
+      const entries=root.series().filter(a=>a.days[day.i]);
+      $('.meter-name',root).innerHTML='<time>'+day.name+'</time><strong>'+day.total+t(' 次迭代',day.total===1?' iteration':' iterations')+'</strong>';
       $('.trace-bars',root).innerHTML=entries.map(m=>'<span style="background:'+m.c+';flex:'+m.days[day.i]+'"></span>').join('');
       $('p',root).textContent=entries.map(m=>t(m.zh,m.name)+' '+m.days[day.i]).join(' · ')||t('这一天暂无收录记录。','No entries recorded for this date.');
     };
@@ -100,20 +132,41 @@
     root.innerHTML='<div class="review-head"><div>'+chip(t('待归档 3','Archive 3'),'review')+chip(t('已跳过 2','Skipped 2'),'review')+'</div>'+chip(t('预览归档','Preview'))+'</div>'+
       '<div class="docket"></div><p role="status"></p>';
     const buttons=$$('.review',root),rows=$('.docket',root),next=$('.advance',root);
-    let view=0,preview=false,byDate=true,active=-1;
+    let view=0,preview=false,byDate=true,active=-1,applied=false;
+    const stay=new Set();
+    root.choice=()=>({i:Math.max(active,0),name:files[view][Math.max(active,0)],kept:stay.has(Math.max(active,0)),total:3-stay.size,applied,view});
+    root.changePick=()=>{
+      if(applied||view)return;
+      active=Math.max(active,0);
+      if(stay.has(active))stay.delete(active);else stay.add(active);
+      show(view,true)
+    };
+    root.runBatch=()=>{
+      if(!applied&&(view||stay.size===3))return;
+      applied=!applied;preview=true;show(0,view===0);
+    };
     const dest=f=>(byDate?'2026/12/':'')+f.split('.')[1].toUpperCase();
-    root.rule=flag=>{byDate=flag;show(view,true)};
+    root.rule=flag=>{if(applied)return;byDate=flag;show(view,true)};
     function show(i,keep=false){
       if(!keep)active=-1;
       view=i;mark(i,buttons);
-      Object.assign(root.dataset,{tab:view,preview,byDate,active});
-      rows.innerHTML=files[i].map((f,k)=>'<button type="button"><span>'+f+'</span><small>'+(i?notes[k]:(preview?dest(f):f.split('.')[1].toUpperCase()))+'</small></button>').join('');
+      Object.assign(root.dataset,{tab:view,preview,byDate,active,applied,hold:[...stay].sort().join('-')});
+      const idle=stay.size,matched=3-idle;
+      buttons[0].textContent=idle||applied?t('文件 3','Files 3'):t('待归档 3','Archive 3');
+      buttons[1].textContent=t('已跳过 2','Skipped 2');
+      rows.innerHTML=files[i].map((f,k)=>'<button type="button"><span>'+f+'</span><small>'+(i?notes[k]:(stay.has(k)?t('留在原处','Keep here'):preview?dest(f):f.split('.')[1].toUpperCase()))+'</small></button>').join('');
       const list=$$('button',rows);
+      list.forEach((b,i)=>{b.dataset.stay=String(!view&&stay.has(i));b.setAttribute('aria-pressed','false')});
       list.forEach((b,n)=>b.onclick=()=>{
-         active=n;root.dataset.active=n;mark(n,list);$('p',root).textContent=(preview&&!view?dest(files[i][n])+'/':t('桌面/','Desktop/'))+files[i][n]
+         active=n;root.dataset.active=n;mark(n,list);$('p',root).textContent=(preview&&!view&&!stay.has(n)?dest(files[i][n])+'/':t('桌面/','Desktop/'))+files[i][n]
       });
       $('p',root).textContent=preview?t('预览中，归档 3 个文件，另外 2 个留在原地。','Previewing 3 files for archiving. The other 2 stay put.'):t('点一行查看路径，归档总数不会跟着变。','Click a file to see its path. The total stays the same.');
-      next.textContent=preview?t('返回','Back'):t('预览归档','Preview');if(keep&&list[active])list[active].click()
+      next.disabled=applied;
+      next.textContent=applied?t('已完成','Filed'):preview?t('返回','Back'):t('预览归档','Preview');
+      if(keep&&list[active])list[active].click();
+      if(active<0&&(idle||applied)){
+        $('p',root).textContent=(applied?t('已模拟归档 ','Filed in the demo · '):t('准备归档 ','Ready to file · '))+matched+t(' 项，保留 ',' / remaining ')+(2+idle)+t(' 项。','.')
+      }
     }
     buttons.forEach((b,n)=>b.onclick=()=>show(n));
     next.onclick=()=>{preview=!preview;show(preview?0:view,view===0)};
@@ -158,8 +211,17 @@
     handle.onpointerenter=e=>{if(!start&&hover&&e.pointerType==='mouse'){open=true;display()}};
     desk.onpointerleave=e=>{if(!start&&hover&&e.pointerType==='mouse'&&!bar.contains(document.activeElement)){open=false;display()}};
     $$('button',bar).forEach((b,i)=>b.onclick=()=>{
-      mark(i,$$('button',bar));out.textContent=t('快捷入口 · ','Shortcut · ')+b.getAttribute('aria-label')+t('（仅演示）',' (preview)')
+      mark($$('button',bar).indexOf(b),$$('button',bar));out.textContent=t('快捷入口 · ','Shortcut · ')+b.getAttribute('aria-label')+t('（仅演示）',' (preview)')
     });
+    root.shiftPin=delta=>{
+      const entries=$$('button',bar);
+      const focus=entries.find(btn=>btn.getAttribute('aria-pressed')==='true')||entries[0];
+      const pos=entries.indexOf(focus),neighbour=entries[pos+delta];
+      if(!neighbour)return;
+      if(delta<0)neighbour.before(focus);else neighbour.after(focus);
+      open=true;display();focus.click();
+      root.dataset.adjust=String(1+Number(root.dataset.adjust||0))
+    };
     place(.5);display()
    }
   };

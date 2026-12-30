@@ -900,6 +900,73 @@ html[data-theme="dark"] .sheet-art .slash{color:#a52519}
  #postcard.proofing .modal-top{padding-bottom:4px}
  #postcard.proofing .cardinner{padding-block:6px}
 }
+
+
+/* Compact note controls follow the journal's ink and paper palette. */
+#postcard #card-note-label,#postcard #card-typeset,#postcard :is(#card-align,#card-history,#proof-jump){display:flex;align-items:center;min-width:0}
+#postcard #card-note-label{justify-content:space-between;gap:8px;margin:0 0 5px}
+#postcard .fields #message-heading{margin:0;line-height:1.4}
+#postcard #message-heading span{margin:0}
+#postcard #card-glimpse{display:flex;align-items:center;gap:5px;min-height:34px;padding:3px 0 3px 5px;white-space:nowrap;font:620 13px/1.25 var(--sans);color:var(--body)}
+#postcard #card-glimpse:is([aria-expanded=true],:hover){color:var(--red)}
+#postcard #card-glimpse[aria-expanded=true] span{text-decoration:underline;text-underline-offset:4px}
+#postcard #card-glimpse svg{width:17px;height:17px}
+#postcard #card-typeset{justify-content:space-between;margin-bottom:7px;gap:6px}
+#postcard :is(#card-align,#card-history){gap:2px}
+#postcard #card-align{background:color-mix(in srgb,var(--ink) 6%,transparent);padding:2px;border-radius:10px}
+#postcard #card-typeset button{display:grid;place-items:center;padding:0;width:37px;height:35px;flex-shrink:0;border-radius:8px;border:1px solid transparent;color:var(--body)}
+#postcard #card-typeset svg{width:18px;height:18px}
+#postcard #card-typeset button:disabled{opacity:.43;cursor:default}
+#postcard #card-typeset button:hover:enabled{border-color:var(--line)}
+#postcard #card-align button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#postcard .fields #note-scale{flex:1 1 auto;min-width:0;width:86px;max-width:144px;min-height:38px;height:38px;padding:0 7px;font:600 13px/1.35 var(--sans);background-color:transparent;color:var(--ink)}
+#postcard #note-scale option{background:var(--paper);color:var(--ink)}
+#postcard #card-history{margin-left:auto}
+#postcard #card-crop{margin:8px 0;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+#postcard #crop-canvas{display:block;width:100%;height:auto}
+#postcard #caption-editor{gap:8px;min-height:32px}
+#postcard #card-lines{flex:1;min-width:0;color:var(--faint);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+#postcard #caption-count{white-space:nowrap}
+#postcard #proof-jump{display:none}
+#postcard.proofing .creator .card-front{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+#postcard.proofing #proof-jump{display:flex;justify-content:center;gap:8px}
+#postcard #proof-jump button{min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:22px;padding:3px 15px;border:1px solid var(--line);font:600 14px/1.35 var(--sans);color:var(--ink)}
+#postcard #proof-jump svg{width:16px;height:16px}
+#postcard #proof-jump button:hover{background:var(--soft)}
+#postcard :is(#message,#sign){scroll-margin:60px 0 20px}
+#postcard #card-stock{margin-bottom:10px}
+#postcard #card-typeset button:focus-visible,#postcard #proof-jump button:focus-visible,#postcard #card-glimpse:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+@media(min-width:761px) and (max-height:810px){
+ #postcard:not(.proofing) .cardinner{padding-block:20px}
+ #postcard:not(.proofing) .modal-top{margin-bottom:14px;padding-bottom:11px}
+ #postcard #caption-editor{margin-bottom:6px}
+ #postcard .fields #download{margin-top:14px}
+ #postcard #card-stock{margin-bottom:6px}
+}
+@media(max-width:760px){
+ #postcard #card-typeset button{width:38px;height:36px}
+ #postcard .fields #note-scale{max-width:145px}
+ #postcard #card-glimpse{font-size:13px}
+ #postcard #card-stock{margin-bottom:5px}
+ #postcard:not(.proofing) .artboard{max-width:min(260px,25dvh)}
+ #postcard .fields :is(#message,#sign){font-size:16px}
+ #postcard #proof-jump button{font-size:13px;padding:3px 12px}
+ #postcard #caption-editor{margin-bottom:4px}
+}
+@media(max-width:370px){
+ #postcard #card-typeset button{width:32px}
+ #postcard #card-typeset{gap:4px}
+ #postcard #card-glimpse{font-size:12px}
+ #postcard #card-lines{font-size:11px}
+ #postcard #caption-editor{gap:5px}
+ #postcard .fields #note-scale{font-size:12px;padding-inline:3px}
+ #postcard #proof-jump button{padding:3px 10px}
+}
+@media(max-height:425px) and (orientation:landscape){
+ #postcard.proofing .creator .card-front{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+ #postcard.proofing #proof-jump{flex-direction:column}
+}
+
 </style>
 <link rel="canonical" href="https://app.maxr.work/journal.html"><meta property="og:url" content="https://app.maxr.work/journal.html">
 </head>
@@ -1558,6 +1625,8 @@ const stocks=[
  {id:'ink',label:['夜蓝','Ink'],base:'#152536',ink:'#fff7eb',muted:'#e4e2dd',accent:'#ffad79',line:'#6d8292'}
 ];
 let stock=stocks[0];
+const noteStyle={size:55,align:'left'};
+let editorSync=()=>{},editorReset=()=>{},renderSample=()=>{};
 const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
 function wrapNote(ctx,text,measure){
  const glyphs=s=>graphemes?Array.from(graphemes.segment(s),x=>x.segment):Array.from(s);
@@ -1629,7 +1698,148 @@ function mountPrinter(){
  });
  board.append(canvasKey);canvasKey.append(paperCanvas);
  let proof=false,large=false,anchor=null,priorScroll=0,dragged=false,prior=null;
+ // Keep a short change history per language and chapter in this tab only.
+ const strip=el('div','card-typeset'),alignment=el('div','card-align'),queue=el('div','card-history');
+ const inputLabel=msg.closest('label'),caption=inputLabel.querySelector('span');
+ const headline=el('div','card-note-label');inputLabel.before(headline);
+ const title=el('label','message-heading');title.htmlFor='message';title.append(caption);headline.append(title);
+ const glimpse=key('card-glimpse',()=>toggleCrop(crop.hidden)),crop=el('div','card-crop');
+ const sample=el('canvas','crop-canvas');sample.width=1420;sample.height=460;sample.setAttribute('aria-hidden','true');
+ const status=el('span','card-lines');status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');
+ const fields=card.querySelector('.fields');fields.insertBefore(strip,inputLabel);fields.insertBefore(crop,inputLabel);
+ crop.hidden=true;crop.append(sample);glimpse.setAttribute('aria-controls',crop.id);
+ glimpse.innerHTML=logo('M15 15l6 6M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M7 10h6m-3-3v6')+'<span></span>';
+ glimpse.setAttribute('aria-expanded','false');headline.append(glimpse);
+ const size=el('select','note-scale');
+ for(const v of [46,55,66])size.append(new Option('',v));
+ size.onchange=()=>adjust('size',Number(size.value));
+ const group=(div,caption)=>{div.setAttribute('role','group');div.setAttribute('aria-label',caption)};
+ const editStack=new Map();
+ const getId=()=>state.lang+'-'+moment.value;
+ const getPage=()=>{
+   const id=getId();
+   if(!editStack.has(id))editStack.set(id,{align:'left',size:55,message:msg.value,sign:signature.value,back:[],ahead:[]});
+   return editStack.get(id)
+ };
+ const choice=['left','center','right'].map((align,i)=>{
+   const b=key('note-'+align,()=>adjust('align',align));
+   b.dataset.justify=align;b.innerHTML=logo('M4 5h16M'+(4+i*3)+' 10h10M4 15h16M'+(4+i*3)+' 20h10');
+   alignment.append(b);return b
+ });
+ const undoNote=key('note-undo',()=>travel(false)),redoNote=key('note-redo',()=>travel(true));
+ undoNote.innerHTML=logo('M8 5l-5 5 5 5M3 10h10a7 7 0 0 1 7 7v2');
+ redoNote.innerHTML=logo('M16 5l5 5-5 5M21 10H11a7 7 0 0 0-7 7v2');
+ queue.append(undoNote,redoNote);strip.append(alignment,size,queue);
+ const jump=el('div','proof-jump');
+ const editMsg=key('proof-message',()=>focusNote(msg)),editSig=key('proof-sign',()=>focusNote(signature));
+ const pen=logo('M4 20l4-.8 12-12-3.2-3.2-12 12L4 20ZM14 7l3 3');
+ for(const btn of [editMsg,editSig]){btn.innerHTML=pen+'<span></span>';jump.append(btn)}
+ holder.append(jump);
+ function focusNote(input){
+   showProof(false);toggleCrop(true);
+   input.focus({preventScroll:true});
+   input.setSelectionRange(input.value.length,input.value.length);
+   input.scrollIntoView({block:'center',inline:'nearest'})
+ }
+ function toggleCrop(visible){
+   crop.hidden=!visible;glimpse.setAttribute('aria-expanded',String(visible));
+   if(visible){showDetail();if(window.matchMedia('(max-width:740px)').matches)crop.scrollIntoView({block:'center',inline:'nearest'})}
+ }
+ function showDetail(){
+   if(!crop.hidden&&card.open){
+     sample.getContext('2d',{alpha:false}).drawImage(paperCanvas,90,1494,1420,460,0,0,1420,460);
+     crop.setAttribute('aria-label',L('留言与署名预览','Message and signature preview')+' · '+msg.value+' · '+signature.value)
+   }
+ }
+ crop.setAttribute('role','img');
+ function typeUI(){
+   const page=getPage();
+   noteStyle.align=page.align;noteStyle.size=page.size;
+   size.value=String(page.size);msg.style.textAlign=page.align;
+   choice.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.justify===page.align)));
+   undoNote.disabled=!page.back.length;redoNote.disabled=!page.ahead.length;
+   q('result').textContent=''
+ }
+ function syncEditor(){
+   const page=getPage();
+   page.message=msg.value;page.sign=signature.value;
+   typeUI();showDetail()
+ }
+ function adjust(field,value,merge=''){
+   const page=getPage(),previous=page[field];if(value===previous)return;
+   const tail=page.back.at(-1),now=performance.now();
+   if(merge&&tail?.merge===merge&&tail.field===field&&now-tail.when<650&&!page.ahead.length){
+     tail.value=value;tail.when=now
+   }else{
+     page.back.push({field,previous,value,when:now,merge});if(page.back.length>60)page.back.shift()
+   }
+   page.ahead.length=0;page[field]=value;
+   if(field==='sign')shareSignature(value);
+   typeUI();poster()
+ }
+ // The signature applies to every card. A previous entry must not overwrite a newer signature.
+ function shareSignature(value){
+   for(const page of editStack.values())if(page!==getPage()){
+     page.sign=value;
+     for(const s of ['back','ahead'])page[s]=page[s].filter(change=>change.field!=='sign')
+   }
+ }
+ let applying=false;
+ function travel(redo){
+   const page=getPage(),from=redo?page.ahead:page.back,to=redo?page.back:page.ahead;
+   if(!from.length)return;
+   const edit=from.pop();to.push(edit);edit.merge='';
+   const k=edit.field,v=redo?edit.value:edit.previous;
+   page[k]=v;
+   if(k==='message'||k==='sign'){
+      const input=k==='message'?msg:signature;
+      if(input===signature)shareSignature(v);
+      applying=true;
+      try{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))}finally{applying=false}
+   }
+   typeUI();poster()
+ }
+ for(const [input,field] of [[msg,'message'],[signature,'sign']]){
+   let composing=false;
+   input.addEventListener('compositionstart',()=>composing=true);
+   input.addEventListener('compositionend',()=>{composing=false;adjust(field,input.value)});
+   input.addEventListener('input',e=>{
+     if(applying||composing||e.isComposing)return;
+     const kind=['insertText','deleteContentBackward','deleteContentForward'].includes(e.inputType)?e.inputType:'';
+     adjust(field,input.value,kind)
+   });
+   input.addEventListener('beforeinput',e=>{
+     if(!applying&&!composing&&e.cancelable&&['historyUndo','historyRedo'].includes(e.inputType)){
+        e.preventDefault();travel(e.inputType==='historyRedo')
+     }
+   })
+ }
+ card.addEventListener('keydown',e=>{
+    if(proof||e.isComposing||e.defaultPrevented||e.altKey||!(e.ctrlKey||e.metaKey))return;
+    const k=e.key.toLowerCase();
+    if(k==='z'||k==='y'){e.preventDefault();e.stopPropagation();travel(k==='y'||e.shiftKey)}
+ },true);
+ function typesetLabels(){
+   const name=(el,text)=>{el.title=text;el.setAttribute('aria-label',text)};
+   name(size,L('留言字号','Message size'));
+   const sizes=L(['小号','标准','大号'],['Small','Normal','Large']);
+   Array.from(size.options,(o,i)=>{o.textContent=sizes[i]});
+   const names=L(['左对齐','居中','右对齐'],['Align left','Center','Align right']);
+   choice.forEach((b,i)=>name(b,names[i]));group(alignment,L('留言对齐方式','Alignment'));
+   name(undoNote,L('撤销','Undo'));name(redoNote,L('重做','Redo'));
+   group(queue,L('编辑历史','Edit history'));group(jump,L('返回编辑','Return to editing'));
+   glimpse.lastChild.textContent=L('局部预览','Text preview');
+   editMsg.lastChild.textContent=L('改留言','Edit note');editSig.lastChild.textContent=L('改署名','Edit signature')
+ }
+ editorSync=syncEditor;editorReset=()=>adjust('message',msg.value);
+ renderSample=(lines,px)=>{
+    status.textContent=msg.value.trim()?L(lines+' 行',''+lines+(lines===1?' line':' lines'))+(px<noteStyle.size?L(' · 已缩小',' · Auto-fit'):''):'';
+    showDetail()
+ };
+ queueMicrotask(()=>{const count=q('caption-count');if(count)count.before(status)});
+
  function describe(){
+   typesetLabels();
    mark.textContent=L('卡纸','Stock');swatches.forEach((b,i)=>b.textContent=pick(stocks[i].label));
    prev.setAttribute('aria-label',L('上一则手记','Previous entry'));next.setAttribute('aria-label',L('下一则手记','Next entry'));
    glass.innerHTML=(proof?closeGlass:openGlass)+L(proof?'返回制作':'放大预览',proof?'Edit':'Preview');
@@ -1679,7 +1889,7 @@ function mountPrinter(){
    }
  },true);
  card.addEventListener('cancel',e=>{if(proof)back(e)},true);
- card.addEventListener('close',()=>{if(!card.open)showProof(false)});
+ card.addEventListener('close',()=>{if(!card.open){showProof(false);toggleCrop(false)}});
  moment.addEventListener('change',describe);
  new MutationObserver(()=>{if(card.open)describe()}).observe(card,{attributes:true,attributeFilter:['open']});
  describe()
@@ -1719,17 +1929,20 @@ function drawCard(){
  write(day(e),222,1280,'700 39px '+sans,red);
  write(date(e)+'   '+nameplate(e),1485,1279,'40px Consolas,monospace',faded,'right');
  fit(pick(e.t),1452,L(106,99),L('800','600'),L(serif,'Georgia,serif'));
- let sz=55,rows,line=msg.value;
+ let sz=noteStyle.size,rows,line=msg.value;
  do{c.font='500 '+sz+'px '+sans;rows=wrapNote(c,line,1340);sz--}while(rows.length>3&&sz>=26);
- rows.forEach((s,k)=>write(s,117,1565+k*72,c.font,faded,'left',1360));
+ const pos=({left:117,center:800,right:1483})[noteStyle.align];
+ rows.forEach((s,k)=>write(s,pos,1565+k*72,c.font,faded,noteStyle.align,1360));
  rule(115,1786,1370,3,stock.line);
  write(L('睿软件家族','THE ONERAY FAMILY'),115,1870,'600 31px '+sans);
  write('2026.11.10  —  12.29',115,1926,'32px Consolas,monospace',faded);
  const sig=signature.value.trim();fit(sig,1912,110,'italic 400','Instrument, Georgia,'+serif,780,red,'right',1485);
+ renderSample(rows.length,sz+1);
 }
-function setMoment(){
+function setMoment(restoring=false){
  const i=+moment.value;
  msg.value=entered.get(state.lang+'-'+i)??pick(J[i].line);
+ if(restoring===true)editorReset();else editorSync();
  q('result').textContent='';chooseArt(format);
 }
 function postcard(){
@@ -1934,7 +2147,7 @@ visitLeaf();mountReaderBar();mountPrinter();
     const k=key(),value=msg.value,original=pick(J[+moment.value].line);
     if(value!==original){undo.set(k,value);entered.delete(k)}
     else if(undo.has(k)){entered.set(k,undo.get(k));undo.delete(k)}
-    setMoment();cardState()
+    setMoment(true);cardState()
  };
  msg.addEventListener('input',()=>{undo.delete(key());cardState()});
  moment.addEventListener('change',cardState);

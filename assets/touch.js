@@ -490,8 +490,139 @@
          t('拖动把手，或用上下方向键调位置。点击把手开合侧栏。','Drag the handle or use ↑ and ↓ to move it. Click to toggle the dock.'))
      }
    }
+   // The right column operates the same object as the inline demonstration.
+   const actions=make('div','direct-actions'),head=make('div','action-title'),tools=make('div','action-row'),feedback=make('div','action-feedback');
+   const panel=make('div','action-pack');
+   panel.append(actions,options);actions.append(head,tools,feedback);log.append(panel);
+   feedback.setAttribute('role','status');feedback.setAttribute('aria-atomic','true');
+   const command=(label,key,fn,hint)=>{
+     const b=button(label,'op-'+key,e=>{if(b.getAttribute('aria-disabled')!=='true')fn(e)});
+     if(hint)Maxr.setLabel(b,hint);
+     tools.append(b);return b
+   };
+   const write=(el,value)=>{if(el.textContent!==value)el.textContent=value};
+   const enable=(button,v)=>button.setAttribute('aria-disabled',String(!v));
+   const meta=(name,badge='')=>{
+     head.replaceChildren();
+     for(const text of [name,badge]){const span=make('span','');span.textContent=text;head.append(span)}
+   };
+   const brief=(txt)=>write($('p',readout),txt);
+   const focusAfter=(from,to)=>{if(document.activeElement===from)to?.focus({preventScroll:true})};
+   let updateActions;
+   if(id==='rayorder'){
+     const route=make('div','route-map');
+     const paths=[t('相机卡','Card'),t('照片库','Library')];
+     const slots=paths.map((s,i)=>{
+       const row=make('div','path-node'),loc=make('b',''),name=make('span',''),state=make('em','');
+       loc.textContent=i?'D:':'E:';name.textContent=s;row.append(loc,name,state);route.append(row);return [row,state]
+     });
+     actions.insertBefore(route,tools);
+     const cardRef=command(paths[0],'old',()=>sample.locate(false));
+     const found=command(paths[1],'locate',()=>{focusAfter(found,$('.advance',sample));sample.locate(true)});
+     updateActions=()=>{
+       const step=+sample.dataset.step;
+       meta(step===1?t('手动定位','Find manually'):t('移动记录','Move log'),t('城市.CR3','City.CR3'));
+       for(const [i,[row,status]] of slots.entries()){
+         const orig=(step?1:0)===i,linked=(step===2?1:0)===i;
+         row.dataset.link=orig&&linked?'same':orig?'here':linked?'lost':'none';
+         write(status,orig&&linked?t('已关联','Linked'):orig?t('原片','Original'):linked?t('失效','Missing'):'—')
+       }
+       if(step!==1)focusAfter(cardRef,$('.advance',sample));
+       tools.hidden=step!==1;
+       brief([t('先移走原片，观察目录指向。','Move the file and watch the catalog path.'),t('选中原片所在的文件夹，或按移动记录找回。','Pick the current folder or use the move log.'),t('原片和目录现在指向同一位置。','The file and the catalog now agree.')][step]);
+       write(feedback,sample.dataset.miss?t('旧位置已空。看看另一处。','Empty folder. Try the other one.'):'')
+     }
+   }else if(id==='raydisk'){
+     const block=make('div','file-owner'),pulse=make('i',''),file=make('span','');
+     block.append(pulse,file);actions.insertBefore(block,tools);
+     const again=command(t('重新检查','Scan again'),'rescan',()=>sample.inspect());
+     let showingPath=false;
+     const reveal=command(t('文件位置','Show path'),'path',()=>{showingPath=!showingPath;updateActions()});
+     reveal.setAttribute('aria-controls','sample-location');file.id='sample-location';
+     updateActions=()=>{
+       const step=+sample.dataset.step,backup=$('.drive:last-child',sample).matches('[aria-pressed=true]'),name=backup?'F:':'E:';
+       meta(t('占用文件','Open files'),name+'　SSD');
+       block.dataset.phase=String(step);
+       if(step!==1)showingPath=false;
+       mark(reveal,showingPath);
+       write(reveal,showingPath?t('占用程序','Show app'):t('文件位置','Show path'));
+       write(file,[t('等待检查','Not scanned'),(showingPath?'E:/DCIM/':'Lightroom · ')+t('城市.CR3','City.CR3'),t('没有占用','No open files'),t('磁盘已断开','Drive disconnected')][step]);
+       if(step!==1){focusAfter(again,$('.advance',sample));focusAfter(reveal,$('.advance',sample))}
+       tools.hidden=step!==1;
+       brief([t('切换磁盘可以分别查看两次检查的结果。','Each drive keeps its own scan result.'),t('关闭示例照片后，再模拟弹出。','Close the sample photo before ejecting.'),t('可以弹出这块示例盘。','This sample drive is ready to eject.'),t('点击重来可接回这块盘。','Reset to reconnect this drive.')][step]);
+       write(feedback,step===1&&sample.dataset.adjust?t('复查后仍有 1 项占用。','Checked again. One file is still open.'):'');
+     }
+   }else if(id==='raycore'){
+     const {db,dates}=window.MAXR_EDITIONS;
+     const pick=make('select','demo-product-filter');pick.setAttribute('aria-label',t('选择一款软件查看记录','Filter by product'));
+     pick.append(new Option(t('整个家族','All products'),''));
+     for(const a of db)pick.append(new Option(t(a.zh,a.name),a.id));
+     actions.insertBefore(pick,tools);
+     pick.onchange=()=>sample.filterBy(pick.value);
+     let curve=[],currentDay=0;
+     const nearest=sign=>{for(let i=currentDay+sign;i>=0&&i<curve.length;i+=sign)if(curve[i])return i;return -1};
+     const seek=sign=>{const next=nearest(sign);if(next>=0)sample.showDate(next)};
+     const back=command(t('上个记录日','Earlier'),'prior-day',()=>seek(-1),t('前一个有记录的日期','Previous day with entries'));
+     const after=command(t('下个记录日','Later'),'next-day',()=>seek(1),t('后一个有记录的日期','Next day with entries'));
+     const scale=$('.day-control',log);
+     const bars=$$('.demo-days i',log);
+     updateActions=()=>{
+       currentDay=+sample.dataset.date;pick.value=sample.dataset.filter||'';
+       const product=sample.series(),branch=pick.value&&product[0];
+       curve=dates.map((_,i)=>product.reduce((n,row)=>n+row.days[i],0));
+       const peak=Math.max(1,...curve);
+       bars.forEach((b,i)=>{b.style.height=curve[i]?Math.max(5,100*curve[i]/peak)+'%':'2px';b.classList.toggle('no-day',!curve[i])});
+       const sum=curve.reduce((n,k)=>n+k,0);
+       const daily=curve[currentDay];
+       const display=branch?t(branch.zh,branch.name):t('家族记录','Family log');
+       const status=daily?daily+t(' 次迭代',' iterations'):t('当天暂无记录','No entries');
+       const day=dates[currentDay];
+       note(display,day.slice(5).replace('-',' / ')+' · '+status,
+         (branch?t('所选分支','This product'):t('所有分支','All products'))+t('在这段时间内共有 ',' · ')+curve.filter(Boolean).length+t(' 天有记录。',' days with entries.'));
+       meta(t('按软件查看','By product'),sum+t(' 条',' entries'));
+       scale.setAttribute('aria-valuetext',display+' · '+day+' · '+status);
+       enable(back,nearest(-1)>=0);enable(after,nearest(1)>=0)
+     }
+   }else if(id==='rayguard'){
+     const keep=command('','keep',()=>sample.changePick()),go=command('','file',()=>sample.runBatch());
+     const ruleButtons=$$('.demo-pair button',log);
+     updateActions=()=>{
+       const {i,view,kept,name,total,applied}=sample.choice();
+       const skip=!!view||kept;
+       const where=(sample.dataset.byDate==='true'?'2026/12/':'')+name.split('.').pop().toUpperCase()+'/';
+       const rule=sample.dataset.byDate==='true';
+       if(skip)note(t('保留原位','Keep here'),t('桌面/','Desktop/')+name,view?$('small',$$('.docket button',sample)[i]).textContent+t('，自动跳过。','. Automatically skipped.'):t('你选择让这个文件留在桌面。','You chose to leave this file on the desktop.'));
+       else note(applied?t('已归档到','Filed under'):t('归档后的位置','Proposed location'),where+name,applied?t('演示结束，可撤销本次归档。','Undo to revise this batch.'):t('切换规则即可对比路径。','Change the filing rule to compare paths.'));
+       meta(applied?t('模拟完成','Simulation complete'):t('本次归档','This batch'),total+' / 5');
+       write(keep,kept?t('加入归档','Include'):t('留在原处','Keep here'));mark(keep,kept&&!view);
+       write(go,applied?t('撤销归档','Undo'):t('模拟归档','File batch'));
+       enable(keep,!applied&&!view);enable(go,applied||total>0&&!view);
+       ruleButtons.forEach(b=>b.disabled=applied);
+       write(feedback,(applied?t('已归档 ','Filed '):t('将移动 ','To move '))+total+t(' 项，保留 ',' · staying ')+(5-total)+t(' 项。','.'));
+     }
+   }else{
+     const bar=$('.little-dock',sample);
+     const up=command(t('上移','Move up'),'up',()=>sample.shiftPin(-1));
+     const down=command(t('下移','Move down'),'down',()=>sample.shiftPin(1));
+     const centre=button(t('居中','Center'),'op-center',()=>sample.height(.5));
+     $('.handle-adjust',log).after(centre);
+     updateActions=()=>{
+       const all=$$('button',bar),at=all.findIndex(item=>item.matches('[aria-pressed=true]'));
+       const pos=at<0?0:at,open=$('.little-desktop',sample).classList.contains('is-open');
+       const name=all[pos].getAttribute('aria-label');
+       meta(t('入口排序','Shortcut order'),(pos+1)+' / '+all.length);
+       if(open)note(t('当前入口','Selected shortcut'),name,t('选择图标，再上下移动它。','Select an icon and move it up or down.'));
+       enable(up,open&&pos>0);enable(down,open&&pos<all.length-1);
+       enable(centre,+sample.dataset.height!==50);
+       centre.onclick=()=>{if(+sample.dataset.height!==50)sample.height(.5)};
+       $('.handle-height',log).setAttribute('aria-valuetext',sample.dataset.height+'%')
+     }
+   }
+   const basicSync=sync;
+   sync=()=>{basicSync();updateActions();feedback.hidden=!feedback.textContent};
+
    const observe=new MutationObserver(sync);
-   observe.observe(sample,{attributes:true,subtree:true,attributeFilter:['aria-pressed','aria-expanded','class','data-step','data-date','data-tab','data-preview','data-by-date','data-height','data-active']});
+   observe.observe(sample,{attributes:true,subtree:true,attributeFilter:['aria-pressed','aria-expanded','class','data-step','data-date','data-tab','data-preview','data-by-date','data-height','data-active','data-adjust','data-filter','data-applied','data-hold']});
    sync()
  }
  function configureSample(el,id){

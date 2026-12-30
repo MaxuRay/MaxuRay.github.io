@@ -83,11 +83,41 @@
       a.onpointerenter=e=>{if(e.pointerType!=='touch')show()};
       a.onfocus=show;a.onblur=()=>mark('');a.onpointerleave=()=>mark('');
    });
-   $$('.glyph',zone).slice(0,5).forEach((g,i)=>{
-      const key=tiles[i],link=links.find(a=>a.hash==='#'+key);
-      g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')mark(key)});
+   const icons=$$('.glyph',zone).slice(0,5);
+   icons.forEach((g,i)=>{
+      g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')mark(tiles[i])});
       g.addEventListener('pointerleave',()=>mark(''));
-      g.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();mark('');link.focus({preventScroll:true});go(key)});
+   });
+   const cover=$('.door',zone);
+   let contact;
+   if(icons.length){
+      cover.addEventListener('pointerdown',e=>{
+        contact=e.isPrimary&&e.pointerType!=='mouse'&&e.button===0?{x:e.clientX,y:e.clientY,at:e.timeStamp}:null;
+      },{passive:true});
+      cover.addEventListener('pointercancel',()=>{contact=null},{passive:true});
+   }
+   if(icons.length)cover.addEventListener('click',e=>{
+      const tap=contact;contact=null;
+      if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+      let i=icons.indexOf(e.target.closest('.glyph'));
+      // After closing a dialog a moving 3D layer may still target the cover.
+      // Preserve keyboard navigation and the spaces between the five icons.
+      if(i<0&&e.detail>0&&!e.target.closest('.glyph')){
+         // A synthesized click can be snapped toward the larger parent link.
+         const near=tap&&e.timeStamp-tap.at<1200&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<24;
+         const x=near?tap.x:e.clientX,y=near?tap.y:e.clientY,area=$('.ray-art',zone).getBoundingClientRect();
+         if(x<area.left||x>area.right||y<area.top||y>area.bottom)return;
+         const hit=document.elementFromPoint(x,y)?.closest('.glyph');
+         if(hit)i=icons.indexOf(hit);
+         else i=icons.findIndex(g=>{
+           const r=g.getBoundingClientRect();
+           return r.width>0&&r.height>0&&Math.hypot((x-r.left)/r.width-.5,(y-r.top)/r.height-.5)<.37;
+         })
+      }
+      if(i<0)return;
+      const key=tiles[i],link=links.find(a=>a.hash==='#'+key);
+      if(!link)return;
+      e.preventDefault();e.stopPropagation();mark('');link.focus({preventScroll:true});go(key)
    });
    document.addEventListener('maxr:language',()=>mark(''));
    document.addEventListener('maxr:view',()=>mark(''))

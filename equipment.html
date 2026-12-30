@@ -3137,7 +3137,7 @@ function launch(k){window.GearLab.open(k)}
 </script><style>
 :root{--top:74px;--tail:79px;--inset:max(5vw,(100vw - 1690px)/2)}
 body.showcase,body.portfolio{overflow:hidden}
-body.showcase,body.portfolio,body:has(#folio[open]) #folio{background:#fffefa}
+body.showcase,body.portfolio,body:has(#folio[open]) #folio{background:var(--bg)}
 body.showcase header,body.portfolio header{border:0}
 header{height:var(--top);width:auto;margin:0 var(--inset)}
 header nav{gap:clamp(18px,3vw,48px);font-size:14px}
@@ -4395,7 +4395,7 @@ svg .pickPart.touchScreen.inHand:not(:focus-visible){stroke:none;fill:transparen
  #roll .spread:has(.monitorCrop) h2{font-size:clamp(31px,9.7vw,49px);margin:7px 0 4px}
 }
 /* Keep the archive's ink and the restrained colour of its index. */
-body.showcase{--red:#97432f}
+body.showcase{--red:var(--focus-stop)}
 #lookbook .twigs button[aria-current=true]::after{background-color:#97432f}
 #lookbook #chronology .branch:has([aria-current=true]) time,#lookbook #filters button[aria-pressed=true] sup{color:#97432f}
 /* Let the browser pan tall pages. The catalogue claims a horizontal turn
@@ -13077,7 +13077,7 @@ function wirePhone(b){
  }
  const side=ios?103:pro?87:92,y=ios?222:pro?232:234,steps=[[.6,1,2],[.5,1],[.6,1,2,3],[.6,1,2,4,6.2,10]][k];
  if(d.z===0)d.z=[.6,1,1,4][k];d.pulse=0;
- const act={key:'mobileZoom',label:'手机变焦',value:()=>d.z+'×',min:0,max:steps.length-1,get:()=>steps.indexOf(d.z),px:27,
+ const act={key:'mobileZoom',stops:steps,label:'手机变焦',value:()=>d.z+'×',min:0,max:steps.length-1,get:()=>steps.indexOf(d.z),px:27,
    set(i){d.z=steps[limit(Math.round(i),0,steps.length-1)];d.replay=false;d.focus=null},
    tap(){this.set(wrap(this.get()+1,steps.length))}
  };
@@ -13399,7 +13399,7 @@ function installPractice(){
  const labels={
    focalValue:t('焦距','Focal length'),fValue:t('光圈','Aperture'),focusValue:t('对焦距离','Focus distance'),
    mode:t('拍摄模式','Mode'),speed:t('快门速度','Shutter'),iso:t('感光度','ISO'),
-   mobileZoom:t('手机变焦','Phone zoom'),gimbal:t('云台方向','Gimbal'),actionIris:t('光圈','Aperture'),
+   mobileZoom:t('手机变焦','Phone zoom'),gimbal:t('云台水平','Pan'),pitch:t('云台俯仰','Tilt'),actionIris:t('光圈','Aperture'),
    powerDial:t('闪光输出','Flash level'),flashZoom:t('灯头变焦','Flash zoom'),
    resistance:t('变焦阻尼','Zoom tension'),collar:t('脚架环','Tripod collar')
  };
@@ -13411,6 +13411,7 @@ function installPractice(){
    speed:t('分母越大，曝光时间越短。','A larger denominator means a shorter exposure.'),
    iso:t('留意快门和光圈是否跟着变化。','Watch how shutter speed and aperture respond.'),
    mobileZoom:t('比较不同倍率，再按快门回看。','Compare zoom settings, take a shot and review it.'),
+   pitch:t('上下调节镜头方向，点图上的云台可回中。','Tilt up or down. Tap the gimbal to reset.'),
    gimbal:t('左右转动云台，点图上的云台可回中。','Pan the gimbal. Tap it on the drawing to re-center.'),
    actionIris:t('调节光圈，留意镜头里的叶片。','Watch the blades as you change the aperture.'),
    powerDial:t('切换闪光模式，可以分别调输出和补偿。','Change flash mode to switch between output and compensation.'),
@@ -13419,6 +13420,102 @@ function installPractice(){
    collar:t('转动脚架环，观察支座的方向。','Rotate the tripod collar and watch the mount.')
  };
  let frame=0,last=null,sig='',activeKey='',map=[],baseline=new Map(),first=true;
+ // Stops come from the actual gear action. A drag makes a single history entry.
+ const bank=document.createElement('div'),undo=document.createElement('button');
+ bank.className='practice-bank';bank.setAttribute('role','group');find('.practice-fader').after(bank);
+ undo.type='button';undo.className='practice-undo';undo.title=t('撤销上次调节','Undo last adjustment');
+ undo.setAttribute('aria-label',undo.title);
+ undo.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 5 5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg>';
+ restore.before(undo);
+ reading.setAttribute('role','status');reading.setAttribute('aria-atomic','true');
+ let stopsId='',scrub=null;
+ const stepsBack=new Map();
+ function stops(b,item){
+   const {a,min,max,k}=item;
+   const indices=(list,sel)=>sel.map(i=>[i,String(list[i])]);
+   const lens=(values,format)=>[...new Set(values)].filter(v=>v>=min&&v<=max).map(v=>[v,format(v)]);
+   switch(k){
+    case 'mode':return indices(modes,[0,1,2,3]);
+    case 'speed':return [0,6,9,max].map(i=>[i,i===0?'1 s':'1/'+shutterList[i]]);
+    case 'iso':return indices(isoList,[0,2,4,max]);
+    case 'focalValue':{
+      if(b.lens===1&&min===parkStop)return [[min,t('收纳','Park')],[16,'16'],[20,'20'],[24,'24'],[28,'28']];
+      const candidates=[18,24,35,50,70,85,100,135,200,300,400];
+      const common=candidates.filter(x=>x>min&&x<max);
+      if(common.length>3)common.splice(1,common.length-2,common[Math.floor(common.length/2)]);
+      return lens([min,...common,max],String)
+    }
+    case 'fValue':return lens([min,7,11,15,max],v=>'F'+FSTOPS[v]);
+    case 'actionIris':return [[0,'F2'],[3,'F2.8'],[6,'F4']];
+    case 'mobileZoom':return a.stops.map((z,i)=>[i,z+'×']);
+    case 'focusValue':return [[0,t('最近','Near')],[.5,t('中段','Mid')],[1,'∞']];
+    case 'collar':case 'gimbal':case 'pitch':{
+      const n=k==='collar'?90:k==='pitch'?30:45;
+      return [-n,0,n].map(v=>[v,(v>0?'+':'')+v+'°'])
+    }
+    case 'resistance':return [[0,'0%'],[.5,'50%'],[1,'100%']];
+    case 'powerDial':return instrument(b.k).mode?[[0,'1/128'],[3,'1/16'],[5,'1/4'],[7,'1/1']]:[[-9,'−3'],[-3,'−1'],[0,'0'],[3,'+1'],[9,'+3']];
+    case 'flashZoom':return [[0,t('自动','Auto')],[1,'28'],[3,'50'],[6,'105']];
+    default:return [[min,String(min)],[max,String(max)]]
+   }
+ }
+ function syncStops(b,item,key,value,blocked,start,scale){
+   const {k,min,max}=item,stamp=[key,min,max].join('|');
+   if(stamp!==stopsId){
+     stopsId=stamp;
+     bank.setAttribute('aria-label',labels[k]+t('常用值',' presets'));
+     bank.replaceChildren(...stops(b,item).map(([v,name])=>{
+       const mark=document.createElement('button');mark.type='button';mark.textContent=name;
+       mark.dataset.stop=v;
+       const units=['focalValue','flashZoom'].includes(k)&&v!==parkStop&&v?' mm':'';
+       mark.setAttribute('aria-label',labels[k]+' '+name+units);
+       mark.onclick=()=>{if(stopsId===stamp)direct(0,v)};
+       return mark
+     }))
+   }
+   for(const btn of bank.children){
+     btn.disabled=blocked;
+     btn.setAttribute('aria-pressed',String(Math.abs(+btn.dataset.stop-value)<.00001))
+   }
+   const prev=stepsBack.get(key)?.at(-1);
+   undo.disabled=blocked||prev==null||prev<min||prev>max;
+   const pos=100*(scale(start.n)-scale(min))/(max-scale(min));
+   slider.style.setProperty('--origin',pos>=0&&pos<=100?pos+'%':'-15px');
+   restore.title=restore.getAttribute('aria-label');
+ }
+ function recall(b,item,to){
+   const key=identifier(b),v=item.a.get(),id=scrub?.key===key?scrub:null;
+   if(id?.saved||Number.isFinite(to)&&Math.abs(v-to)<.00001)return;
+   const h=stepsBack.get(key)||[];
+   if(!h.length||Math.abs(h.at(-1)-v)>.00001){h.push(v);if(h.length>24)h.shift()}
+   stepsBack.set(key,h);if(id)id.saved=true
+ }
+ slider.addEventListener('pointerdown',()=>{if(detail&&current())scrub={key:identifier(detail),saved:false}});
+ for(const ev of ['pointerup','pointercancel','blur','change'])slider.addEventListener(ev,()=>scrub=null);
+ undo.onclick=()=>{
+   if(last!==detail||!current()||undo.disabled)return;
+   const stack=stepsBack.get(identifier(detail));if(stack?.length)direct(0,stack.pop(),true);
+ };
+ // Highlight the meter being adjusted without intercepting its own gestures.
+ function highlight(k){
+   const cls=({speed:'timeValue',mode:'modeValue',iso:'isoValue'})[k]||k;
+   for(const el of document.querySelectorAll('#detailTools .meterLine button')){
+     el.classList.toggle('dial-selected',!!cls&&el.classList.contains(cls))
+   }
+ }
+ function unavailable(b,k){
+   if(b.photo){
+     const cam=b.camera,l=b.optics;
+     if((['iso','mode','speed'].includes(k)||k==='fValue'&&(b.isBody||['kit','top','back'].includes(b.view)))&&(!cam.power||cam.lock))
+       return !cam.power?t('相机已关机，先打开电源。','Turn the camera on first.'):t('拨盘已锁定，请先解锁。','Unlock the dial first.');
+     if(k==='collar'&&l.clamp)return t('先点一下镜头上的脚架环，松开锁扣。','Tap the tripod collar on the lens to unlock it.');
+     if(k==='focalValue'&&l.lock)return t('变焦已锁定，请先松开锁。','Release the zoom lock first.');
+     if(isStowed(l)&&['fValue','focusValue'].includes(k))return t('镜头已收纳，请先把焦距调到 16 mm。','Extend the lens to 16 mm first.')
+   }
+   if(['powerDial','flashZoom'].includes(k)&&!instrument(b.k).power)return t('先打开闪光灯电源。','Turn the flash on first.');
+   return ''
+ }
+
  function choices(b){
    const seen=new Map();
    for(const [node,a]of b.actions){
@@ -13427,7 +13524,13 @@ function installPractice(){
      if(!labels[k]||seen.has(k))continue;
      const min=setting(a.min)??0,max=setting(a.max)??1;
      if(!Number.isFinite(min)||!Number.isFinite(max)||!(max>min))continue;
-     seen.set(k,{k,a,min,max})
+     seen.set(k,{k,a,min,max});
+     if(k==='gimbal'){
+        const d=instrument(b.k);
+        seen.set('pitch',{k:'pitch',min:-48,max:46,a:{
+          get:()=>d.pitch,set:v=>{d.pitch=limit(v,-48,46)},stepBy:4,value:()=>Math.round(d.pitch)+'°'
+        }})
+     }
    }
    return Object.keys(labels).map(k=>seen.get(k)).filter(Boolean)
  }
@@ -13447,7 +13550,7 @@ function installPractice(){
    if(!folio.open||pane.hidden||!detail?.current)return;
    const b=detail;
    if(last!==b){
-     last=b;baseline.clear();activeKey='';sig='pending';first=true
+     last=b;baseline.clear();stepsBack.clear();scrub=null;activeKey='';sig='pending';first=true
    }
    map=choices(b);
    if(first&&!b.locked&&(!map.length||b.photo&&b.isBody&&b.view==='main'&&!b.camera.attached)&&b.view!==preset(b)){
@@ -13460,9 +13563,10 @@ function installPractice(){
      pick.replaceChildren(...map.map(({k})=>new Option(labels[k],k)))
    }
    let item=current();
-   const blank=!item;pane.classList.toggle('no-control',blank);
+   const blank=!item;pane.classList.toggle('no-control',blank);highlight(activeKey);
    pick.disabled=blank;pick.value=activeKey;
-   const disabled=!!(b.locked||b.pointer||b.grip||b.sequence);
+   const reason=unavailable(b,activeKey);
+   const disabled=!!(reason||b.locked||b.pointer||b.grip||b.sequence);
    const camera=b.photo&&b.camera;
    const count=camera?camera.count:isPhone(b.k)?instrument(b.k).count:null;
    setText(result,count!=null?t('试拍 ','Shots ')+String(count).padStart(2,'0'):t('网页模拟','Web simulation'));
@@ -13487,13 +13591,11 @@ function installPractice(){
    more.setAttribute('aria-label',t('增加','Increase ')+labels[k]);less.setAttribute('aria-label',t('减小','Decrease ')+labels[k]);
    restore.setAttribute('aria-label',t('还原','Restore ')+labels[k]+t('到 ',' to ')+start.text);
    setText(restore,t('还原','Restore'));
-   setText(reading,shown);
+   setText(reading,k==='gimbal'?Math.round(value)+'°':shown);
    setText(before,t('初始 ','Start ')+start.text);
-   const blocked=camera&&(!camera.power||camera.lock)&&(b.isBody||!['main','glass','rear'].includes(b.view));
-   const help=blocked?(!camera.power?t('相机已关机，先打开电源。','Turn the camera on first.'):t('拨盘已锁定，请先解锁。','Unlock the dial first.')):
-     b.photo&&isStowed(b.optics)?t('镜头已收纳，先把焦距转到 16 mm。','Lens retracted. Extend to 16 mm first.'):
-     k==='focalValue'&&b.optics.lock?t('变焦已锁定，请先松开锁。','Release the zoom lock first.'):tips[k];
+   const help=reason||(b.photo&&isStowed(b.optics)&&k==='focalValue'?t('镜头已收纳。点 16 展开，点「收纳」收回。','Tap 16 to extend the lens, Park to retract.'):tips[k]);
    setText(hint,help);
+   syncStops(b,item,key,value,disabled,start,scale);
    slider.disabled=disabled;less.disabled=disabled||scale(value)<=scale(min);more.disabled=disabled||value>=max;
    restore.disabled=disabled||Math.abs(start.n-value)<.00001||start.n<min||start.n>max;
    first=false
@@ -13501,11 +13603,12 @@ function installPractice(){
  function queue(){
    if(pane.hidden||!folio.open||frame)return;frame=requestAnimationFrame(update)
  }
- function direct(step,dest){
+ function direct(step,dest,undoing=false){
    const b=detail;
    if(pane.hidden||!folio.open||!b?.current||b.pointer||b.locked||b.grip||b.sequence)return;
    if(!current()){chooseView(b);queue();return}
-   if(last!==b)return;
+   if(last!==b||unavailable(b,activeKey))return;
+   if(!undoing)recall(b,current(),dest);
    b.settle();b.tell('');stopRings(b);b.wheelState=null;
    const {k,a,min,max}=current();
    if(step)b.command(a,step);
@@ -13537,7 +13640,7 @@ function installPractice(){
      update();queue();
      if(focus)(pick.disabled?restore:pick).focus({preventScroll:true})
    }else{
-     baseline.clear();last=null;map=[];
+     baseline.clear();stepsBack.clear();scrub=null;last=null;map=[];highlight('');
      if(frame)cancelAnimationFrame(frame);frame=0;
      if(focus&&folio.open)button.focus({preventScroll:true})
    }
@@ -13567,8 +13670,8 @@ refreshPractice=installPractice();
 @media(max-width:560px){header nav{gap:10px;font-size:12px}header{padding-inline:12px}header .word{font-size:20px}}
 html[data-theme=dark]{--bg:#090806;--fg:#f1efeb;--soft:#b4b3ae;--line:#454746;--red:#ff9080;color-scheme:dark}
 html[data-theme=dark] body,html[data-theme=dark] header{background:var(--bg);color:var(--fg)}
-html[data-theme=dark] :is(#lookbook,#studio,#folio){--bg:#faf9f5;--fg:#202525;--soft:#515550;--line:#d8d8d0;--red:#b4442c;background:var(--bg);color:var(--fg);filter:invert(1) hue-rotate(180deg)}
-html[data-theme=dark] :is(#lookbook,#studio,#folio) img{filter:hue-rotate(180deg) invert(1)}
+
+
 html[data-theme=dark] #prints #picControls{color:var(--fg)}
 </style><style>
 #skipCurrent{position:fixed;top:6px;left:8px;z-index:9999;padding:10px 16px;background:var(--bg);color:var(--fg);transform:translateY(-180%)}
@@ -13669,8 +13772,8 @@ html[lang=en] .openStudy {white-space:nowrap}
 html[lang=en] .benchTools button {font-family:Arial,sans-serif}
 @media(max-width:600px){html[lang=en] .benchTools button{font-size:11px;padding-inline:5px}html[lang=en] .lookAngles{gap:8px}html[lang=en] header nav{font-size:clamp(10px,3vw,12px)}}
 @media(max-height:450px) and (orientation:landscape){html[lang=en] .benchTools button{font-size:11px;padding-inline:5px}}
-html[data-theme=dark] #lookbook .cameraLCD,html[data-theme=dark] #folio .cameraLCD{filter:invert(1) hue-rotate(180deg)}
-html[data-theme=dark] :is(#lookbook,#folio) .cameraLCD .cameraLCD{filter:none}
+
+
 
 
 @media(min-width:550px) and (max-height:510px) {
@@ -13719,7 +13822,7 @@ html[data-in-album] #kit-back{display:inline-flex;align-items:center;min-height:
 html[data-in-album] #studio{height:calc(100dvh - 48px)}
 html[data-in-album] body:not(.showcase) #kit-back{position:fixed;z-index:9;bottom:0;left:0;background:var(--bg);color:var(--fg);padding:0 14px}
 html[data-in-album][data-theme=dark],html[data-in-album][data-theme=dark] body{--bg:#101114;background:var(--bg);color-scheme:dark}
-html[data-in-album][data-theme=dark] #lookbook{--bg:#efeeeb;background:var(--bg)}
+
 @media(prefers-reduced-motion:reduce){html[data-in-album] *{scroll-behavior:auto}}
 
 /* In the larger view the site wordmark is the same size and position as on the parent page. */
@@ -13934,7 +14037,7 @@ if(document.documentElement.hasAttribute('data-in-album')){
 #folio .fbar #detailTools{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:5px 20px;width:100%;min-width:0}
 #folio .fbar #detailTools :is(.meterLine,.lookAngles,.monitorKeys){min-width:0;max-width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 4px;justify-content:flex-start;padding:0}
 #folio .fbar #detailTools :is(.meterLine,.lookAngles,.monitorKeys):is([hidden],:empty){display:none}
-#folio .fbar #detailTools :is(.meterLine,.lookAngles,.monitorKeys) button{padding:5px var(--pad);width:auto;min-height:38px;font-size:13px;line-height:1.3;min-width:37px!important;color:#494c4d;border-radius:7px;transition:background .16s,color .16s;letter-spacing:0}
+#folio .fbar #detailTools :is(.meterLine,.lookAngles,.monitorKeys) button{padding:5px var(--pad);width:auto;min-height:38px;font-size:13px;line-height:1.3;min-width:37px!important;color:var(--sub);border-radius:7px;transition:background .16s,color .16s;letter-spacing:0}
 #folio .fbar #detailTools .lookAngles button{font-family:var(--ui);font-weight:570}
 #folio .fbar #detailTools .lookAngles button:is([aria-pressed=true],:hover),#folio .fbar #detailTools .meterLine button:hover,#folio .fbar #detailTools .monitorKeys button:hover{background:var(--tone);color:var(--fg)}
 #folio .fbar #detailTools .lookAngles .angleLink[aria-pressed=true]:after{height:2px;background:var(--accent);border-radius:2px;inset:auto var(--pad) 0}
@@ -14072,6 +14175,138 @@ if(document.documentElement.hasAttribute('data-in-album')){
  #folio .fbar #detailTools .monitorKeys:not([hidden]):not(:empty){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  #folio .fbar #detailTools .monitorKeys button{width:100%;padding-inline:4px;white-space:normal;text-wrap:balance}
 }
+
+
+/* Change the interface, never the hue of the illustrations or the LCD. */
+html:root,html:root[data-in-album]{
+ --bg:#fff;--fg:#161719;--soft:#5c5f65;--line:#dadce0;--red:#b52920;
+ --desk:#faf9f6;--surface:#f4f5f7;--muted:#565a61;--focus-stop:#af251c;--active-stop:#fde9e5;
+ --steel:#8c9095;--glass:#fff;--plate-line:#eeefef
+}
+html:root[data-theme=dark],html:root[data-in-album][data-theme=dark] body{
+ color-scheme:dark;--bg:#101114;--fg:#f6f6f6;--soft:#bec2c9;--line:#3e4047;--red:#ff8277;
+ --desk:#d4d5d4;--surface:#232429;--muted:#bfc1c8;--focus-stop:#ff887d;--active-stop:#482523;
+ --steel:#777a83;--glass:#191a1f;--plate-line:#373940
+}
+html #lookbook,html #studio,html #folio{
+ --index-ink:var(--fg);--index-dim:var(--muted);--index-line:var(--line);--index-mark:var(--red);--index-fill:var(--surface);
+ --accent:var(--focus-stop);--sub:var(--muted);--tone:var(--surface);
+ color:var(--fg);background-color:var(--bg)
+}
+html #folio{--bg:var(--glass);background:var(--bg)}
+html #lookbook #timeline,html #lookbook #kit-search,html #lookbook #kit-results{background-color:var(--bg);color:var(--fg)}
+html #lookbook #timeline:after{background:var(--line)}
+html #lookbook #chronology .branch:has([aria-current=true]) time,html #lookbook #filters button[aria-pressed=true] sup{color:var(--red)}
+html #lookbook .twigs button[aria-current=true]::after{background-color:var(--red)}
+html #roll .artwork .mainArt,html #folio #exhibit{
+ background:var(--desk);border-radius:14px;color:#222425;isolation:isolate;
+ --red:#ac2a1c;--soft:#505459;--fg:#202326;--bg:#fffefa;--accent:#b02a1f;--sub:#4c5055;--line:#acafb0;color-scheme:light
+}
+html #folio #exhibit:not(.underLoupe),html #roll .artwork .mainArt:not(.underLoupe){
+ background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--desk) 65%,white),var(--desk) 90%)
+}
+html #lookbook #roll .handNote,html #folio #exhibit .handNote{color:#26292e;border-radius:6px;background:#fffffff0}
+html #roll .benchTools :is(.angleLink,.meterLine button,.monitorKey),html #roll .benchTools .monitorKeys button{color:var(--muted)}
+html #roll .benchTools :is([aria-pressed=true],:hover,.inHand),html #roll .meterLine .turnable.inHand{color:var(--red)}
+html #roll .benchTools .angleLink[aria-pressed=true]:after{background:var(--red)}
+html #folio .fbar #detailTools .meterLine button.turnable:is(:hover,:focus-visible),html #folio #bench-points button:hover{background:var(--active-stop);color:var(--accent)}
+html #folio.practising .fbar #detailTools .meterLine button.dial-selected{box-shadow:inset 0 0 0 1px var(--accent);background:var(--active-stop);color:var(--accent)}
+html :is(#roll,#folio) .driveFly:popover-open{background:var(--glass);color:var(--fg);border-color:var(--line)}
+html :is(#roll,#folio) .driveFly:popover-open button{color:var(--fg);background:transparent}
+html :is(#roll,#folio) .driveFly:popover-open button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--active-stop);color:var(--red)}
+html :is(#roll,#folio) .driveFly .driveNote{color:var(--muted)}
+/* A small index of preferred stops. The marker on the scale is the starting value. */
+#practice-panel{grid-template-columns:minmax(194px,.8fr) minmax(255px,1.6fr) auto;gap:5px clamp(14px,1.6vw,26px);padding-block:11px}
+#practice-panel .practice-fader input{
+ background:linear-gradient(var(--fg),var(--fg)) var(--origin,50%) center/2px 18px no-repeat,
+ linear-gradient(90deg,var(--accent) var(--amount,50%),var(--line) var(--amount,50%)) center/100% 3px no-repeat,
+ repeating-linear-gradient(90deg,var(--steel) 0 1px,transparent 1px 5%) center/100% 10px no-repeat
+}
+#practice-panel .practice-bank{grid-row:2;grid-column:2;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+#practice-panel .practice-bank button{
+ display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;max-width:84px;min-height:34px;
+ font:600 13px/1.25 var(--ui);font-variant-numeric:tabular-nums;padding:4px 6px;color:var(--sub);border:1px solid transparent;
+ border-radius:8px;background:var(--tone);white-space:nowrap
+}
+#practice-panel .practice-bank button:hover:not(:disabled){color:var(--accent);border-color:var(--accent)}
+#practice-panel .practice-bank button[aria-pressed=true]{color:var(--accent);background:var(--active-stop);border-color:currentColor}
+#practice-panel.no-control :is(.practice-bank,.practice-undo){display:none}
+#practice-panel .practice-baseline{gap:7px;grid-column:3}
+#practice-panel .practice-undo{min-height:37px;min-width:37px;padding:0;display:grid;place-items:center}
+#practice-panel .practice-undo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#practice-panel:not(.no-control) .practice-footer{display:contents}
+#practice-panel:not(.no-control) .practice-hint{grid-row:2;grid-column:1;font-size:12px;text-wrap:pretty}
+#practice-panel:not(.no-control) .practice-result{grid-row:2;grid-column:3;text-align:right}
+#practice-panel.no-control .practice-baseline{grid-column:2}
+#practice-panel .practice-choices{gap:7px}
+@media(max-width:1024px){
+ #practice-panel .practice-choices{gap:5px}
+ #practice-panel .practice-reading{white-space:normal;text-wrap:balance;font-size:15px}
+ #practice-panel .practice-bank button{font-size:12px}
+ #practice-panel .practice-baseline span{font-size:12px}
+}
+@media(max-width:880px),(max-height:510px) and (orientation:landscape){
+ #practice-panel{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding-block:7px}
+ #practice-panel .practice-baseline{grid-row:1;grid-column:2;gap:5px}
+ #practice-panel .practice-bank{grid-row:3;grid-column:1/-1}
+ #practice-panel .practice-bank button{max-width:100px;min-height:36px}
+ #practice-panel:not(.no-control) .practice-footer{display:flex;grid-column:1/-1;grid-row:4;align-items:baseline}
+ #practice-panel .practice-undo{min-height:35px;min-width:35px}
+}
+@media(max-width:410px),(max-height:510px) and (orientation:landscape){
+ #practice-panel .practice-bank{gap:3px}
+ #practice-panel .practice-bank button{padding-inline:3px;font-size:12px}
+ #practice-panel .practice-choices{gap:5px}
+ #practice-panel select{max-width:54%;padding-inline:3px;font-size:12px}
+ #practice-panel .practice-reading{font-size:14px}
+}
+@media(max-width:350px),(max-height:510px) and (orientation:landscape){
+ #practice-panel .practice-baseline .practice-restore{font-size:12px;padding-inline:5px;min-width:0}
+ #practice-panel .practice-bank button{font-size:11px;padding-inline:2px}
+ #practice-panel .practice-choices{gap:3px}
+ #practice-panel .practice-reading{font-size:13px}
+ #practice-panel select{font-size:12px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #practice-panel{align-content:safe center;padding-block:3px}
+ #practice-panel .practice-bank button{min-height:32px}
+}
+@media(max-height:370px) and (orientation:landscape){#practice-panel:not(.no-control) .practice-footer{display:none}}
+
+html #lookbook #filters button,html #lookbook #chronology .year-toggle,html #lookbook #filters button[aria-pressed=false]:not(:hover),
+html #lookbook #roll :is(.overline,.spec,.period span,.pairing>span,.goPiece,.bareNote,.gearTip,.benchTools .openStudy),html #lookbook .pieceNo{color:var(--muted)}
+html #lookbook #roll :is(.overline b,.period,.period div,.period strong),html #lookbook #filters button:is([aria-pressed=true],:hover),
+html #lookbook #chronology .expanded .year-toggle,html #lookbook #chronology .year-toggle:hover,html #lookbook #chronology .twigs button.entry,
+html #folio #annotation :is(#fieldNote,#opinion),html #lookbook #roll .lead-note{color:var(--fg)}
+html #lookbook #chronology .twigs button.entry:is([aria-current=true],:hover),
+html #lookbook #roll .benchTools .openStudy:is(:hover,:focus-visible),html #lookbook #roll .benchTools .angleLink:is([aria-pressed=true],:hover),
+html #lookbook #roll .benchTools .angleLink.fitLink{color:var(--red)}
+html #lookbook #chronology section+section,html #lookbook,html #folio #annotation,html #folio .fhead,html #folio .fbar,html #folio .fbar .monitorKeys,html #lookbook #roll .monitorKeys{border-color:var(--line)}
+html #lookbook #filters button:after{background:var(--fg)}
+html #lookbook #chronology .twigs:before{background:var(--line)}
+html #lookbook #chronology .twigs button.entry:before{box-shadow:0 0 0 4px var(--bg);background:var(--steel)}
+html #lookbook #chronology .twigs button.entry[aria-current=true]:before{background:var(--red)}
+html #lookbook #chronology .twigs button.entry:after{outline-color:var(--bg)}
+html #roll .pairing button:after,html #roll .pairing a:after{color:var(--muted)}
+html #roll .period i{background:var(--steel)}
+html #roll .benchTools button:focus-visible,html #lookbook .pairing button:focus-visible{outline-color:var(--red)}
+html #folio #detailTools .monitorKeys button[aria-pressed=true]{color:var(--accent)}
+html #folio #detailTools .meterLine .bareNote,html #folio #detailTools .meterLine .gearTip{color:var(--muted)}
+html #lookbook #rail #pieceNo{color:var(--muted)}
+
+html #folio #annotation,html #folio #annotation #madeAt{color:var(--fg)}
+html #lookbook #kit-query::placeholder{color:var(--muted)}
+
+html :is(#roll,#folio) .benchTools .meterLine :is(.quietAdvice,.bareNote,.gearTip),
+html :is(#roll,#folio) .benchTools .meterLine .driveKey:is(.running,[aria-expanded=true]),
+html :is(#roll,#folio) .benchTools.stowed .parkLens{color:var(--muted)}
+html #roll .benchTools .meterLine .shotKey:before{background:var(--red);box-shadow:inset 0 0 0 2px var(--bg)}
+html #folio .fbar #detailTools .meterLine .shotKey:before{box-shadow:inset 0 0 0 2px var(--bg)}
+html #roll .benchTools .meterLine .turnable:is(:focus-visible,.inHand){color:var(--red)}
+
+html :is(#roll,#folio) .benchTools .meterLine{color:var(--fg)}
+html #lookbook #roll :is(.benchTools,.pairing,.period),html #folio #detailTools{color:var(--fg)}
+
 </style>
 
 <script>

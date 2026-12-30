@@ -6,7 +6,7 @@
     [0,'镜像备份','Mirroring','起初我只想让电脑里的一个文件夹和夸克网盘保持一致。那晚有了第一份镜像脚本。','At first I just wanted one folder on my computer to match Quark Drive. That evening I had a first mirroring script.'],
     [21,'睿镜','MaSynX','备份脚本有了自己的名字，睿镜。那时它还只管同步。','The tool got a name of its own, MaSynX. It was still dedicated to folder sync.'],
     [39,'照片移了位置','Moved photos','一次移动照片后，Lightroom Classic 找不到原片了。追踪路径，成了另一个小工具的起点。','I moved a set of photos and Lightroom Classic lost track of the originals. That was the start of a separate path tracker.'],
-    [40,'睿联并入睿序','Tracking joins RayOrder','照片助手曾是一个叫睿联的插件。文件追踪并入后，睿镜改名睿序，从同步工具变成了我的素材管理工具。','The photo helper was once a plug-in called MaLinkX. With tracking built in, RaySync became RayOrder, a home for managing my photo files.']
+    [40,'睿联接入睿镜','Tracking joins RayOrder','照片助手曾是一个叫睿联的插件。文件追踪并入后，睿镜改名睿序，从同步工具变成了我的素材管理工具。','The photo helper was once a plug-in called MaLinkX. With tracking built in, RaySync became RayOrder, a home for managing my photo files.']
   ]},
   {id:'raydisk',c:'#217da9',name:'RayDisk',cn:'睿存',events:[
     [1,'体检与弹出','Health and eject','那天有两件事要解决，先看看移动硬盘是否健康，再弄清楚它为什么弹不出来。它们起初是两件工具。','I wanted to check a portable drive and find out why it wouldn’t eject. At first I had separate tools for the two jobs.'],
@@ -22,8 +22,8 @@
   ]},
   {id:'rayguard',c:'#198a67',name:'RayGuard',cn:'睿管',events:[
     [22,'从睿核拆出','Out of RayCore','查看硬件和接口信息，跟查日志是两种不同的需要。这部分从睿核中拆出来，成为今天的睿管。','Checking hardware and ports was a different task from reading logs. That work moved out of RayCore and became RayGuard.'],
-    [30,'文件整理','File cleanup','桌面上多了一项常做的事，按文件类型和年月整理散落的文件。','I added a way to sort loose files by type and date.'],
-    [36,'侧栏入口','Panel shortcut','睿管有了打开睿桌的入口。两款程序始终分别维护，睿桌改名睿港后，这个入口也保留了下来。','RayGuard gained a shortcut to MaDesK. They kept separate histories. The shortcut stayed when the panel became RayPort.'],
+    [30,'空间整理','Space cleanup','睿管把空间整理写进日志，可以先预览再清理缓存和临时文件。','RayGuard added a preview before clearing caches and temporary files.'],
+    [36,'侧栏入口','Panel shortcut','睿管在 12 月 10 日已能控制侧栏。16 日，两边同时登记了挂靠关系。两款程序始终分别维护，睿桌改名睿港后，这个入口也保留了下来。','A shortcut existed by Dec 10. Their relationship was recorded on Dec 16. They kept separate histories. The shortcut stayed when the panel became RayPort.'],
     [48,'确认清单','Review before cleanup','确认前把处理项和跳过项分开，方便最后再看一眼。','The review now separates files to process from those that will be skipped.']
   ]},
   {id:'rayport',c:'#64768c',name:'RayPort',cn:'睿港',events:[
@@ -39,6 +39,11 @@
     [47,'门户停更','Portal archived','门户停在 v2.5.2.17，保留程序和历史。OneRay 这个名字仍属于五款在继续更新的工具。','I kept the portal and its history at v2.5.2.17. The OneRay name lives on in the five tools I still work on.']
   ]}
  ];
+ const ledger=window.RayHistory;
+ lanes.forEach((row,i)=>row.events.forEach((event,j)=>{
+  const id=ledger.flow[i][j],item=ledger.events[id]||ledger.versions[id];
+  event[0]=ledger.days.indexOf(item.time.slice(0,10))
+ }));
  const graph=$('#thread-graph'),story=$('#branch-story'),reset=$('.whole-map');
  const db=window.MAXR_EDITIONS.db;
  const dashes='10 7';
@@ -128,6 +133,9 @@
    story.innerHTML='<div class="story-key"><h3>'+nm(i)+'</h3><p>'+pick(...mobileText[i])+'</p></div><div class="story-text">'+
    '<div class="event-jump">'+l.events.map((item,k)=>'<button type="button" class="event-day" aria-pressed="'+(k===j)+'">'+date(item[0])+'</button>').join('')+'</div>'+
    '<h4>'+pick(e[1],e[2])+'</h4><p>'+pick(e[3],e[4])+'</p></div><a class="round-detail" href="#'+l.id+'" '+(i===5?'data-archive':'data-detail')+' aria-label="'+pick('查看'+l.cn,'Open '+l.name)+'">'+icon('ne')+'</a>';
+   const ref=ledger.flow[i][j];
+   document.getElementById('ray-branch').dataset.ray=(ledger.events[ref]?'n:':'v:')+ref;
+   document.getElementById('ray-branch').textContent=pick('查看 '+date(e[0])+' 的记录','View '+date(e[0])+' records');
    $$('.event-day',story).forEach((b,k)=>b.onclick=()=>select(i,k,true,true));
    if(wasDay)$$('.event-day',story)[j].focus({preventScroll:true});
    if(!quiet.matches&&action)$('.story-text',story).animate([{opacity:.65,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:260,easing:'ease-out'})
@@ -146,9 +154,9 @@
  const switcher=$('.ui-swatches'),material=$('#material-track'),design=$('.ray-design');
  let who=0;
  const words=[
-  ['秩序。把照片和文件整理到该去的地方。','Order. Keep photos and files in place.'],
+  ['秩序。把照片和空间整理到该去的地方。','Order. Keep photos and files in place.'],
   ['磁盘。检查硬盘，也帮它安全离开。','Disk. Check a drive and let it go safely.'],
-  ['核心。把各款工具的日志和版本汇到一处。','Core. Keep logs and releases together.'],
+  ['核心。把各款工具的日志和版本汇到一处。','Core. Keep logs and entries together.'],
   ['守护。留意设备连接，打理电脑里的文件。','Guard. Check devices and keep files in order.'],
   ['港口。把常用工具停靠在桌边。','Port. A dock for tools at the edge of the desktop.']
  ];
@@ -211,6 +219,8 @@
    const ranks=db.flatMap((row,owner)=>row.days.flatMap((n,day)=>Array(n).fill({owner,day})));
    objects=best.map(({x,y},n)=>({x:(x-a+grid*.6)/vw,y:(y-c+grid*.6)/vh,...ranks[n]}));
    grid/=vw;logo.style.aspectRatio=vw+' / '+vh;logo.dataset.dots=String(objects.length);
+   logo.rayDots={points:objects,aspect:vw/vh,pitch:grid,colors:portrait};
+   logo.dispatchEvent(new Event('maxr:wordmark'));
    fit();
  }
  function fit(){
@@ -265,7 +275,7 @@
    $$('.series-choice',picks).forEach((el,i)=>el.classList.toggle('preview',p?.owner===i));
    if(p){
      const n=db[p.owner].days[p.day];
-     tooltip.textContent=name(p.owner)+'　'+short(dates[p.day])+' · '+n+t(' 次',n===1?' release':' releases');
+     tooltip.textContent=name(p.owner)+'　'+short(dates[p.day])+' · '+n+t(' 条',n===1?' entry':' entries');
      tooltip.style.left=Math.max(tooltip.offsetWidth/2,Math.min(w-tooltip.offsetWidth/2,p.x*w))+'px';
      tooltip.style.top=p.y*h-12+'px'
    }
@@ -350,11 +360,12 @@
     day=Math.max(0,Math.min(dates.length-1,i));
     calendar.style.setProperty('--column',day);
     const control=$('.scrub-day',calendar);control.value=day;
-    control.setAttribute('aria-valuetext',full(dates[day])+' · '+(selected<0?t('合计','Total'):name(selected))+' '+sum(day,selected)+t(' 次',' releases'));
+    control.setAttribute('aria-valuetext',full(dates[day])+' · '+(selected<0?t('合计','Total'):name(selected))+' '+sum(day,selected)+t(' 条',' entries'));
     $$('.date-count',calendar).forEach((el,k)=>el.textContent=db[k].days[day]);
     $$('.day-msg',calendar).forEach(el=>el.textContent=full(dates[day]));
     const items=db.map((b,k)=>b.days[day]&&((selected<0||selected===k)?name(k)+' '+b.days[day]:'')).filter(Boolean);
-    key.textContent=items.length?items.join('　'):t('这一天没有迭代记录。','No releases on this date.');
+    key.textContent=items.length?items.join('　'):t('这一天没有版本登记。','No entries on this date.');
+    document.getElementById('ray-releases').dataset.ray='versions:'+(db[selected]?.lane||'')+':'+dates[day];
     countTo(sum(day,selected),false);
     sub.textContent=selected<0?t('所有成员','All members'):name(selected);
     subject.textContent=full(dates[day]);
@@ -366,7 +377,7 @@
    calendar.style.setProperty('--days',dates.length);
    calendar.innerHTML='<div class="day-axis">'+ticks.map(i=>'<span style="left:'+((i+.5)*100/dates.length)+'%">'+short(dates[i])+'</span>').join('')+'</div>'+
       '<div class="date-lines">'+db.map((b,n)=>'<div class="date-lane" style="--own:'+portrait[n]+'"><b>'+t(b.zh,n===5?'R':b.name)+'</b><div>'+b.days.map((v,i)=>'<i style="--hit:'+(v?.38+.62*Math.sqrt(v/peak):.18)+';--ink:'+(v?'var(--own)':'var(--muted)')+'"></i>').join('')+'</div><span class="date-count"></span></div>').join('')+
-      '<div class="day-stem"></div><input class="scrub-day" type="range" min="0" step="1" max="'+(dates.length-1)+'" value="'+day+'" aria-label="'+t('按日期浏览迭代','Browse releases by date')+'"></div>'+
+      '<div class="day-stem"></div><input class="scrub-day" type="range" min="0" step="1" max="'+(dates.length-1)+'" value="'+day+'" aria-label="'+t('按日期浏览版本登记','Browse entries by date')+'"></div>'+
       '<div class="day-nav"><button type="button" aria-label="'+t('前一天','Previous day')+'">'+icon('left')+'</button><span class="day-msg"></span><button type="button" aria-label="'+t('后一天','Next day')+'">'+icon('right')+'</button></div>';
    const scrub=$('.scrub-day',calendar);
    scrub.oninput=()=>setDay(+scrub.value);
@@ -380,17 +391,18 @@
    $$('.series-choice',picks).forEach((el,i)=>el.setAttribute('aria-pressed',String(selected===i)));
    $$('.date-lane',calendar).forEach((el,i)=>el.classList.toggle('muted',selected>=0&&selected!==i));
    paper.dataset.active=selected;paper.dataset.mode=mode;
+   document.getElementById('ray-releases').dataset.ray='versions:'+(db[selected]?.lane||'')+':';
    if(mode){setDay(day);return}
    fit();
    const n=selected<0?total:db[selected].count;
    subject.textContent=selected<0?t('OneRay 全家族','All of OneRay'):name(selected);
    const relevant=dates.filter((d,i)=>sum(i,selected)>0);
-   sub.textContent=short(relevant[0])+' – '+short(relevant.at(-1))+'   /   '+relevant.length+t(' 个更新日',' active days');
-   key.textContent=selected<0?t('一个点，一次迭代。点一下，查看当天的记录。','One dot per release. Pick a dot to see its date.'):t(name(selected)+'占总迭代数的 ','Share of all releases · ')+(100*n/total).toFixed(1)+'%';
+   sub.textContent=short(relevant[0])+' – '+short(relevant.at(-1))+'   /   '+relevant.length+t(' 个登记日',' active days');
+   key.textContent=selected<0?t('一个点，一条版本登记。点一下，查看当天的记录。','One dot per entry. Pick a dot to see its date.'):t(name(selected)+'占版本记录的 ','Share of all entries · ')+(100*n/total).toFixed(1)+'%';
    countTo(n,motion)
  }
  function bind(){
-   $('#count-note').textContent=t('截至 '+dates.at(-1).replaceAll('-','.')+'，五款在研软件共 '+active+' 次，旧门户 '+(total-active)+' 次。按各自登记的版本计数。','As of '+dates.at(-1).replaceAll('-','.')+', the five active tools account for '+active+' releases and the archived portal for '+(total-active)+'. Each app is counted separately.');
+   $('#count-note').textContent=t('截至 '+dates.at(-1).replaceAll('-','.')+'，五款在研软件共 '+active+' 条，旧门户 '+(total-active)+' 条。含追记，不代表实际安装次数。','As of '+dates.at(-1).replaceAll('-','.')+', the five active tools account for '+active+' entries and the archived portal for '+(total-active)+'. Each app is counted separately.');
    picks.innerHTML=db.map((row,i)=>'<button class="series-choice" type="button" style="--own:'+portrait[i]+'"><i></i><span>'+name(i)+'</span><b>'+row.count+'</b></button>').join('');
    $$('.series-choice',picks).forEach((b,k)=>b.onclick=()=>{selected=k===selected?-1:k;apply()});
    prepareDays();apply(false)

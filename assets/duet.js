@@ -4,7 +4,7 @@
   const home=$('#software'),bar=$('.shelf'),fam=$('#family'),lab=$('#lab'),doc=document.documentElement;
   const tools=new Set(['rayorder','raydisk','raycore','rayguard','rayport','oneray']);
   const old={letters:'timeline',ideas:'tide',releases:'iterations','pta-copy':'pta',onerayfamily:'family',history:'timeline',experiments:'lab'};
-  const parts=new Set(['family','work','iterations','timeline','family-ui','letters','highlights','lab','tide','pta','software','top','']);
+  const parts=new Set(['family','work','iterations','timeline','family-ui','letters','highlights','lab','tide','pta','software','top','','covers','projects']);
   let current='',previous='',restore=null,lastKey='';
   const cleaned=()=>location.hash.slice(1).toLowerCase();
   function title(){
@@ -22,7 +22,9 @@
     if(!parts.has(actual)&&!isProduct&&current)return false;
     const isLab=['lab','tide','pta'].includes(actual);
     const productBase=current==='software'&&history.state?.modal?'software':'family';
-    const view=isProduct?productBase:isLab?'lab':['','top','software','about','contact'].includes(actual)||!parts.has(actual)?'software':'family';
+    const view=isProduct?productBase:isLab?'lab':['','top','software','about','contact','covers','projects'].includes(actual)||!parts.has(actual)?'software':'family';
+    if(!isProduct&&view==='software'&&actual!=='about'&&actual!=='contact')
+      $('#covers').hidden=actual!=='covers'&&actual!=='projects';
     const changed=view!==current;
     const returning=$('#app-dialog').open||$('#about').open;
     if(changed){

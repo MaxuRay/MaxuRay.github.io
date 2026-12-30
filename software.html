@@ -35,18 +35,21 @@
   
   <script defer src="./assets/site.js?v=40ccbbcb85ce8ee7"></script>
   <script defer src="./assets/catalog.js?schema=2"></script>
-  <script defer src="./assets/editions.js?v=c614c219731fce25"></script>
-  <script defer src="./assets/duet.js?v=6029986eaa795454"></script>
+  <script defer src="./assets/editions.js?v=2529d1910c7586db"></script>
+  <script defer src="./assets/duet.js?v=2c39851257ee72d7"></script>
   <script defer src="./assets/light.js?v=27003f451190cc47"></script>
-  <script defer src="./assets/events.js?v=116aef2754b3cbad"></script>
-  <script defer src="./assets/scenes.js?v=ef9f61bd541f82ac"></script>
-  <script defer src="./assets/software.js?v=b0a567ffaab718ff"></script>
+  <script defer src="./assets/events.js?v=1c8de25b6524835e"></script>
+  <script defer src="./assets/scenes.js?v=19f5d9313cee4e24"></script>
+  <script defer src="./assets/software.js?v=07b40aa5559cffe4"></script>
   <script defer src="./assets/tide.js?v=542f24a7cbc4c316"></script>
-  <script defer src="./assets/touch.js?v=1fe40fa821a38ad4"></script>
+  <script defer src="./assets/book-touch.js?v=b826ae8a3b58cad5"></script>
   <link rel="stylesheet" href="./assets/journal-entry.css?v=9638fd3d9be2d23e">
-  <script defer src="./assets/journal-entry.js?v=34cad2425de82fbd"></script>
+  <script defer src="./assets/journal-entry.js?v=6044c8231928fb9f"></script>
   <link rel="stylesheet" href="./assets/paper.css?v=4b5f3f31612a36e5">
   <script defer src="./assets/paper.js?v=30b1d72b10d2bdc2"></script>
+<link rel="stylesheet" href="./assets/ledger.css?v=cfb94ce6f8e89fde"><script src="./assets/history.js?v=df74ccfc6cfa3be4"></script><script defer src="./assets/ledger.js?v=b76b4aeb29f9ba30"></script><link rel="stylesheet" href="./assets/entry.css?v=484f85e3a0cb243c">
+  <script defer src="./assets/entry.js?v=4aa77fddeadf001d"></script>
+<!-- Retain assets/touch.js for pre-V20 bookmarks and cached pages. -->
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M21.5 12h-19M11 3.5 2.5 12l8.5 8.5"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M2.5 12h19M13 3.5l8.5 8.5-8.5 8.5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21.5v-19M3.5 11 12 2.5l8.5 8.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2.5v19M3.5 13l8.5 8.5 8.5-8.5"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m16 4-8 8 8 8"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16l5 5M7.2 10.5h6.6M10.5 7.2v6.6"/></symbol><symbol id="i-reduce" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16l5 5M7.2 10.5h6.6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol><symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4M8.6 10.3l-2.4 2.4a4 4 0 1 0 5.6 5.6l2.45-2.45m-4.5-7.7 2.45-2.45a4 4 0 1 1 5.6 5.6l-2.4 2.4"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke="none" d="M12 2.8a9.2 9.2 0 0 1 0 18.4Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" stroke-width="1.6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.7 3.7v16.6L20 12Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></symbol><symbol id="i-fast" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.77-.25.77-.55v-2.17c-3.15.68-3.81-1.33-3.81-1.33-.51-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1 1.74 2.65 1.24 3.3.95.1-.73.39-1.23.71-1.52-2.51-.28-5.15-1.25-5.15-5.58 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.12-3 0 0 .95-.31 3.1 1.16a10.77 10.77 0 0 1 5.66 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.56.24 2.71.12 3a4.35 4.35 0 0 1 1.16 3.04c0 4.34-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.15c0 .3.21.66.78.55A11.3 11.3 0 0 0 12 .9Z"/></symbol></defs></svg>
@@ -76,6 +79,51 @@
   </header>
   <main id="main" tabindex="-1">
   <div id="software">
+<div id="try-front" class="wrap" hidden>
+ <h1 class="sr" data-en="Try OneRay tools and Maxr Lab">软件与程序设计</h1>
+ <div class="trial-pair">
+  <article class="trial-side" id="try-one" aria-labelledby="try-one-heading">
+   <div class="trial-head">
+    <h2 id="try-one-heading"><a href="#family">OneRay<svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a></h2>
+    <a class="trial-more" href="#work" data-en="5 Windows tools">五款 Windows 工具</a>
+   </div>
+   <div class="trial-frame" id="trial-left" data-id="raydisk">
+    <div class="question"><h3 id="try-case"></h3><a id="try-full" href="#raydisk" data-detail><span data-en="Details">看详情</span><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a></div>
+    <div id="try-demo"></div>
+   </div>
+   <div class="trial-choices" id="try-tools" role="group" aria-label="切换工具演示" data-label-en="Choose a demo"></div>
+  </article>
+  <article class="trial-side" id="try-lab" aria-labelledby="try-lab-heading">
+   <div class="trial-head">
+    <h2 id="try-lab-heading"><a href="#lab">Maxr <em>Lab</em><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a></h2>
+    <a class="trial-more" href="#lab" data-en="2 experiments">两个交互实验</a>
+   </div>
+   <div class="trial-frame" id="trial-right" data-id="tide">
+    <h3 class="sr" id="try-lab-title">Tide</h3>
+    <div id="try-live"></div>
+    <a id="try-expand" href="#tide"><span data-en="Open in Lab">完整体验</span><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+   </div>
+   <div class="trial-choices" id="try-experiments" role="group" aria-label="切换交互实验" data-label-en="Choose an experiment"></div>
+  </article>
+ </div>
+ <div id="try-notes">
+  <span data-en="These demos use sample data and leave your computer unchanged.">网页演示使用示例数据，不会改动电脑上的文件或设置。</span>
+  <a href="#covers" class="open-covers" data-en="Paper covers">纸艺封面</a>
+  <a href="#highlights" data-software-journal><span data-en="Read the journal">开发手记</span><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+ </div>
+ <section id="try-history" aria-labelledby="trial-history-title">
+  <div>
+   <h2 id="trial-history-title" data-en="OneRay over time">OneRay 的迭代记录</h2>
+   <p id="try-stats"></p>
+  </div>
+  <div class="trial-plot"><a href="#iterations" id="try-chart" data-inspect="tool">
+   <canvas id="try-dots" aria-hidden="true"></canvas>
+   <div id="try-read" role="status"></div>
+  </a>
+  <button type="button" id="try-layout" aria-controls="try-dots">看分布</button></div><div class="history-actions"><button type="button" id="try-versions">查版本</button><a href="#iterations" data-inspect="all" data-en="All iterations">全部迭代</a><a href="#timeline" data-inspect="line" id="try-line">家族时间树</a></div>
+ </section>
+</div>
+  <div id="covers">
   <section class="photographic-intro code-portal wrap" aria-labelledby="software-name">
     <div class="photo-copy">
       <h1 id="software-name" lang="en">Software</h1>
@@ -135,13 +183,14 @@
     </article>
   </section>
   </div>
+  </div>
   <nav class="shelf wrap" aria-label="软件导航" data-label-en="Software navigation" hidden>
     <div class="shelf-left"><a href="#software" class="back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"></use></svg><span data-en="Software">软件总览</span></a>
       <div class="shelf-switch motion-rail"><a href="#family" lang="en">OneRay</a><a href="#lab" lang="en">Maxr Lab</a></div>
     </div>
     <div class="chapters chapters-ray">
       <a href="#work" data-en="Tools">五款工具</a>
-      <a href="#iterations" data-en="Releases">迭代点阵</a>
+      <a href="#iterations" data-en="Versions">版本点阵</a>
       <a href="#timeline" data-en="Origins">家族时间树</a>
       <a href="#family-ui">Ray UI</a>
       <a href="#highlights" data-en="Notes">开发手记</a>
@@ -162,7 +211,7 @@
         </div>
       </div>
       <div class="installation" role="group" aria-label="选择软件后，点中间的图标查看详情" data-label-en="Select an app. Click the central icon for details." id="visual"></div>
-      <a href="#iterations" class="iteration-jump"><strong>822</strong><span data-en="family releases">次家族迭代</span><i aria-hidden="true"></i></a><div class="show-controls">
+      <a href="#iterations" class="iteration-jump"><strong>822</strong><span data-en="version entries">条版本记录</span><i aria-hidden="true"></i></a><div class="show-controls">
         <button class="icon-btn" id="previous" aria-label="上一款软件" data-label-en="Previous app"><svg class="ico i-left" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"></use></svg></button>
         <div class="family-picker" role="group" aria-label="切换精选软件" data-label-en="Featured tool"></div><span id="product-number"></span>
         <button class="icon-btn" id="following" aria-label="下一款软件" data-label-en="Next app"><svg class="ico i-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></button>
@@ -178,23 +227,23 @@
       <div id="app-list"></div>
     </section>
     <section class="inner section-space editions-section" id="iterations" aria-labelledby="iteration-title">
-      <div class="section-top"><h2 class="section-title" id="iteration-title" data-en="Release history">迭代点阵</h2>
+      <div class="section-top"><h2 class="section-title" id="iteration-title" data-en="Version records">版本点阵</h2>
         <div class="chart-toggle motion-rail" role="group" aria-label="选择点阵排布" data-label-en="Release layout">
           <button type="button" aria-pressed="true" data-en="Wordmark">字标</button><button type="button" aria-pressed="false" data-en="By day">按日期</button>
         </div>
       </div>
       <div class="edition-paper">
         <div class="edition-top">
-          <div class="iteration-count"><p id="count-subject" data-en="All of OneRay">OneRay 全家族</p><strong id="iteration-count">822</strong><span data-en="releases">次版本迭代</span><p class="range-sub" id="range-sub"></p></div>
+          <div class="iteration-count"><p id="count-subject" data-en="All of OneRay">OneRay 全家族</p><strong id="iteration-count">822</strong><span data-en="entries">条版本登记</span><p class="range-sub" id="range-sub"></p></div>
           <div class="dot-space">
             <canvas id="word-dots" aria-hidden="true"></canvas>
             <div class="day-plot" id="day-plot" hidden></div>
             <div class="dot-key"><span id="plot-caption" role="status"></span><button class="total-back" type="button" hidden data-en="Show all">看全部</button></div>
           </div>
         </div>
-        <div class="series-picks" role="group" aria-label="按软件查看迭代" data-label-en="Filter by application"></div>
+        <div class="series-picks" role="group" aria-label="按软件查看版本" data-label-en="Filter by application"></div>
       </div>
-      <p class="source-note" id="count-note"></p>
+      <p class="source-note" id="count-note"></p><div class="ray-rail"><button type="button" class="ray-link" data-ray="versions::" id="ray-releases" data-en="Browse selected entries ↗">翻阅所选版本 ↗</button><button type="button" class="ray-link" data-ray="days" data-en="Compare by day">按日对照事件</button><button type="button" class="ray-link" data-ray="stories" data-en="Research notes">考证手记</button></div>
     </section>
     <section id="timeline" class="inner section-space" aria-labelledby="history-title">
       <div class="section-top"><h2 class="section-title" id="history-title" data-en="The OneRay family tree">家族时间树</h2>
@@ -209,7 +258,7 @@
         <div id="branch-story" aria-live="polite"></div>
         <button class="whole-map" type="button" data-en="Show all branches">查看全部关系</button>
       </div>
-      <p class="mr-calendar"><a data-journal="timeline" href="./journal.html?v=cfaeec9ac262c823&amp;via=timeline#tree"><span data-en="Explore all 50 days on a timeline">在时间轴上看这五十天</span><span aria-hidden="true">↗</span></a></p>
+      <div class="ray-rail"><button type="button" class="ray-link" data-ray="n:mirror" id="ray-branch" data-en="View event">查看事件</button><button type="button" class="ray-link" data-ray="events::" data-en="All events">全部事件</button><button type="button" class="ray-link" data-ray="versions::" data-en="Version entries">版本记录</button></div><p class="mr-calendar"><a data-journal="timeline" href="./journal.html?v=c081ee20a9866a57&amp;via=timeline#tree"><span data-en="Explore all 50 days on a timeline">在时间轴上看这五十天</span><span aria-hidden="true">↗</span></a></p>
     </section>
     <section id="family-ui" class="inner section-space ray-design" aria-labelledby="design-title">
       <div class="aside-copy">
@@ -235,10 +284,10 @@
         <div class="mr-note">
           <div><span data-en="VOLUME ONE">第一卷</span> <time>2026.11.10 — 12.29</time></div>
           <h3 data-en="From one folder to five apps.">从一个文件夹，到五款软件。</h3>
-          <p data-en="Twelve entries, a family tree and an archive of the original icons.">十二则故事、一棵家族树、八组历代图标。</p>
-          <a class="mr-open" data-journal="highlights" href="./journal.html?v=cfaeec9ac262c823&amp;via=highlights"><span data-en="Open the journal">翻开手记</span> <span aria-hidden="true">↗</span></a>
+          <p data-en="Twelve journal entries and eleven studies in one illustrated volume.">十二则开发手记、十一篇考证，按时间合为一卷。</p>
+          <a class="mr-open" data-journal="highlights" href="./journal.html?v=c081ee20a9866a57&amp;via=highlights"><span data-en="Open the journal">翻开手记</span> <span aria-hidden="true">↗</span></a>
         </div>
-      </aside>
+      </aside><div class="ray-rail"><button type="button" class="ray-link" data-ray="c:5" data-en="Sidebar study">目录拖动考证</button><button type="button" class="ray-link" data-ray="stories" data-en="Research notes">考证手记</button><button type="button" class="ray-link" data-ray="days" data-en="Day by day">逐日查阅</button><button type="button" class="ray-link" data-ray="versions::" data-en="Versions">版本记录</button></div>
         <div class="highlight-tools">
           <select id="highlight-year" aria-controls="highlight-list"></select>
           <select id="highlight-app" aria-controls="highlight-list"></select>

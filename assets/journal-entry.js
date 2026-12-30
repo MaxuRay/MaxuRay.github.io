@@ -9,7 +9,7 @@
       const section = a.hasAttribute('data-software-journal') ? 'software' : a.dataset.journal === 'timeline' ? 'timeline' : 'highlights';
       const language = root.lang === 'en' ? 'en' : 'zh';
       const mode = root.dataset.theme === 'dark' ? '1' : '0';
-      a.href = './journal.html?v=cfaeec9ac262c823&lang=' + language + '&mode=' + mode +
+      a.href = './journal.html?v=c081ee20a9866a57&lang=' + language + '&mode=' + mode +
         '&via=' + section + (section === 'timeline' ? '#tree' : '');
     }
   };

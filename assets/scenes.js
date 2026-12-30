@@ -120,7 +120,7 @@
       mark(choices.findIndex(a=>a.i===index),buttons);
       root.dataset.date=String(index);
       const entries=root.series().filter(a=>a.days[day.i]);
-      $('.meter-name',root).innerHTML='<time>'+day.name+'</time><strong>'+day.total+t(' 次迭代',day.total===1?' iteration':' iterations')+'</strong>';
+      $('.meter-name',root).innerHTML='<time>'+day.name+'</time><strong>'+day.total+t(' 条登记',day.total===1?' iteration':' iterations')+'</strong>';
       $('.trace-bars',root).innerHTML=entries.map(m=>'<span style="background:'+m.c+';flex:'+m.days[day.i]+'"></span>').join('');
       $('p',root).textContent=entries.map(m=>t(m.zh,m.name)+' '+m.days[day.i]).join(' · ')||t('这一天暂无收录记录。','No entries recorded for this date.');
     };
@@ -227,7 +227,7 @@
   };
   const titles={
     rayorder:['挪一张照片','Move a photo'],raydisk:['哪块盘在忙？','Which drive is busy?'],
-    raycore:['回看当天的迭代','Look back at a day'],rayguard:['归档前看清单','Review the files'],rayport:['试试侧边把手','Try the side panel']
+    raycore:['回看当天的登记','Look back at a day'],rayguard:['归档前看清单','Review the files'],rayport:['试试侧边把手','Try the side panel']
   };
   window.MAXR_DEMO=(id,root)=>{
     if(!root||!scenes[id])return;

@@ -179,6 +179,12 @@
     for(const item of items.slice(start,count)){
       const li=document.createElement('li');li.className='from-core';li.tabIndex=-1;
       li.innerHTML='<time datetime="'+esc(item.date)+'">'+esc(item.date)+'</time><h3>'+esc(name(item.app))+'</h3><p>'+summary(item.summary)+'</p>';
+      const key=RayHistory.picks[item.app.id];
+      const link=document.createElement('button');
+      link.className='ray-link rb-pick';link.type='button';
+      link.dataset.ray=(RayHistory.events[key]?'n:':'v:')+key;
+      link.textContent=pick('对照原记录 ↗','View record ↗');
+      li.querySelector('p').append(document.createElement('br'),link);
       fragment.append(li);
     }
     feed.append(fragment);

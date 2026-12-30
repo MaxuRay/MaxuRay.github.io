@@ -1,0 +1,54 @@
+/* The archive shares the journal's paper, ink and vermilion. */
+.ray-rail,#ray-book,#ray-days,.ray-link{--rb-ink:#221e1b;--rb-page:#f7efe3;--rb-line:#82614350;--rb-quiet:#715e4d;--rb-red:#a52e20;--rb-sand:#ecdec9}
+html[data-theme=dark] :is(.ray-rail,#ray-book,#ray-days,.ray-link){--rb-ink:#f8eee1;--rb-page:#201d1a;--rb-line:#d7bca451;--rb-quiet:#cfbba7;--rb-red:#ff9a82;--rb-sand:#352d25}
+.ray-rail{display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(14px,2.7vw,36px);margin:18px 0 10px;padding:8px 0;border-top:1px solid var(--rb-line)}
+button.ray-link,.ray-rail .ray-link{color:var(--rb-ink);font:500 14px/1.6 "Microsoft YaHei UI",sans-serif;letter-spacing:.02em;padding:10px 0;min-height:44px;border:0;background:transparent;cursor:pointer}
+.ray-rail .ray-link:first-child,button.ray-link:hover,.product-log .ray-link{color:var(--rb-red);font-weight:650}
+.ray-rail .ray-link:first-child:before{content:'';display:inline-block;vertical-align:middle;width:6px;height:14px;margin:-3px 10px 0 2px;background:var(--rb-red);transform:skew(-18deg)}
+button.ray-link:hover{text-decoration:underline;text-underline-offset:5px}
+#ray-book{padding:0;margin:auto;position:fixed;inset:0;width:min(790px,94vw);height:min(850px,90dvh);max-width:none;max-height:94dvh;background:linear-gradient(90deg,#91785f12,transparent 4%),var(--rb-page);box-shadow:0 18px 90px #22160542,0 4px 0 var(--rb-sand),0 6px 0 var(--rb-page);border:0;border-radius:3px;color:var(--rb-ink);overflow:auto;overscroll-behavior:contain;font:15px/1.8 "Microsoft YaHei UI",sans-serif;text-align:left;letter-spacing:0;scrollbar-color:var(--rb-quiet) var(--rb-page);scrollbar-width:thin}
+#ray-book:not([open]){display:none}#ray-book[open]{display:block}
+#ray-book::backdrop{background:#23191082;backdrop-filter:blur(5px)}
+html:has(#ray-book[open]){overflow:hidden}
+#ray-book :is(input,select,button),.rb-month button{margin:0;min-width:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;border:none;background:none;border-radius:0;padding:0;text-align:inherit}
+#ray-book :is(button,a):hover,.rb-month button:hover{color:var(--rb-red)}
+#ray-book :focus-visible,.ray-rail button:focus-visible,.rb-month button:focus-visible{outline:2px solid var(--rb-red);outline-offset:3px}
+#ray-book .rb-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:58px;background:var(--rb-page);border-bottom:1px solid var(--rb-line);font-size:14px}
+.rb-top span{font-family:Georgia,serif;letter-spacing:.08em;color:var(--rb-quiet)}
+#ray-book #rb-close{font-size:27px;text-align:right;width:42px}
+#ray-book .rb-page{margin:0;padding:0 7% 58px;display:block;overflow-wrap:anywhere}
+#ray-book .rb-nav{display:flex;gap:clamp(12px,4vw,38px);flex-wrap:wrap;margin:0 0 25px;border-bottom:1px solid var(--rb-line);font-size:14px}
+#ray-book .rb-nav button{padding:13px 0}
+#ray-book .rb-current{color:var(--rb-red);box-shadow:0 2px var(--rb-red)}
+#ray-book small,#rb-total{font-size:13px;line-height:1.6;color:var(--rb-quiet);font-variant-numeric:tabular-nums}
+#ray-book h2,#ray-book h3,#ray-days strong{font-family:Georgia,"Songti SC","SimSun",serif;font-weight:700;color:var(--rb-ink);letter-spacing:-.025em}
+#ray-book h2{font-size:clamp(26px,3.1vw,42px);margin:9px 0 18px;line-height:1.32}
+#ray-book h3{font-size:21px;line-height:1.45;margin:26px 0 8px}
+#ray-book p{margin:12px 0 16px;white-space:pre-line;color:var(--rb-ink);font:16px/1.95 "Microsoft YaHei UI",sans-serif}
+#ray-book .rb-row{width:100%;display:grid;grid-template-columns:125px minmax(0,1fr) 18px;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--rb-line);line-height:1.55;text-align:left}
+#ray-book .rb-row b{font-size:17px;font-weight:600}
+#ray-book .rb-row i{color:var(--rb-red);font-style:normal}
+#ray-book .rb-row em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-style:normal;color:var(--rb-quiet);margin-top:4px;line-height:1.7}
+.rb-actions,.rb-filter{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap}
+#ray-book .rb-action,#ray-book #rb-reset{display:inline-block;text-decoration:none;color:var(--rb-red);font-size:14px;font-weight:600;padding:9px 0}
+#ray-book .rb-action[hidden]{display:none}
+#ray-book .rb-action:hover{text-decoration:underline;text-underline-offset:4px}
+#ray-book .rb-filter{gap:10px;margin:20px 0}
+#ray-book .rb-filter :is(select,input){border:1px solid var(--rb-line);font-size:14px;padding:9px;max-width:100%;height:45px;box-sizing:border-box;background:var(--rb-page);color:var(--rb-ink)}
+#ray-book #rb-q{flex:1;min-width:148px;cursor:text}
+#ray-days{padding-top:30px;margin:16px 0;color:var(--rb-ink)}
+.rb-cap{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap}
+.rb-cap strong{font-size:24px}.rb-cap span{font-size:13px;color:var(--rb-quiet)}
+.rb-month{margin-top:20px}.rb-month>b{display:block;font-size:14px;color:var(--rb-red);padding-bottom:6px}
+.rb-month>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(32px,1fr));gap:3px}
+#ray-book .rb-month button,.rb-month button{display:flex;flex-wrap:wrap;align-content:space-between;align-items:end;justify-content:center;gap:3px;font:14px/20px Georgia,serif;min-height:60px;border-top:1px solid var(--rb-line);background:linear-gradient(0deg,var(--rb-sand),transparent);padding:3px 0;box-sizing:border-box}
+.rb-month button span{width:100%;text-align:center}.rb-month i{display:block;width:4px;max-height:29px;background:var(--rb-ink)}.rb-month i+i{background:var(--rb-red)}
+#ray-book .rb-month button.rb-gap,.rb-month button.rb-gap{border:1px dashed var(--rb-line);background:none}
+#ray-book .rb-month button:hover,.rb-month button:hover{background:var(--rb-sand)}
+@media(max-width:620px){
+.ray-rail{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 20px}.ray-rail .ray-link{text-align:left;font-size:13px}
+#ray-book .rb-page{padding-inline:6%}#ray-book .rb-row{grid-template-columns:1fr 18px;gap:4px;padding:13px 0}
+#ray-book .rb-row small{grid-column:1/-1}#ray-book .rb-filter #rb-q{flex-basis:100%}#ray-book .rb-filter :is(select,input){flex:1;padding:6px}
+#ray-book .rb-nav{gap:0;justify-content:space-between;font-size:13px}#ray-book p{font-size:15px}
+.rb-month>div{grid-template-columns:repeat(7,1fr)}.rb-actions{gap:4px 14px}
+}

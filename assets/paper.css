@@ -1,0 +1,44 @@
+/* Engraved controls live on the sheet, outside the link in the tab order. */
+.photographic-intro.paper-host{position:relative}
+.paper-face{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.portal .paper-face img{object-position:50% calc(50% - var(--paper-lift,0px))}
+@media(max-width:760px){.portal .cover-art.paper-face{min-height:calc(43vw + 62px)}}
+.paper-face img{pointer-events:none;-webkit-user-drag:none}
+.paper-face .finder,.portal .paper-face:after{display:none!important}
+.portal:hover .cover-art.paper-face img,.paper-face.photo-front:hover img{transform:none;scale:1}
+.paper-screen{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;opacity:0;transition:opacity .16s ease-out;display:block}
+.paper-live .paper-screen{opacity:1;transition-duration:.085s}
+.paper-dial{display:flex;align-items:center;position:absolute;z-index:3;gap:9px;translate:-50% -50%;color:#3c2b20;height:42px;opacity:0;transition:opacity .25s,translate .32s var(--out);pointer-events:none;user-select:none;-webkit-user-select:none;font:630 12px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.paper-host.paper-show .paper-dial,.paper-dial:focus-within{opacity:1;translate:-50% -50%;pointer-events:auto}
+.paper-dial button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:58px;height:40px;min-height:0;flex:none;white-space:nowrap;padding:0 2px;background:none;position:relative;color:inherit;border:0;font:inherit;box-shadow:none;touch-action:manipulation;transition:color .22s,scale .25s var(--out)}
+.paper-dial button:active{scale:.94}
+.paper-dial button:focus-visible,.paper-dial .paper-scale:has(:focus-visible){outline:2px solid #822616;outline-offset:0;border-radius:5px}
+.paper-play svg{display:block;width:10px;height:10px;fill:currentColor}
+.paper-play[aria-pressed=true],.paper-dial button:hover{color:#9b2317}
+.paper-play[aria-pressed=false] path+path,.paper-play[aria-pressed=true] path:first-child{display:none}
+.paper-scale{position:relative;flex:1;height:40px;display:flex;align-items:center;min-width:0;cursor:ew-resize}
+.engraved{display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;pointer-events:none}
+.engraved i{width:1px;height:var(--stroke);background:currentColor;opacity:.54;display:block;box-shadow:1px 0 #fffff382}
+.engraved i:nth-child(6n+1){opacity:.94}
+.engraved b{display:block;position:absolute;top:50%;left:var(--seek,50%);translate:-50% -50%;width:2.5px;height:16px;border-radius:2px;background:#b82719;box-shadow:1px 1px 1px #71400f36}
+.paper-scale input{position:absolute;left:-10px;top:0;width:calc(100% + 20px);height:100%;margin:0;padding:0;border:0;opacity:0;appearance:none;-webkit-appearance:none;cursor:inherit;touch-action:pan-y pinch-zoom}
+.paper-scale input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:38px}
+.paper-scale input::-moz-range-thumb{width:20px;height:38px;border:0}
+.paper-zero span{transition:opacity .18s}
+.paper-zero svg{width:18px;height:18px;position:absolute;opacity:0;rotate:-56deg;transition:rotate .35s var(--out),opacity .22s}
+.paper-zero:focus-visible span{opacity:0}.paper-zero:focus-visible svg{opacity:1;rotate:none}
+@media(hover:hover) and (pointer:fine){
+  .paper-zero:hover span{opacity:0}.paper-zero:hover svg{opacity:1;rotate:none}
+}
+@media(hover:none),(pointer:coarse){
+ .paper-host .paper-dial{opacity:.91;pointer-events:auto;translate:-50% -50%;font-size:11px}
+ .paper-dial button{min-height:42px}
+}
+@media(max-width:360px){.paper-dial{gap:6px}.paper-dial button{width:48px}.engraved i:nth-child(even){opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .paper-screen,.paper-dial,.paper-dial *{transition:none!important}
+}
+@media(forced-colors:active){
+ .paper-dial{background:Canvas;color:CanvasText}.paper-scale input{appearance:auto;opacity:1}.engraved{visibility:hidden}
+}
+@media print{.paper-screen,.paper-dial{display:none}}

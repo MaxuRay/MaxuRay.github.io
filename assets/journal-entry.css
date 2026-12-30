@@ -1,0 +1,40 @@
+/* Scoped preview link in the Maxr software history section */
+#highlights .mr-journal{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+ padding:clamp(32px,4.6vw,74px) clamp(24px,4.5vw,72px);
+ background:linear-gradient(120deg,#faefdc,#f1e0cc 65%,#deccb8);color:#251e19;
+ text-align:left;border-radius:8px;margin:28px 0 26px;
+}
+#highlights .mr-plate{
+ width:59%;aspect-ratio:1;position:absolute;pointer-events:none;left:75%;top:50%;transform:translate(-50%,-50%);z-index:-1;
+ background:url("./software-small.webp?v=e814741ee7894964") center/cover no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 18%);
+}
+#highlights .mr-note{max-width:58%;position:relative;min-width:0}
+#highlights .mr-note>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:600 12px/1.45 Manrope,"Microsoft YaHei",sans-serif;color:#9d2416;letter-spacing:.16em}
+#highlights .mr-note time{font:normal 13px/1.6 Consolas,monospace;letter-spacing:.04em;color:#615245}
+#highlights .mr-note h3{font:750 clamp(23px,2.38vw,40px)/1.45 Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",serif;color:#251e19;margin:16px 0 12px;letter-spacing:-.035em;text-wrap:balance}
+#highlights .mr-note p{font:500 15px/1.9 Manrope,"PingFang SC","Microsoft YaHei",sans-serif;color:#544638;margin:0;max-width:30em;text-wrap:pretty}
+#highlights .mr-note a{display:inline-flex;align-items:center;gap:16px;min-height:46px;margin-top:25px;font-size:14px;font-weight:650;background:#a52a1a;color:#fff7ec;padding:2px 20px;border-radius:3px;text-decoration:none}
+#highlights .mr-note a:hover{background:#862013}
+#highlights .mr-note a:focus-visible{outline:2px solid #912616;outline-offset:4px}
+#highlights .mr-note a>span[aria-hidden]{font-size:19px;line-height:1}
+@media(max-width:680px){
+ #highlights .mr-journal{padding:60% 20px 29px;justify-content:center;text-align:center}
+ #highlights .mr-plate{width:115%;left:50%;top:0;transform:translate(-50%,-24%);mask-image:linear-gradient(0deg,transparent 20%,#000 31%,#000 100%)}
+ #highlights .mr-note{max-width:100%}
+ #highlights .mr-note>div{justify-content:center;font-size:11px;gap:8px}
+ #highlights .mr-note time{font-size:12px}
+ #highlights .mr-note h3{font-size:clamp(18px,5.3vw,27px);margin:13px 0 9px}
+ #highlights .mr-note p{font-size:14px;max-width:22em}
+ #highlights .mr-note a{margin-top:18px}
+}
+#highlights .mr-journal{margin:26px 0 34px}
+#highlights .mr-note h3{max-width:none}
+#highlights .mr-note p{text-wrap:balance}
+#timeline .mr-calendar{margin:19px 0 0;display:flex;align-items:center;justify-content:flex-end}
+#timeline .mr-calendar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:14px;font-weight:650;text-decoration:none}
+#timeline .mr-calendar a:hover{color:var(--signal)}
+#timeline .mr-calendar a>span[aria-hidden]{font-size:19px;line-height:1}
+[data-theme="dark"] #highlights .mr-journal{filter:brightness(.92);color-scheme:light}
+@media(max-width:680px){#timeline .mr-calendar{justify-content:flex-start;margin-top:12px}#highlights .mr-journal{margin:20px 0 24px}}

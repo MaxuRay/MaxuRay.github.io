@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const { $, $$, pick, icon, go, show, dismiss, routes, quiet, setLabel, htmlEsc:esc }=Maxr;
-  const approved=["rayport", "rayorder", "raydisk", "rayguard", "raycore"];
+  const approved=["rayorder","raydisk","raycore","rayguard","rayport"];
   const apps=approved.map(id=>window.MAXR_APPS.find(a=>a.id===id)).filter(Boolean);
   if(!apps.length)return;
   const scene=$('.showcase'),visual=$('#visual'),details=$('#app-dialog'),list=$('#app-list');
@@ -27,6 +27,7 @@
       el.setAttribute('aria-pressed',String(!place));
       setLabel(el,(place?pick('切换到','Show '):pick('查看软件详情，','View details for '))+name(apps[n]));
     });
+    document.dispatchEvent(new CustomEvent('maxr:feature',{detail:{id:a.id,animate}}));
     if(animate&&!quiet.matches)$('#hero-text').animate([{opacity:.28,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
   }
   for(const [i,a] of apps.entries()){
@@ -60,7 +61,7 @@
     apps.forEach((a,i)=>{
       const b=document.createElement('button');
       b.className='entry';b.dataset.app=a.id;
-      b.innerHTML=image(a)+'<span class="entry-copy"><span class="entry-heading"><b>'+esc(name(a))+'</b><small>'+pick('维护中','Maintained')+'</small></span><span class="entry-desc">'+esc(pick(...a.desc))+'</span></span>'+icon('ne');
+      b.innerHTML=image(a)+'<span class="entry-copy"><span class="entry-heading"><b>'+esc(name(a))+'</b><small>'+pick('自用','Personal use')+'</small></span><span class="entry-desc">'+esc(pick(...a.desc))+'</span></span>'+icon('ne');
       b.onclick=()=>inspect(i,b);list.append(b);
     });
     filter();
@@ -90,14 +91,15 @@
   }
   routes.push(hash=>{
     if(hash.toLowerCase()==='oneray'){
-      activeDetails='oneray';openedBy=$('#portal-history');
+      activeDetails='oneray';openedBy=document.activeElement?.closest('[data-archive]')||$('#portal-history');
       document.title=pick('OneRay 睿 · 桌面门户历史 | Maxr','OneRay · Desktop portal archive | Maxr');
-      $('#app-content').innerHTML='<div class="product-head">'+image({id:'oneray'})+'<div><h2 id="product-title">'+pick('OneRay 睿 · 桌面门户','OneRay · Desktop portal')+'</h2><p>'+pick('已冻结 · 保留历史','Frozen · Archive')+'</p></div></div><p>'+pick('桌面门户曾集中提供软件入口和版本记录。现在可直接打开五款独立工具，家族沿革由睿核保存。','The portal brought app shortcuts and release notes together. The five tools now work independently. RayCore keeps the family history.')+'</p>';
+      $('#app-content').innerHTML='<div class="product-head">'+image({id:'oneray'})+'<div><h2 id="product-title">'+pick('OneRay 睿 · 桌面门户','OneRay · Desktop portal')+'</h2><p>'+pick('已冻结 · 保留历史','Frozen · Archive')+'</p></div></div><p>'+pick('这里曾是五款工具共用的入口。2026 年 12 月 27 日，我让桌面门户停在 v2.5.2.17。OneRay 这个名字留给整个家族，五款工具照常更新。','I froze the desktop portal at v2.5.2.17 on 27 December 2026. OneRay lives on as the family name, with five tools still in development.')+'</p>';
       showProduct('oneray');return true;
     }
     const app=apps.find(a=>a.id===hash.toLowerCase());
     if(app){activeDetails=app.id;choose(apps.indexOf(app),false);}
     if(!app)return false;
+    if(!openedBy)openedBy=document.activeElement?.closest('[data-detail]');
     const total=app.changes.length;
     const recent=[...app.changes].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
     const caption=pick('精选开发记录 · 共 '+total+' 条','Selected milestones · '+total+' total');
@@ -107,18 +109,18 @@
     const info=app.features.map(([title,body,en,detail])=>'<div><dt>'+esc(pick(title,en))+'</dt><dd>'+esc(pick(body,detail))+'</dd></div>').join('');
     const credit=app.id==='rayport'?$('.credit').outerHTML:'';
     $('#app-content').innerHTML='<div class="product-head">'+image(app)+'<div><h2 id="product-title">'+esc(name(app))+'</h2><p>'+esc(pick(...app.tag))+'　/　Windows　'+pick('维护中','Maintained')+'</p></div></div>'+
-      brief(app.id)+'<dl class="functions">'+info+'</dl>'+credit+(notes?'<h3>'+caption+'</h3><ol class="notes">'+notes+'</ol>'+openAll:'');
+      '<div id="play-scene"></div>'+brief(app.id)+'<dl class="functions">'+info+'</dl>'+credit+(notes?'<h3>'+caption+'</h3><ol class="notes">'+notes+'</ol>'+openAll:'');
     const all=$('#product-picks');
     if(all)all.onclick=()=>{
       if(requestedProduct)return;
       requestedProduct=app.id;dismiss();
     };
-    showProduct(app.id);document.title=name(app)+' | Maxr';
+    showProduct(app.id);window.MAXR_DEMO?.(app.id,$('#play-scene'));document.title=name(app)+' | Maxr';
     return true;
   });
   details.addEventListener('close',()=>{
     if(details.open)return;
-    document.title=pick('软件与程序设计 | Maxr','Software | Maxr');
+    window.updateShelfTitle?.();
     const appId=activeDetails,source=openedBy;
     activeDetails=openedBy=null;
     const requested=requestedProduct;
@@ -126,7 +128,8 @@
     if(!appId||$('dialog[open]'))return;
     if(requested===appId){showHighlights(appId);return}
     const target=source?.isConnected&&source.getClientRects().length?source:$('.piece[tabindex="0"]',visual);
-    if(!target)return;
+    if(!target||!target.getClientRects().length)return;
+    if(!target.matches(':focus-visible')&&target.matches('.piece'))target.classList.add('return-focus');
     target.focus({preventScroll:true});
     const rect=target.getBoundingClientRect();
     if(rect.top<0||rect.bottom>innerHeight||rect.left<0||rect.right>innerWidth)

@@ -157,7 +157,13 @@
   });
   document.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    if(e.target.closest('[data-about]')){e.preventDefault();go('about')}
+    const aboutLink=e.target.closest('[data-about]');
+    if(aboutLink){
+      e.preventDefault();
+      go('about');
+      // Touch activation can leave focus on the body after the menu collapses.
+      returnFocus=aboutLink;
+    }
     const copy=e.target.closest('[data-copy]');
     if(copy)copyLink(copy);
   });

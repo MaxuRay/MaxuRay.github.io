@@ -113,7 +113,7 @@
         <h2 id="gear-title" class="section-title" data-en="Camera kit">相机包里</h2>
         <div class="kit-actions">
           <a class="text-link return-photos" href="#collection"><span data-en="Back to photos">回到照片</span><svg class="ico i-up" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"></use></svg></a>
-          <a class="text-link equipment-link" href="./equipment.html?v=829aca1999f6cbc7"><span data-en="Larger view">放大查看</span><svg class="ico i-ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+          <a class="text-link equipment-link" href="./equipment.html?v=4eb59e7460bf6a70"><span data-en="Larger view">放大查看</span><svg class="ico i-ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></a>
         </div>
       </div>
       <div id="kit-stage">
@@ -160,5 +160,133 @@
     </div>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+// Shared by the catalogue and its photography-page host. One user-triggered
+// pulse can cross the edge of the drawing, a modal, and the embedded frame.
+function rfInstallFlash(host=false){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=null,last=-Infinity;
+ const clamp=n=>Math.min(1,Math.max(0,n));
+ function clear(){
+  const old=active;if(!old)return;
+  active=null;clearTimeout(old.timer);old.listeners.abort();
+  old.layer.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  old.layer.remove()
+ }
+ function shine(x,y,power,zoom,locate){
+  if(reduce.matches||document.hidden||performance.now()-last<535)return;
+  last=performance.now();clear();
+  const layer=document.createElement('div');
+  layer.className='rfFlashField';layer.setAttribute('aria-hidden','true');
+  layer.dataset.strength=power.toFixed(4);
+  // A manual non-interactive popover sits above the catalogue's modal, with
+  // no backdrop interaction, scroll lock or focus movement.
+  const top=typeof layer.showPopover==='function';
+  if(top)layer.setAttribute('popover','manual');
+  const at='var(--rf-flash-at)';
+  const origin=(u,v)=>(clamp(u)*100).toFixed(3)+'% '+(clamp(v)*100).toFixed(3)+'%';
+  const size=(20+power*59)*(1-.24*zoom);
+  const wash=.02+.965*power**1.3,glow=.2+.8*power**.65;
+  const white=(a,rgb='255,255,255')=>'rgba('+rgb+','+a.toFixed(4)+')';
+  const fill=white(wash,'251,253,255');
+  layer.style.cssText='position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;outline:none;border-radius:0;overflow:hidden;box-sizing:border-box;box-shadow:none;pointer-events:none;z-index:2147483647;isolation:isolate;opacity:1;transition:none;background:'+
+   'radial-gradient(circle '+size.toFixed(2)+'vmax at '+at+','+white(glow)+' 0%,'+white(glow*.96,'255,255,250')+' 17%,'+white(glow*.50,'255,254,247')+' 44%,'+white(glow*.17,'222,237,252')+' 73%,transparent 100%),'+fill;
+  const core=document.createElement('div');
+  core.style.cssText='position:absolute;inset:0;pointer-events:none;transform-origin:'+at+';background:'+
+   'radial-gradient(circle '+(8+power*23)+'vmax at '+at+','+white(.55+power*.45)+' 1%,'+white(glow*.90)+' 29%,'+white(.42*glow,'255,253,243')+' 53%,transparent 100%)';
+  layer.append(core);
+  // The photography page can still be scrolling to its anchor when the
+  // shutter is pressed. Keep both gradients registered to the lamp.
+  const listeners=new AbortController(),follow=(u,v)=>{
+    const pos=origin(u,v);
+    if(layer.style.getPropertyValue('--rf-flash-at')!==pos){layer.style.setProperty('--rf-flash-at',pos);core.style.transformOrigin=pos}
+  };
+  follow(x,y);
+  const update=()=>{const pos=locate();if(pos)follow(...pos)};
+  for(const name of ['scroll','resize'])window.addEventListener(name,update,{capture:true,passive:true,signal:listeners.signal});
+  (top?document.body:document.querySelector('dialog[open]')||document.body).append(layer);
+  if(top)try{layer.showPopover()}catch{layer.removeAttribute('popover')}
+  const total=Math.round(315+270*power);
+  const fade=layer.animate([
+    {opacity:1,offset:0},{opacity:1,offset:.26,easing:'cubic-bezier(.34,0,.24,1)'},
+    {opacity:.23,offset:.62,easing:'ease-out'},{opacity:0,offset:1}
+  ],{duration:total,fill:'both'});
+  const burst=core.animate([{transform:'scale(.21)',opacity:.88},{transform:'scale(1.04)',opacity:1,offset:.25},
+      {transform:'scale(1.48)',opacity:0}],{duration:total,easing:'cubic-bezier(.22,.68,.25,1)',fill:'both'});
+  // Deliver the full exposure first. A cold compositor may need several
+  // frame intervals to rasterise a viewport-wide gradient for the first time.
+  for(const a of [fade,burst]){a.pause();a.currentTime=0}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(active?.layer===layer)for(const a of [fade,burst]){
+    if(a.currentTime===0)a.play()
+   }
+  }));
+  const finish=()=>{if(active?.layer===layer)clear()};
+  active={layer,listeners,update,timer:setTimeout(finish,total+200)};
+  fade.onfinish=finish;
+  return active
+ }
+ window.addEventListener('pagehide',clear);
+ window.addEventListener('hashchange',clear);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+ reduce.addEventListener('change',clear);
+ if(host){
+  window.addEventListener('message',e=>{
+   if(e.data?.type!=='maxr:v1-flash')return;
+   if(e.origin!==location.origin&&!(location.protocol==='file:'&&e.origin==='null'))return;
+   const frame=document.getElementById('kit-view');
+   if(!frame||e.source!==frame.contentWindow)return;
+   const {x,y,power,zoom,stamp,move}=e.data,r=frame.getBoundingClientRect();
+   if(![x,y,power,zoom].every(n=>Number.isFinite(n)&&n>=0&&n<=1)||!r.width||!r.height)return;
+   if(r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth)return;
+   if(!Number.isFinite(stamp))return;
+   if(move){
+    if(active?.point?.stamp===stamp){
+     Object.assign(active.point,{x,y});active.update()
+    }
+    return
+   }
+   const point={x,y,stamp};
+   const fromFrame=()=>{
+    const box=frame.getBoundingClientRect();
+    return [(box.left+point.x*box.width)/innerWidth,(box.top+point.y*box.height)/innerHeight]
+   };
+   const field=shine(...fromFrame(),power,zoom,fromFrame);
+   if(field)field.point=point
+  });
+  return
+ }
+ return (source,power,zoom)=>{
+  if(reduce.matches||!source)return;
+  const fromHead=()=>{
+   const r=source.getBoundingClientRect();
+   return [clamp((r.left+r.width/2)/innerWidth),clamp((r.top+r.height/2)/innerHeight)]
+  };
+  let [x,y]=fromHead();
+  if(parent!==window&&document.documentElement.hasAttribute('data-in-album')){
+   const stamp=performance.now(),target=location.protocol==='file:'?'*':location.origin;
+   if(stamp-last<535)return;
+   last=stamp;
+   const send=move=>parent.postMessage({type:'maxr:v1-flash',x,y,power,zoom,stamp,move},target);
+   send(false);
+   // Reuse the lamp's running animation. Only report actual motion inside
+   // the frame (for example while the chosen plate finishes sliding in).
+   return ()=>{
+    if(last!==stamp||!source.isConnected)return;
+    const [u,v]=fromHead();
+    if(Math.abs(x-u)*innerWidth<.5&&Math.abs(y-v)*innerHeight<.5)return;
+    x=u;y=v;send(true)
+   }
+  }
+  const field=shine(x,y,power,zoom,fromHead);
+  return ()=>{if(field&&field===active)field.update()}
+ }
+}
+
+
+rfInstallFlash(true)
+})();
+</script>
 </body>
 </html>

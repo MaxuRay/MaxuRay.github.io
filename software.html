@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="zh-CN" data-page="software">
 <head>
-<meta name="maxr-version" content="3.1.24.0">
   <meta charset="utf-8">
 <script>if(location.protocol!=="file:"){for(const n of ["manrope","instrument-italic"]){const l=document.createElement("link");l.rel="preload";l.as="font";l.href="./assets/fonts/"+n+".woff2";l.type="font/woff2";l.crossOrigin="anonymous";document.head.append(l)}}</script>
-
-
-
+  <meta name="maxr-version" content="3.1.27.0">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
@@ -40,21 +37,37 @@
   
   <script defer src="./assets/speed/navigation-2d31e3b4e5423dee.js"></script>
   <script defer src="./assets/catalog.js?schema=2"></script>
-  <script defer src="./assets/editions.js?v=ea563c5057629902"></script>
-  <script defer src="./assets/speed/duet-26471c10ae923cab.js"></script>
+  <script defer src="./assets/editions.js?v=4fca745c04f576cc"></script>
+  <script defer src="./assets/duet.js?v=b2bc83c8e674cec0"></script>
   <script defer src="./assets/speed/light-9351822116d81275.js"></script>
-  <script defer src="./assets/events.js?v=ec9ca37beec1dda1"></script>
-  <script defer src="./assets/speed/scenes-e6f3071c985c4d25.js"></script>
-  <script defer src="./assets/software.js?v=94c2769ee0b8c7cb"></script>
-  <script defer src="./assets/speed/tide-42ed7aff6a8872bf.js"></script>
-  <script defer src="./assets/speed/book-touch-15c9b433b01b068d.js"></script>
+  <script defer src="./assets/events.js?v=27577279299523eb"></script>
+  <script defer src="./assets/scenes.js?v=04e3624741a2a2ca"></script>
+  <script defer src="./assets/software.js?v=562541dae79794ad"></script>
+  <script defer src="./assets/tide.js?v=93467ff23664da3a"></script>
+  <script defer src="./assets/details.js?v=92626ee98b47a9ce"></script>
+  <script defer src="./assets/book-touch.js?v=c0da8a6e104d96a0"></script>
   <link rel="stylesheet" href="./assets/journal-entry.css?v=9638fd3d9be2d23e">
   <script defer src="./assets/speed/journal-link-6876207d4cec3227.js"></script>
   <link rel="stylesheet" href="./assets/paper.css?v=4b5f3f31612a36e5">
   <script defer src="./assets/speed/paper-6fd064828d06eb3c.js"></script>
-<link rel="stylesheet" href="./assets/ledger.css?v=cfb94ce6f8e89fde"><script defer src="./assets/ledger.js?v=dbf480560b74acd6"></script><link rel="stylesheet" href="./assets/entry.css?v=484f85e3a0cb243c">
-  <script defer src="./assets/entry.js?v=5aa302475d524f8b"></script>
+<link rel="stylesheet" href="./assets/ledger.css?v=cfb94ce6f8e89fde"><script src="./assets/history.js?v=bdcab221d5b24f7a"></script><script defer src="./assets/ledger.js?v=dbf480560b74acd6"></script><link rel="stylesheet" href="./assets/entry.css?v=484f85e3a0cb243c">
+  <script defer src="./assets/entry.js?v=fc43a191d551fe17"></script>
 <!-- Retain assets/touch.js for pre-V20 bookmarks and cached pages. -->
+  <style id="app-inks">#app-dialog[data-product=rayorder]{--wash:#0D6E6E;--on-wash:#fff}
+:root[data-theme=dark] #app-dialog[data-product=rayorder]{--wash:#5EEAD4;--on-wash:#000}
+#app-dialog[data-product=raydisk]{--wash:#905B0A;--on-wash:#fff}
+:root[data-theme=dark] #app-dialog[data-product=raydisk]{--wash:#F4C45F;--on-wash:#000}
+#app-dialog[data-product=raycore]{--wash:#AD3D2F;--on-wash:#fff}
+:root[data-theme=dark] #app-dialog[data-product=raycore]{--wash:#FA8268;--on-wash:#000}
+#app-dialog[data-product=rayguard]{--wash:#5045AD;--on-wash:#fff}
+:root[data-theme=dark] #app-dialog[data-product=rayguard]{--wash:#9EA5FF;--on-wash:#000}
+#app-dialog[data-product=rayport]{--wash:#41454D;--on-wash:#fff}
+:root[data-theme=dark] #app-dialog[data-product=rayport]{--wash:#DBDFE5;--on-wash:#000}</style>
+  <link rel="stylesheet" href="./assets/details.css?v=0d16ec7c3ebd34d2">
+  <link rel="stylesheet" href="./assets/journey.css?v=ef956cf03e45170d">
+  <link rel="stylesheet" href="./assets/tide-hd.css?v=6c490eec18a84e29">
+  <script defer src="./assets/journey.js?v=427c825fd68420a0"></script>
+  <script defer src="./assets/updates.js?v=3d0fc3d7b67c84f4"></script>
 <style>
 .or-launch{margin-block:clamp(40px,5.6vw,90px);color:var(--ink);text-align:left}
 .or-launch h2{font-size:clamp(22px,2.7vw,48px);font-weight:680;letter-spacing:-.045em;line-height:1.25;margin:0 0 10px}
@@ -74,62 +87,6 @@
 .or-launch footer{border-top:1px solid var(--line);padding:15px 0;color:var(--secondary);font:500 13px/1.7 var(--sans)}
 @media(max-width:1090px){.or-launch .or-grid{grid-template-columns:1fr 1fr;row-gap:24px}}
 @media(max-width:610px){.or-launch .or-grid{grid-template-columns:1fr}.or-launch .or-desc{margin:8px 0 12px}}
-</style><style>/* Standalone editions share one hue with their parent application. */
-#release-view,.rm-product{--rm-line:var(--line);color:var(--ink);text-align:left;font:550 14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
-#release-view{margin:0 0 30px;min-width:0}
-#release-filters,.rm-filter,.rm-version,.rm-title,.rm-who,.rm-rc b{display:flex;align-items:center}
-#release-filters{gap:8px 26px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
-.rm-filter{gap:8px;min-height:36px;border-bottom:2px solid transparent;color:var(--secondary);font-size:14px}
-.rm-filter[aria-pressed=true],.rm-filter:hover:not(:disabled){border-color:currentColor;color:var(--ink)}
-.rm-filter:disabled{opacity:.58;cursor:default}.rm-filter b{font-size:13px}
-.rm-mark{display:inline-block;flex-shrink:0;width:9px;height:9px;border-radius:50%;background:currentColor;color:var(--software,currentColor)}
-.rm-shape-stable,.rm-shape-legacy{border-radius:1px;transform:rotate(45deg)}
-.rm-shape-site{border-radius:1px}.rm-shape-rc,.rm-shape-legacy{background:transparent;border:2px solid currentColor}
-#iterations .edition-paper{background:transparent;padding-inline:0;margin-inline:0;border-radius:0}
-#iterations #iteration-count{margin-left:0}
-#iterations .section-title{font-family:'Noto Serif SC','Songti SC',serif;letter-spacing:.03em}
-#iterations .edition-top{grid-template-columns:21% minmax(0,1fr);gap:3%}
-@media(max-width:760px){#iterations .edition-top{grid-template-columns:1fr;gap:14px}}
-.rm-product .rm-main{grid-template-columns:1fr auto 14px;gap:10px}
-.rm-product .rm-desc{grid-row:2;grid-column:1/-1}
-.rm-product .rm-rc{grid-template-columns:1fr auto}
-.rm-product .rm-rc>span{grid-column:1/-1;grid-row:2}
-.rm-logo{width:36px;height:36px;object-fit:contain}
-#iterations .series-choice{grid-template-columns:36px auto 1fr;gap:2px 8px}
-#iterations .series-choice img{grid-row:1/3}#iterations .series-choice b{grid-column:2/4;font-size:19px}
-#iterations .series-choice span{overflow-wrap:anywhere}
-#iterations .series-choice i{grid-column:2}
-.rm-title{margin:24px 0 0;justify-content:space-between;border-bottom:1px solid var(--ink);padding:0 0 14px}
-.rm-title h3{font:750 28px/1.3 'Noto Serif SC','Songti SC',serif;letter-spacing:.03em}
-.rm-title span,.rm-main time,.rm-version,.rm-rc small,.rm-cap,.rm-empty{font-size:13px;color:var(--secondary)}
-.rm-row{border-bottom:1px solid var(--rm-line)}
-.rm-main,.rm-rc{display:grid;grid-template-columns:20% minmax(0,1fr) auto 20px;align-items:center;gap:16px;padding:19px 4px;cursor:pointer;list-style:none}
-.rm-main::-webkit-details-marker{display:none}
-.rm-who,.rm-version,.rm-rc b{gap:10px}.rm-who b{font-size:15px}
-.rm-version{flex-wrap:wrap}.rm-version strong{font-weight:750;font-size:18px;color:var(--ink)}
-.rm-text{display:block;color:var(--secondary);margin-top:5px;overflow-wrap:anywhere;white-space:normal}
-.rm-chevron{width:9px;height:9px;transform:rotate(45deg);border-right:1.5px solid;border-bottom:1.5px solid;justify-self:center}
-.rm-row[open] .rm-chevron{transform:rotate(225deg)}
-.rm-body{margin:0 0 18px calc(20% + 16px);padding:12px 20px;background:var(--fog);border-radius:10px;overflow-wrap:anywhere}
-.rm-rc{grid-template-columns:145px 1fr auto auto;border-top:1px solid var(--line);gap:12px;padding:11px 0;font-size:13px;cursor:auto}
-.rm-rc button,.rm-link,.rm-more{font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.rm-link{margin-left:18px}.rm-cap{margin:0 0 9px}.rm-more{display:block;margin:20px auto}.rm-empty{padding:22px 0}
-.rm-product{margin:14px auto;padding:10px 0}.rm-product>summary{cursor:pointer;font-weight:650}
-.rm-product .rm-body{margin-left:0}
-@media(max-width:920px){
-.rm-body{margin-left:0}#iterations .series-choice{grid-template-columns:26px auto 1fr;gap:3px 5px}
-.rm-logo{width:26px;height:26px}.rm-rc{grid-template-columns:1fr auto}.rm-rc>span{grid-column:1/-1;grid-row:2}.rm-rc button{text-align:left}
-}
-@media(max-width:680px){
-.rm-main,.rm-product .rm-main{grid-template-columns:minmax(0,1fr) auto 14px;gap:11px;padding:14px 1px}
-.rm-desc{grid-row:2;grid-column:1/-1}.rm-body{padding:12px}.rm-title h3{font-size:22px}
-.rm-filter{font-size:12px;gap:6px}.rm-filter b,.rm-cap,.rm-title span{font-size:11px}
-#release-filters{gap:0 15px}.rm-text{font-size:13px}#iterations .series-choice b{font-size:14px}
-}
-
-.site-family-line,.site-family-line>div,.site-family-line button{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.site-family-line{justify-content:space-between;border-top:1px solid var(--line);font-size:14px;padding:20px 0}
-.site-family-line button{padding:7px 12px;border-radius:9px;background:var(--fog)}
 .or-launch footer{display:block;margin:0;min-height:0;max-width:none}
 .or-launch .or-edition{font-size:12px;letter-spacing:.12em;display:flex;align-items:center;gap:12px;font-weight:720;margin-bottom:13px;color:var(--secondary)}
 .or-launch .or-edition:before{content:"";width:8px;height:8px;border-radius:50%;background:#2c9d80;box-shadow:13px 0 #3287cb,26px 0 #8395b0,39px 0 #965ad5;margin-right:39px}
@@ -137,7 +94,7 @@
 .or-launch .or-links a{transition:background .2s ease,color .2s ease}
 .or-launch .or-links a:first-child:hover{background:color-mix(in srgb,var(--tone) 34%,var(--paper))}
 .or-launch:target{scroll-margin-top:100px}
-</style><style>
+
  .or-actions{display:flex;align-items:center;gap:clamp(8px,1vw,18px);justify-content:flex-end;flex-wrap:wrap}
  .or-jump{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:30px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:680;white-space:nowrap;line-height:1.5}
  .or-jump:hover{background:var(--secondary)}
@@ -146,7 +103,9 @@
  @media(max-width:1160px){.or-actions{flex-direction:column-reverse;align-items:flex-end;gap:5px}.or-actions .trial-more{font-size:12px}.or-jump{font-size:13px;padding:8px 11px}}
  @media(max-width:700px){#try-one .trial-head{align-items:center}.or-actions .trial-more{display:none}}
  @media(max-width:380px){.or-jump{gap:3px;padding:8px;font-size:12px}}
- </style></head>
+ </style>
+<link rel="stylesheet" href="./assets/study.css?v=a00bb5a810b7ee90">
+</head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M21.5 12h-19M11 3.5 2.5 12l8.5 8.5"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M2.5 12h19M13 3.5l8.5 8.5-8.5 8.5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21.5v-19M3.5 11 12 2.5l8.5 8.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2.5v19M3.5 13l8.5 8.5 8.5-8.5"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m16 4-8 8 8 8"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16l5 5M7.2 10.5h6.6M10.5 7.2v6.6"/></symbol><symbol id="i-reduce" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16l5 5M7.2 10.5h6.6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol><symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4M8.6 10.3l-2.4 2.4a4 4 0 1 0 5.6 5.6l2.45-2.45m-4.5-7.7 2.45-2.45a4 4 0 1 1 5.6 5.6l-2.4 2.4"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke="none" d="M12 2.8a9.2 9.2 0 0 1 0 18.4Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" stroke-width="1.6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.7 3.7v16.6L20 12Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></symbol><symbol id="i-fast" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.77-.25.77-.55v-2.17c-3.15.68-3.81-1.33-3.81-1.33-.51-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1 1.74 2.65 1.24 3.3.95.1-.73.39-1.23.71-1.52-2.51-.28-5.15-1.25-5.15-5.58 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.12-3 0 0 .95-.31 3.1 1.16a10.77 10.77 0 0 1 5.66 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.56.24 2.71.12 3a4.35 4.35 0 0 1 1.16 3.04c0 4.34-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.15c0 .3.21.66.78.55A11.3 11.3 0 0 0 12 .9Z"/></symbol></defs></svg>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
@@ -204,9 +163,78 @@
  </div>
  <div id="try-notes">
   <span data-en="These demos use sample data and leave your computer unchanged.">网页演示使用示例数据，不会改动电脑上的文件或设置。</span>
+  <a href="#journey" data-en="Five-tool demo">五款工具联动</a>
+  <a href="#site-log" data-site-log aria-haspopup="dialog" data-en="Website changes">网站升级日志</a>
   <a href="#covers" class="open-covers" data-en="Paper covers">纸艺封面</a>
   <a href="#highlights" data-software-journal><span data-en="Read the journal">开发手记</span><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a>
  </div>
+<section id="journey" aria-labelledby="jr-title" data-stage="ready">
+  <div class="jr-heading">
+   <div>
+    <p class="jr-overline">OneRay <i>/</i> <span data-en="Five tools, one task">五款工具联动</span></p>
+    <h2 id="jr-title" data-en="Archived. Can I unplug the drive?">照片归档后，硬盘能拔了吗？</h2>
+   </div>
+   <button type="button" id="jr-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1-.4 5M5 4v5h5"/></svg><span data-en="Restart">重新开始</span></button>
+  </div>
+  <div class="jr-layout">
+   <figure class="jr-scene" aria-hidden="true">
+    <div class="jr-paper"></div>
+    <svg class="jr-route" viewBox="0 0 600 315" fill="none">
+     <path d="M204 161c53 0 54-22 93-22s47 22 97 22"/>
+     <path class="jr-stroke" d="M204 161c53 0 54-22 93-22s47 22 97 22" pathLength="1"/>
+     <path class="jr-mark" d="m367 153 10 7-11 6"/>
+    </svg>
+    <div class="jr-backing"></div>
+    <div class="jr-print"><img loading="lazy" alt="" src="./assets/photos/skyline-sm.webp" width="760" height="507"><i>01</i></div>
+    <div class="jr-drive">
+     <span class="jr-light"></span>
+     <b>SSD</b><i>02</i>
+     <div class="jr-grooves"></div>
+     <span class="jr-port"></span>
+    </div>
+    <div class="jr-copy"><img loading="lazy" alt="" src="./assets/photos/skyline-sm.webp" width="760" height="507"></div>
+    <div class="jr-caption"><span>DSC_2208.CR3</span><span>ARCHIVE &nbsp; / &nbsp; 02</span></div>
+   </figure>
+   <div class="jr-control">
+    <div class="jr-step"><img id="jr-icon" src="./assets/apps/rayguard-glass.png?v=fda1e6db5913c06b" width="31" height="31" alt=""><strong id="jr-app"></strong><span id="jr-step"></span></div>
+    <div class="jr-progress" aria-hidden="true"><i></i></div>
+    <div class="jr-copyblock" role="status" aria-atomic="true">
+     <h3 id="jr-status"></h3>
+     <p id="jr-explain"></p>
+    </div>
+    <div id="jr-options">
+     <label><input type="checkbox" id="jr-path" checked><span data-en="Track the original file">追踪原片路径</span></label>
+     <label><input type="checkbox" id="jr-backup" checked><span data-en="Verify cloud backup">核验云端备份</span></label>
+    </div>
+    <div id="jr-checks" hidden>
+     <button type="button" id="jr-track"><span data-en="Original file">原片路径</span><b></b></button>
+     <button type="button" id="jr-cloud"><span data-en="Cloud backup">云端备份</span><b></b></button>
+    </div>
+    <div id="jr-actions">
+     <button type="button" id="jr-primary"></button>
+     <button type="button" id="jr-secondary" hidden></button>
+    </div>
+   </div>
+  </div>
+  <div class="jr-notes">
+   <span data-en="Simulation only. No device access or uploads.">仅用示例数据，不读写设备，不上传照片。</span>
+   <button type="button" id="jr-task" aria-expanded="false" aria-controls="jr-drawer">
+    <img width="22" height="22" src="./assets/apps/raycore-glass.png?v=2ff98abdfc53c8ae" alt=""><span data-en="RayCore · Task history">睿核 · 任务记录</span><i></i>
+   </button>
+   <button type="button" id="jr-sync" aria-expanded="false" aria-controls="jr-drawer">
+    <img width="22" height="22" src="./assets/apps/rayport-glass.png?v=9f15a2c68ff4103b" alt=""><span data-en="RayPort · Sync log">睿港 · 同步日志</span><i></i>
+   </button>
+  </div>
+  <section id="jr-drawer" hidden aria-labelledby="jr-drawer-title">
+   <div class="jr-drawer-head">
+    <h3 id="jr-drawer-title"></h3>
+    <label id="jr-filter"><input type="checkbox" id="jr-pending"><span data-en="Pending only">只看待核验</span></label>
+   </div>
+   <p id="jr-hint"></p>
+   <ol id="jr-rows"></ol>
+  </section>
+ </section>
+
  <section class="or-launch" id="launch-2027">
 <div class="or-edition">01 JAN 2027 &nbsp; / &nbsp; FIRST RELEASE</div><h2><span data-en="OneRay Series · New Year’s Day 2027 · Commemorative Launch Edition">2027 元旦 · OneRay Series 首发纪念版</span></h2>
 <p><span data-en="Windows x64 · Four standalone apps. No RayCore installation required.">Windows x64 · 四款独立版，无需安装睿核。</span></p>
@@ -225,12 +253,13 @@
   <div>
    <h2 id="trial-history-title" data-en="OneRay over time">OneRay 的迭代记录</h2>
    <p id="try-stats"></p>
+   <button type="button" id="jr-new" data-ray="versions::2027-01-01" data-en="44 added on 2027-01-01 ↗">1 月 1 日新增 44 条 ↗</button>
   </div>
   <div class="trial-plot"><a href="#iterations" id="try-chart" data-inspect="all">
    <canvas id="try-dots" aria-hidden="true"></canvas>
    <div id="try-read" role="status"></div>
   </a>
-  <button type="button" id="try-layout" aria-controls="try-dots">看分布</button></div><div class="history-actions"><button type="button" id="try-versions">查版本</button><a href="#iterations" data-inspect="all" data-en="All iterations">全部迭代</a><a href="#timeline" data-inspect="line" id="try-line">家族时间树</a></div>
+  <button type="button" id="try-layout" aria-controls="try-dots">看分布</button></div><div class="history-actions"><button type="button" id="try-versions">查版本</button><a href="#iterations" data-inspect="all" data-en="Full chart">迭代点阵</a><a href="#timeline" data-inspect="line" id="try-line">家族时间树</a></div>
  </section>
 </div>
   <div id="covers">
@@ -264,11 +293,11 @@
                 <ellipse cx="370" cy="275" rx="271" ry="134" stroke-width="1"/>
               </g>
             </svg></div>
-            <div class="glyph ray-ro"><img src="./assets/apps/rayorder.webp" alt="" width="256" height="256"></div>
-            <div class="glyph ray-rd"><img src="./assets/apps/raydisk.webp" alt="" width="256" height="256"></div>
-            <div class="glyph ray-rc"><img src="./assets/apps/raycore.webp" alt="" width="256" height="256"></div>
-            <div class="glyph ray-rp"><img src="./assets/apps/rayport.webp" alt="" width="256" height="256"></div>
-            <div class="glyph ray-rg"><img src="./assets/apps/rayguard.webp" alt="" width="256" height="256"></div>
+            <div class="glyph ray-ro"><img src="./assets/apps/rayorder-glass.png?v=c4b84c4aa07797f1" alt="" width="256" height="256"></div>
+            <div class="glyph ray-rd"><img src="./assets/apps/raydisk-glass.png?v=03be5ee661de9fb7" alt="" width="256" height="256"></div>
+            <div class="glyph ray-rc"><img src="./assets/apps/raycore-glass.png?v=2ff98abdfc53c8ae" alt="" width="256" height="256"></div>
+            <div class="glyph ray-rp"><img src="./assets/apps/rayport-glass.png?v=9f15a2c68ff4103b" alt="" width="256" height="256"></div>
+            <div class="glyph ray-rg"><img src="./assets/apps/rayguard-glass.png?v=fda1e6db5913c06b" alt="" width="256" height="256"></div>
             <div class="glyph ray-r"><img src="./assets/apps/oneray.webp" alt="" fetchpriority="high" width="256" height="256"></div>
           </div>
         </div>
@@ -284,7 +313,7 @@
       <a class="door" href="#lab" aria-label="进入 Maxr Lab 个人实验室" data-label-en="Explore Maxr Lab">
         <div class="cover-art lab-art" aria-hidden="true"><canvas id="lumen"></canvas></div>
         <div class="caption">
-          <div><h2 lang="en">Maxr <em>Lab</em></h2><p><b data-en="Experiments">个人实验室</b><span class="line-note" data-en="Try the slider and typing demos">试试波纹滑块和打字节奏</span></p></div><span class="enter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></span>
+          <div><h2 lang="en">Maxr <em>Lab</em></h2><p><b data-en="Experiments">个人实验室</b><span class="line-note" data-en="Explore the slider and three input modes">试试波纹滑块和三种输入方式</span></p></div><span class="enter"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></span>
         </div>
       </a>
       <nav class="fast-path" aria-label="实验室项目" data-label-en="Lab projects">
@@ -321,7 +350,7 @@
         </div>
       </div>
       <div class="installation" role="group" aria-label="选择软件后，点中间的图标查看详情" data-label-en="Select an app. Click the central icon for details." id="visual"></div>
-      <a href="#iterations" class="iteration-jump"><strong>886</strong><span data-en="version entries">条版本记录</span><i aria-hidden="true"></i></a><div class="show-controls">
+      <a href="#iterations" class="iteration-jump"><strong>890</strong><span data-en="version entries">条版本记录</span><i aria-hidden="true"></i></a><div class="show-controls">
         <button class="icon-btn" id="previous" aria-label="上一款软件" data-label-en="Previous app"><svg class="ico i-left" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"></use></svg></button>
         <div class="family-picker" role="group" aria-label="切换精选软件" data-label-en="Featured tool"></div><span id="product-number"></span>
         <button class="icon-btn" id="following" aria-label="下一款软件" data-label-en="Next app"><svg class="ico i-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></button>
@@ -358,7 +387,7 @@
       </div>
       <div class="edition-paper">
         <div class="edition-top">
-          <div class="iteration-count"><p id="count-subject" data-en="All of OneRay">OneRay 全家族</p><strong id="iteration-count">886</strong><span data-en="entries">条版本登记</span><p class="range-sub" id="range-sub"></p></div>
+          <div class="iteration-count"><p id="count-subject" data-en="All of OneRay">OneRay 全家族</p><strong id="iteration-count">890</strong><span data-en="entries">条版本登记</span><p class="range-sub" id="range-sub"></p></div>
           <div class="dot-space">
             <canvas id="word-dots" aria-hidden="true"></canvas>
             <div class="day-plot" id="day-plot" hidden></div>
@@ -371,12 +400,12 @@
         <span data-en="The site continues the desktop portal’s work">网站承接桌面门户的作品展示与开发手记</span>
         <div><button type="button" data-ray="versions:F:"><span data-en="OneRay">OneRay 睿</span> <b>64</b></button>
         <span aria-hidden="true">→</span>
-        <button type="button" data-ray="versions:W:">Maxr.work <b>12</b></button></div>
+        <button type="button" data-ray="versions:W:">Maxr.work <b>16</b></button></div>
       </div><p class="source-note" id="count-note"></p><div class="ray-rail"><button type="button" class="ray-link" data-ray="versions::" id="ray-releases" data-en="Browse selected entries ↗">翻阅所选版本 ↗</button><button type="button" class="ray-link" data-ray="days" data-en="Compare by day">按日对照事件</button><button type="button" class="ray-link" data-ray="stories" data-en="Research notes">考证手记</button></div>
     </section>
     <section id="timeline" class="inner section-space" aria-labelledby="history-title">
       <div class="section-top"><h2 class="section-title" id="history-title" data-en="The OneRay family tree">家族时间树</h2>
-        <a id="portal-history" class="text-link" data-archive href="#oneray"><span data-en="Desktop portal archive">旧门户档案</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></a>
+        <a id="portal-history" class="text-link" data-archive href="#oneray"><span data-en="OneRay portal archive">OneRay 睿档案</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></a>
       </div>
       <div class="chronicle">
         <div class="map-head">
@@ -393,9 +422,13 @@
       <div class="aside-copy">
         <p class="kicker" data-en="One family, five colors">一束光，五种颜色</p>
         <h2 id="design-title">Ray UI</h2>
-        <p data-en="I gave each app its own color so I could pick it out on the taskbar. Pick an icon, then drag the glass along the light.">图标缩到任务栏那么小，我习惯先看颜色。选一个图标，沿着光带拖动玻璃，看看它怎样折射这道光。</p>
+        <p data-en="I gave each app its own color so I could pick it out on the taskbar. Pick an icon, compare its light and dark colors and drag the glass across the light.">图标缩到任务栏那么小，我习惯先看颜色。选一款软件，切换浅色和深色，拖动玻璃看看光线的变化。</p>
         <div class="ui-swatches" role="group" aria-label="选择软件主题色" data-label-en="Choose the app color"></div>
         <div class="ui-name" aria-live="polite"></div>
+          <div class="ink-samples" role="group" aria-label="预览桌面应用主题色" data-label-en="Preview desktop app colors">
+            <button type="button" data-ink="light"><i></i><span data-en="Light">浅色</span><code></code></button>
+            <button type="button" data-ink="dark"><i></i><span data-en="Dark">深色</span><code></code></button>
+          </div>
       </div>
       <div class="material">
         <div id="material-track" aria-label="拖动查看玻璃效果" data-label-en="Explore the lens">
@@ -433,44 +466,69 @@
   </div>
   <div class="collection" id="lab" hidden>
     <section class="experiment wrap" id="tide" aria-labelledby="tide-title">
-      <div class="tide-stage" data-skin="1" data-light="false" data-fast="false">
+      <div class="tide-stage" data-skin="0" data-light="false" data-fast="false">
         <div class="tide-info">
-          <div class="series-line"><h1 lang="en">Maxr <em>Lab</em></h1><span data-en="Wave slider">波纹滑块</span></div>
-          <div class="tide-names"><h2 id="tide-title">Tide</h2><span data-en="for Codex">潮汐</span></div>
-          <p data-en="Drag the slider to change the reasoning level. Watch the wave shift as you try each skin.">拖一拖滑块，看看不同的思考强度怎样改变波纹。换一套皮肤，水面也会跟着变。</p>
-          <div class="skin-picker" role="group" aria-label="潮汐皮肤" data-label-en="Tide skins">
-            <button data-skin="0"><i></i><span data-en="Original">原版</span></button>
-            <button data-skin="1"><i></i><span data-en="Sunset">晚霞</span></button>
-            <button data-skin="2"><i></i><span data-en="Strings">弦波</span></button>
-          </div>
+          <div class="series-line"><h1 lang="en">Maxr <em>Lab</em></h1><span data-en="Effort panel and Control Center">强度面板与控制中心</span></div>
+          <div class="tide-names"><h2 id="tide-title">Tide</h2><small class="lab-product-version" data-lab-id="tide">v3.0.0-preview.2</small><span data-en="for Codex">潮汐</span></div>
+          <p data-en="Drag to adjust effort. In Control Center, try changing the waves, model or team.">拖动滑钮调整思考强度。在控制中心切换波浪效果、模型和团队，再回来看面板的变化。</p>
+          <button type="button" id="tc-open" aria-controls="tide-center" data-en="Open Control Center ↓">体验控制中心 ↓</button>
         </div>
-        <div class="tide-desk">
-          <div class="play-tools">
-            <button type="button" class="icon-btn" id="wave-theme" aria-label="切换面板明暗" data-label-en="Toggle panel theme"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-theme"></use></svg></button>
-            <button type="button" class="icon-btn" id="play"></button>
-          </div>
-          <div class="tide-center">
-            <div id="instrument">
-              <canvas id="wave" aria-hidden="true"></canvas>
-              <button type="button" id="fast" aria-pressed="false" aria-label="快速模式" data-label-en="Fast mode"><svg aria-hidden="true" viewBox="0 0 32 32"></svg></button>
-              <button type="button" id="team-control" class="mini-pop" aria-expanded="false" aria-controls="instrument-pop" data-en="Team">团队</button>
-              <strong id="level-name">Extra High</strong>
-              <button type="button" class="mini-pop" id="paint" aria-label="选择皮肤" data-label-en="Choose a skin" aria-expanded="false" aria-controls="instrument-pop">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M25 14.5C25 8.6 20.4 6 15.6 6 9 6 5.3 11 5.3 16.1S9.5 26 14.8 26c3.2 0 3-1.8 2.1-3.8-1.7-3.9 2.3-3.7 4-3.7 2.6 0 4.1-1.5 4.1-4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10.4" cy="15" r="1.65" fill="#5be2de"/><circle cx="14" cy="10.9" r="1.65" fill="#82b8ff"/><circle cx="19.8" cy="12.1" r="1.65" fill="#ff8bba"/></svg>
-              </button>
-              <button type="button" id="restore-tide" aria-label="重置演示" data-label-en="Reset preview"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6.3 6v6.3h6.2 M6.3 12a9.65 9.65 0 1 1 .7 9.4" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button type="button" class="mini-pop" id="model-choice" aria-controls="instrument-pop" aria-expanded="false"><span>GPT-6.3 Astra</span><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></button>
-              <div class="water-panel">
-                <div class="disc"><span></span></div>
-                <input id="power" type="range" min="0" max="6" step="1" value="3" aria-label="思考强度" data-label-en="Reasoning effort">
+<div class="tw-shell">
+          <div class="tw-ui">
+            <div class="tw-head">
+              <div class="tw-mark" aria-hidden="true">
+                <svg viewBox="0 0 44 32" fill="none" stroke-width="3" stroke-linecap="round">
+                  <defs><linearGradient id="tw-spectrum" x2="1" y2=".24"><stop stop-color="#44d6c6"/><stop offset=".54" stop-color="#648fe6"/><stop offset="1" stop-color="#aa8cff"/></linearGradient></defs>
+                  <path stroke="url(#tw-spectrum)" d="M2 10Q10 1 22 10T42 10 M2 17Q10 8 22 17T42 17 M2 24Q10 15 22 24T42 24"/>
+                </svg><span>Tide</span>
               </div>
-              <button type="button" id="persistent" aria-label="切换持续模式" data-label-en="Toggle Persistent" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 28"><path d="M16 14C13 10 10.7 8 7.5 8 1.7 8 1.7 20 7.5 20c3.2 0 5.5-2 8.5-6s5.3-6 8.5-6c5.8 0 5.8 12 0 12-3.2 0-5.5-2-8.5-6Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+              <div class="tw-skins" role="group" aria-label="潮汐皮肤" data-label-en="Tide skins">
+                <button type="button" data-skin="0" aria-pressed="true"><i></i><span data-en="Original">原版</span></button>
+                <button type="button" data-skin="1" aria-pressed="false"><i></i><span data-en="Sunset">晚霞</span></button>
+                <button type="button" data-skin="2" aria-pressed="false"><i></i><span data-en="Strings">弦波</span></button>
+              </div>
+              <div class="tw-switches">
+                <button type="button" id="play" aria-label="暂停波纹" data-label-en="Pause waves"></button>
+                <button type="button" id="wave-theme" aria-label="切换面板明暗" data-label-en="Toggle panel theme">
+                  <svg class="tw-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5.1"/><path d="M12 1v2.2M12 20.8V23M1 12h2.2M20.8 12H23M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+                  <svg class="tw-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 14.1A9 9 0 1 1 9.9 3.2a8.3 8.3 0 0 0 10.9 10.9Z"/></svg>
+                </button>
+              </div>
             </div>
-            <div id="instrument-pop" role="group" hidden></div>
+            <div id="tc-native" hidden><span data-en="Reasoning effort">思考强度</span><div></div><button type="button" data-en="Restore Tide panel">恢复潮汐面板</button></div>
+            <div class="tw-scene">
+              <div id="instrument"><canvas id="wave" aria-hidden="true"></canvas></div>
+              <button type="button" id="fast" aria-pressed="false" aria-label="快速模式" data-label-en="Fast mode"><svg viewBox="0 0 32 32" aria-hidden="true"></svg></button>
+              <button type="button" id="tw-palette" aria-label="下一款皮肤" data-label-en="Next skin">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                  <path d="M12.3 2.3C6.9 2.3 2 6.2 2 12c0 5.4 4.4 9.6 9.5 9.6 2.2 0 3.6-1.2 2.7-3.8-.9-2.5.7-4.2 3.6-4.2 2.5 0 4.2-1.5 4.2-3.8 0-4.2-4.7-7.5-9.7-7.5Z" stroke="currentColor" stroke-width="1.65"/>
+                  <circle cx="6.8" cy="10.9" r="1.52" fill="#eca1c8"/><circle cx="10.2" cy="7.2" r="1.52" fill="#92baff"/>
+                  <circle cx="14.6" cy="7" r="1.52" fill="#83e7d0"/><circle cx="17.7" cy="10.1" r="1.52" fill="#ffd499"/>
+                </svg>
+              </button>
+              <button type="button" id="restore-tide" aria-label="重置演示" data-label-en="Reset preview">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6.1"/></svg>
+              </button>
+              <strong id="level-name" lang="en">Max</strong>
+              <button type="button" class="tw-pop" id="model-choice" aria-controls="tw-options" aria-expanded="false"><span>GPT-6.3 Astra</span></button>
+              <button type="button" class="tw-pop" id="team-control" aria-expanded="false" aria-controls="tw-options" data-en="Team">团队</button>
+              <div class="water-panel">
+                <input id="power" type="range" min="0" max="6" step="1" value="4" aria-label="思考强度" data-label-en="Reasoning effort" aria-describedby="tw-tip">
+                <button type="button" id="persistent" aria-label="切换持续模式" data-label-en="Toggle Persistent" aria-pressed="false">
+                  <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 14C13 10 10.7 8 7.5 8 1.7 8 1.7 20 7.5 20c3.2 0 5.5-2 8.5-6s5.3-6 8.5-6c5.8 0 5.8 12 0 12-3.2 0-5.5-2-8.5-6Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="tw-levels" role="group" aria-label="选择档位" data-label-en="Select a level"></div>
+            <div class="tw-aux">
+              <span id="wave-state" role="status" aria-live="polite" aria-atomic="true"></span>
+              <span id="tw-tip"></span>
+            </div>
+            <div id="tw-options" role="group" hidden></div>
           </div>
-          <div id="wave-state" role="status" aria-live="polite"></div>
         </div>
       </div>
+      <div id="tide-center" role="region" tabindex="-1" aria-label="潮汐控制中心" data-label-en="Tide Control Center"></div>
       <div class="experiment-story">
        <h3 data-en="Down to the last millimetre.">最后一小段，留给反悔。</h3>
        <div><p data-en="Hold at ∞ for one second and release for Persistent. To leave, pull left for 0.6 seconds and release at the level you want. Still deciding? Slide back to ∞ before you let go.">拖到 ∞，停一秒再松手，就进入持续模式。想退出，往左拉住 0.6 秒，在想要的档位松手。中途改了主意，拖回 ∞ 就好。</p>
@@ -481,10 +539,15 @@
       <div class="type-stage">
        <div class="type-aside">
         <div class="series-line"><strong lang="en">Maxr <em>Lab</em></strong><span data-en="Typing demo">模拟输入</span></div>
-        <h2 id="pta-title">PTA Copy</h2>
-        <p data-en="Watch the sample appear one character at a time. Change speed or drag the progress bar to resume from any point.">看一段代码逐字打出来。可以中途换速度，也可以拖动进度条，从任意位置接着打。</p>
+        <h2 id="pta-title">PTA Copy <small class="lab-product-version" data-lab-id="pta">v4.0.0</small></h2>
+        <p id="type-intro" data-en="Compare the three desktop input modes on a sample. Your clipboard and other windows stay untouched.">用一段示例代码体验三种发送方式，不读取剪贴板，也不操作其他窗口。</p>
+        <div class="lab-methods" role="group" aria-label="发送方式" data-label-en="Input mode">
+          <button type="button" data-method="type" aria-pressed="true" data-en="Type">逐字输入</button>
+          <button type="button" data-method="paste" aria-pressed="false" data-en="Paste">粘贴</button>
+          <button type="button" data-method="web" aria-pressed="false" data-en="Web editor">网页直写</button>
+        </div>
         <div class="speed-options" role="group" aria-label="输入节奏" data-label-en="Typing pace">
-         <button data-rate="0" aria-pressed="false" data-en="Steady">慢速</button><button data-rate="1" aria-pressed="true" data-en="Balanced">均衡</button><button data-rate="2" aria-pressed="false" data-en="Fast">快速</button>
+         <button data-rate="0" aria-pressed="false" data-en="Steady">稳妥</button><button data-rate="1" aria-pressed="true" data-en="Balanced">均衡</button><button data-rate="2" aria-pressed="false" data-en="Fast">快速</button>
         </div>
         <div class="type-controls"><button id="type-key" class="action" data-en="Type sample">试打示例</button><button id="type-reset" data-en="Reset">重置</button></div>
        </div>
@@ -497,7 +560,7 @@
       </div>
       <div class="experiment-story authors">
         <h3 data-en="PTA Copy credits">PTA Copy 的来历</h3>
-        <div><p><span data-en="I adapted an earlier tool by ">我是在 </span><a href="https://github.com/dzy1145" target="_blank" rel="noopener noreferrer">C.e1031</a><span data-en=", the author of DeskPanel. I added encoding detection and clipboard restoration to PTA Copy. The preview only types the sample shown here. It never reads your clipboard or sends keystrokes to another window."> 原作的基础上改进的。他也写了 DeskPanel。我给 PTA Copy 加了编码识别和剪贴板还原。这里仅演示输入节奏，不读取剪贴板，也不会向其他窗口输入内容。</span></p></div>
+        <div><p><span data-en="I adapted an earlier tool by ">我是在 </span><a href="https://github.com/dzy1145" target="_blank" rel="noopener noreferrer">C.e1031</a><span data-en=", the author of DeskPanel. I added encoding detection and clipboard restoration to PTA Copy. Try typing, pasting and direct web input on the same sample. It never reads your clipboard or sends keystrokes to another window."> 原作的基础上改进的。他也写了 DeskPanel。我给 PTA Copy 加了编码识别和剪贴板还原。现在可以逐字输入、粘贴或直接写入网页编辑器。这里的三种演示都只使用示例，不读取剪贴板，也不会向其他窗口输入内容。</span></p></div>
       </div>
     </section>
   </div>
@@ -513,18 +576,41 @@
 
   <footer class="bottom wrap">
     <a href="./index.html" class="foot-home"><svg class="ico i-left" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"></use></svg><span data-en="Home">返回首页</span></a>
-    <small>© 2026 Maxr</small><a class="to-top" href="#top"><span data-en="Back to top">回到顶部</span><svg class="ico i-up" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"></use></svg></a>
+    <small class="web-foot"><span>© 2026 Maxr</span><a class="web-trigger" data-site-log aria-haspopup="dialog" href="#site-log"><span data-en="Site">网站</span>v3.1.27.0 <span data-en="Published">已发布</span><span data-en="Changes">升级日志</span></a></small><a class="to-top" href="#top"><span data-en="Back to top">回到顶部</span><svg class="ico i-up" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"></use></svg></a>
   </footer>
   <dialog id="about" class="info-dialog" aria-labelledby="about-title">
     <div class="dialog-in">
       <button type="button" class="icon-btn dialog-x" data-close aria-label="关闭" data-label-en="Close"><svg class="ico i-cross" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cross"></use></svg></button>
-      <img width="72" height="72" src="./assets/maxr.webp" alt="" class="avatar">
+      <img width="72" height="72" src="./assets/maxr.webp" alt="" class="avatar"><svg class="signature" viewBox="0 0 175 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-6 88 34)">
+          <path d="M4 49 Q17 45 33 21 C49 -1 46 12 40 26 L27 54 C37 41 62 7 65 10 Q68 11 52 46 C62 35 87 3 90 6 C92 9 66 48 74 50 Q79 52 91 39"/>
+          <path d="M105 34 C99 26 84 47 90 48 Q94 49 107 32 C96 54 110 43 116 36 Q119 32 122 40 C125 49 132 41 141 32 Q137 37 135 45 Q153 23 153 31 C153 36 162 34 169 29"/>
+          <path stroke="var(--signal)" stroke-width="2.6" d="M109 50 Q118 40 134 27"/>
+          <path stroke-width="1.35" d="M19 62 C51 56 111 53 157 54 Q143 55 125 59"/>
+        </g>
+      </svg>
       <h2 id="about-title" class="about-title" data-en="Hi, I’m Maxr.">你好，我是 Maxr。</h2>
-      <p data-en="I’m a student who loves photography, design and badminton. Many of my Windows tools started while I was organizing photographs.">我还在读书。平时拍照，打羽毛球，也喜欢做设计。</p>
-      <p data-en="I build small tools and adapt projects I like. I use RayOrder to find moved photos and RayDisk to see what’s keeping a drive busy.">这儿放着我自己做的、也有从别人作品接着改的小工具。照片挪了地方，我用睿序找回原片。硬盘弹不出来，就用睿存查查谁还在用它。</p>
+      <p data-en="I’m a first-year university student and a bit of an idealist. I’m curious about the world and happy to spend hours on the things I love.">大一在读，一个有些理想主义的人。对世界保持着好奇，也愿意为喜欢的事情花上许多时间。</p>
+      <p data-en="My university story is just beginning. I’ve brought my camera and a head full of half-formed ideas.">大学的故事刚刚开始，我带着相机，也带着许多尚未成形的想法。</p>
+      <p data-en="This is my little corner of the internet, where I keep glimpses of the world around me, stray ideas and things I’ve made with care.">这里是我在互联网上的一小块自留地，收藏沿途的风景、偶然的灵感，以及那些认真做过的事情。</p>
       <a class="action" href="https://github.com/MaxuRay" target="_blank" rel="noopener noreferrer"><svg class="ico i-github" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"></use></svg> GitHub @MaxuRay <svg class="ico i-ne" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ne"></use></svg></a>
     </div>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
+  <dialog id="web-changelog" aria-labelledby="web-log-title">
+   <div class="web-sheet">
+    <header class="web-top">
+     <span>Maxr.work</span>
+     <button type="button" class="icon-btn" data-close aria-label="关闭" data-label-en="Close" autofocus><svg class="ico i-cross" aria-hidden="true"><use href="#i-cross"></use></svg></button>
+    </header>
+    <h2 id="web-log-title" data-en="Website changes">网站升级日志</h2>
+    <p id="web-log-summary"></p>
+    <div id="web-log-rows"></div>
+    <details id="web-log-policy">
+     <summary data-en="How to read these versions">版本号怎么看？</summary>
+     <p data-en="The four numbers indicate generation, major release, feature update and patch. The site and each app keep their own history. Times are UTC+8.">按照 OneRay 的规则，四段数字依次表示代际、主版本、功能更新和修订。网站与各款软件分别登记。时间均为北京时间。</p>
+    </details>
+   </div>
+  </dialog>
 </body>
 </html>

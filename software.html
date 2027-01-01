@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="zh-CN" data-page="software">
 <head>
+<meta name="maxr-version" content="3.1.24.0">
   <meta charset="utf-8">
 <script>if(location.protocol!=="file:"){for(const n of ["manrope","instrument-italic"]){const l=document.createElement("link");l.rel="preload";l.as="font";l.href="./assets/fonts/"+n+".woff2";l.type="font/woff2";l.crossOrigin="anonymous";document.head.append(l)}}</script>
 
-<script defer src="./assets/speed/history-d98411ce14d6c731.js"></script>
+
 
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
@@ -39,22 +40,113 @@
   
   <script defer src="./assets/speed/navigation-2d31e3b4e5423dee.js"></script>
   <script defer src="./assets/catalog.js?schema=2"></script>
-  <script defer src="./assets/editions.js?v=2529d1910c7586db"></script>
+  <script defer src="./assets/editions.js?v=ea563c5057629902"></script>
   <script defer src="./assets/speed/duet-26471c10ae923cab.js"></script>
   <script defer src="./assets/speed/light-9351822116d81275.js"></script>
-  <script defer src="./assets/speed/events-1d3a57414fe0a5ca.js"></script>
+  <script defer src="./assets/events.js?v=ec9ca37beec1dda1"></script>
   <script defer src="./assets/speed/scenes-e6f3071c985c4d25.js"></script>
-  <script defer src="./assets/speed/software-8c7caae4ec4439ba.js"></script>
+  <script defer src="./assets/software.js?v=94c2769ee0b8c7cb"></script>
   <script defer src="./assets/speed/tide-42ed7aff6a8872bf.js"></script>
   <script defer src="./assets/speed/book-touch-15c9b433b01b068d.js"></script>
   <link rel="stylesheet" href="./assets/journal-entry.css?v=9638fd3d9be2d23e">
   <script defer src="./assets/speed/journal-link-6876207d4cec3227.js"></script>
   <link rel="stylesheet" href="./assets/paper.css?v=4b5f3f31612a36e5">
   <script defer src="./assets/speed/paper-6fd064828d06eb3c.js"></script>
-<link rel="stylesheet" href="./assets/ledger.css?v=cfb94ce6f8e89fde"><script defer src="./assets/speed/ledger-6b99b0929ac57872.js"></script><link rel="stylesheet" href="./assets/entry.css?v=484f85e3a0cb243c">
-  <script defer src="./assets/speed/entry-7919e362ef9c8662.js"></script>
+<link rel="stylesheet" href="./assets/ledger.css?v=cfb94ce6f8e89fde"><script defer src="./assets/ledger.js?v=dbf480560b74acd6"></script><link rel="stylesheet" href="./assets/entry.css?v=484f85e3a0cb243c">
+  <script defer src="./assets/entry.js?v=5aa302475d524f8b"></script>
 <!-- Retain assets/touch.js for pre-V20 bookmarks and cached pages. -->
-</head>
+<style>
+.or-launch{margin-block:clamp(40px,5.6vw,90px);color:var(--ink);text-align:left}
+.or-launch h2{font-size:clamp(22px,2.7vw,48px);font-weight:680;letter-spacing:-.045em;line-height:1.25;margin:0 0 10px}
+.or-launch p{margin:0;color:var(--secondary);font-size:15px;line-height:1.65}
+.or-launch .or-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--grid);margin:28px 0 18px}
+.or-launch article{border-top:3px solid var(--tone);padding:16px 0 0;display:flex;flex-direction:column;min-width:0;align-items:stretch}
+.or-launch h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:clamp(20px,1.65vw,30px);font-weight:680;margin:0;letter-spacing:-.04em;line-height:1.35}
+.or-launch .or-ver{font:650 14px/1.4 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0;background:color-mix(in srgb,var(--tone) 15%,var(--paper));border-radius:6px;padding:3px 8px}
+.or-launch .or-desc{margin:12px 0 20px;flex:1}
+.or-launch .or-links{display:flex;gap:13px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:680}
+.or-launch a{color:var(--ink);text-decoration:none;padding:9px 0}
+.or-launch a:first-child{padding:10px 14px;border-radius:9px;background:color-mix(in srgb,var(--tone) 19%,var(--paper))}
+.or-launch a:hover{text-decoration:underline;text-underline-offset:4px}
+.or-launch details{margin-top:10px;color:var(--secondary);font-size:13px;font-variant-numeric:tabular-nums}
+.or-launch summary{cursor:pointer;padding-block:8px}
+.or-launch details div{padding-block:6px;border-top:1px solid var(--line)}
+.or-launch footer{border-top:1px solid var(--line);padding:15px 0;color:var(--secondary);font:500 13px/1.7 var(--sans)}
+@media(max-width:1090px){.or-launch .or-grid{grid-template-columns:1fr 1fr;row-gap:24px}}
+@media(max-width:610px){.or-launch .or-grid{grid-template-columns:1fr}.or-launch .or-desc{margin:8px 0 12px}}
+</style><style>/* Standalone editions share one hue with their parent application. */
+#release-view,.rm-product{--rm-line:var(--line);color:var(--ink);text-align:left;font:550 14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+#release-view{margin:0 0 30px;min-width:0}
+#release-filters,.rm-filter,.rm-version,.rm-title,.rm-who,.rm-rc b{display:flex;align-items:center}
+#release-filters{gap:8px 26px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
+.rm-filter{gap:8px;min-height:36px;border-bottom:2px solid transparent;color:var(--secondary);font-size:14px}
+.rm-filter[aria-pressed=true],.rm-filter:hover:not(:disabled){border-color:currentColor;color:var(--ink)}
+.rm-filter:disabled{opacity:.58;cursor:default}.rm-filter b{font-size:13px}
+.rm-mark{display:inline-block;flex-shrink:0;width:9px;height:9px;border-radius:50%;background:currentColor;color:var(--software,currentColor)}
+.rm-shape-stable,.rm-shape-legacy{border-radius:1px;transform:rotate(45deg)}
+.rm-shape-site{border-radius:1px}.rm-shape-rc,.rm-shape-legacy{background:transparent;border:2px solid currentColor}
+#iterations .edition-paper{background:transparent;padding-inline:0;margin-inline:0;border-radius:0}
+#iterations #iteration-count{margin-left:0}
+#iterations .section-title{font-family:'Noto Serif SC','Songti SC',serif;letter-spacing:.03em}
+#iterations .edition-top{grid-template-columns:21% minmax(0,1fr);gap:3%}
+@media(max-width:760px){#iterations .edition-top{grid-template-columns:1fr;gap:14px}}
+.rm-product .rm-main{grid-template-columns:1fr auto 14px;gap:10px}
+.rm-product .rm-desc{grid-row:2;grid-column:1/-1}
+.rm-product .rm-rc{grid-template-columns:1fr auto}
+.rm-product .rm-rc>span{grid-column:1/-1;grid-row:2}
+.rm-logo{width:36px;height:36px;object-fit:contain}
+#iterations .series-choice{grid-template-columns:36px auto 1fr;gap:2px 8px}
+#iterations .series-choice img{grid-row:1/3}#iterations .series-choice b{grid-column:2/4;font-size:19px}
+#iterations .series-choice span{overflow-wrap:anywhere}
+#iterations .series-choice i{grid-column:2}
+.rm-title{margin:24px 0 0;justify-content:space-between;border-bottom:1px solid var(--ink);padding:0 0 14px}
+.rm-title h3{font:750 28px/1.3 'Noto Serif SC','Songti SC',serif;letter-spacing:.03em}
+.rm-title span,.rm-main time,.rm-version,.rm-rc small,.rm-cap,.rm-empty{font-size:13px;color:var(--secondary)}
+.rm-row{border-bottom:1px solid var(--rm-line)}
+.rm-main,.rm-rc{display:grid;grid-template-columns:20% minmax(0,1fr) auto 20px;align-items:center;gap:16px;padding:19px 4px;cursor:pointer;list-style:none}
+.rm-main::-webkit-details-marker{display:none}
+.rm-who,.rm-version,.rm-rc b{gap:10px}.rm-who b{font-size:15px}
+.rm-version{flex-wrap:wrap}.rm-version strong{font-weight:750;font-size:18px;color:var(--ink)}
+.rm-text{display:block;color:var(--secondary);margin-top:5px;overflow-wrap:anywhere;white-space:normal}
+.rm-chevron{width:9px;height:9px;transform:rotate(45deg);border-right:1.5px solid;border-bottom:1.5px solid;justify-self:center}
+.rm-row[open] .rm-chevron{transform:rotate(225deg)}
+.rm-body{margin:0 0 18px calc(20% + 16px);padding:12px 20px;background:var(--fog);border-radius:10px;overflow-wrap:anywhere}
+.rm-rc{grid-template-columns:145px 1fr auto auto;border-top:1px solid var(--line);gap:12px;padding:11px 0;font-size:13px;cursor:auto}
+.rm-rc button,.rm-link,.rm-more{font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rm-link{margin-left:18px}.rm-cap{margin:0 0 9px}.rm-more{display:block;margin:20px auto}.rm-empty{padding:22px 0}
+.rm-product{margin:14px auto;padding:10px 0}.rm-product>summary{cursor:pointer;font-weight:650}
+.rm-product .rm-body{margin-left:0}
+@media(max-width:920px){
+.rm-body{margin-left:0}#iterations .series-choice{grid-template-columns:26px auto 1fr;gap:3px 5px}
+.rm-logo{width:26px;height:26px}.rm-rc{grid-template-columns:1fr auto}.rm-rc>span{grid-column:1/-1;grid-row:2}.rm-rc button{text-align:left}
+}
+@media(max-width:680px){
+.rm-main,.rm-product .rm-main{grid-template-columns:minmax(0,1fr) auto 14px;gap:11px;padding:14px 1px}
+.rm-desc{grid-row:2;grid-column:1/-1}.rm-body{padding:12px}.rm-title h3{font-size:22px}
+.rm-filter{font-size:12px;gap:6px}.rm-filter b,.rm-cap,.rm-title span{font-size:11px}
+#release-filters{gap:0 15px}.rm-text{font-size:13px}#iterations .series-choice b{font-size:14px}
+}
+
+.site-family-line,.site-family-line>div,.site-family-line button{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.site-family-line{justify-content:space-between;border-top:1px solid var(--line);font-size:14px;padding:20px 0}
+.site-family-line button{padding:7px 12px;border-radius:9px;background:var(--fog)}
+.or-launch footer{display:block;margin:0;min-height:0;max-width:none}
+.or-launch .or-edition{font-size:12px;letter-spacing:.12em;display:flex;align-items:center;gap:12px;font-weight:720;margin-bottom:13px;color:var(--secondary)}
+.or-launch .or-edition:before{content:"";width:8px;height:8px;border-radius:50%;background:#2c9d80;box-shadow:13px 0 #3287cb,26px 0 #8395b0,39px 0 #965ad5;margin-right:39px}
+.or-launch .or-edition:after{content:"";flex:1;background:var(--line);height:1px}
+.or-launch .or-links a{transition:background .2s ease,color .2s ease}
+.or-launch .or-links a:first-child:hover{background:color-mix(in srgb,var(--tone) 34%,var(--paper))}
+.or-launch:target{scroll-margin-top:100px}
+</style><style>
+ .or-actions{display:flex;align-items:center;gap:clamp(8px,1vw,18px);justify-content:flex-end;flex-wrap:wrap}
+ .or-jump{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:30px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:680;white-space:nowrap;line-height:1.5}
+ .or-jump:hover{background:var(--secondary)}
+ .or-launch h2{text-wrap:balance;letter-spacing:-.035em}
+ .or-launch .or-desc{text-wrap:pretty}
+ @media(max-width:1160px){.or-actions{flex-direction:column-reverse;align-items:flex-end;gap:5px}.or-actions .trial-more{font-size:12px}.or-jump{font-size:13px;padding:8px 11px}}
+ @media(max-width:700px){#try-one .trial-head{align-items:center}.or-actions .trial-more{display:none}}
+ @media(max-width:380px){.or-jump{gap:3px;padding:8px;font-size:12px}}
+ </style></head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M21.5 12h-19M11 3.5 2.5 12l8.5 8.5"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M2.5 12h19M13 3.5l8.5 8.5-8.5 8.5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21.5v-19M3.5 11 12 2.5l8.5 8.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2.5v19M3.5 13l8.5 8.5 8.5-8.5"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m16 4-8 8 8 8"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16l5 5M7.2 10.5h6.6M10.5 7.2v6.6"/></symbol><symbol id="i-reduce" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16l5 5M7.2 10.5h6.6"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol><symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4M8.6 10.3l-2.4 2.4a4 4 0 1 0 5.6 5.6l2.45-2.45m-4.5-7.7 2.45-2.45a4 4 0 1 1 5.6 5.6l-2.4 2.4"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path fill="currentColor" stroke="none" d="M12 2.8a9.2 9.2 0 0 1 0 18.4Z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" stroke-width="1.6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.7 3.7v16.6L20 12Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></symbol><symbol id="i-fast" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.77-.25.77-.55v-2.17c-3.15.68-3.81-1.33-3.81-1.33-.51-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1 1.74 2.65 1.24 3.3.95.1-.73.39-1.23.71-1.52-2.51-.28-5.15-1.25-5.15-5.58 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.12-3 0 0 .95-.31 3.1 1.16a10.77 10.77 0 0 1 5.66 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.56.24 2.71.12 3a4.35 4.35 0 0 1 1.16 3.04c0 4.34-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.15c0 .3.21.66.78.55A11.3 11.3 0 0 0 12 .9Z"/></symbol></defs></svg>
   <a class="skip" href="#main"><span data-en="Skip to content">跳到正文</span></a>
@@ -89,7 +181,7 @@
   <article class="trial-side" id="try-one" aria-labelledby="try-one-heading">
    <div class="trial-head">
     <h2 id="try-one-heading"><a href="#family">OneRay<svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a></h2>
-    <a class="trial-more" href="#work" data-en="5 Windows tools">五款 Windows 工具</a>
+    <div class="or-actions"><a class="trial-more" href="#work" data-en="5 Windows tools">五款 Windows 工具</a><a class="or-jump" href="#launch-2027"><span data-en="Launch downloads">首发纪念版下载</span> ↓</a></div>
    </div>
    <div class="trial-frame" id="trial-left" data-id="raydisk">
     <div class="question"><h3 id="try-case"></h3><a id="try-full" href="#raydisk" data-detail><span data-en="Details">看详情</span><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a></div>
@@ -115,12 +207,26 @@
   <a href="#covers" class="open-covers" data-en="Paper covers">纸艺封面</a>
   <a href="#highlights" data-software-journal><span data-en="Read the journal">开发手记</span><svg class="ico" aria-hidden="true"><use href="#i-ne"></use></svg></a>
  </div>
- <section id="try-history" aria-labelledby="trial-history-title">
+ <section class="or-launch" id="launch-2027">
+<div class="or-edition">01 JAN 2027 &nbsp; / &nbsp; FIRST RELEASE</div><h2><span data-en="OneRay Series · New Year’s Day 2027 · Commemorative Launch Edition">2027 元旦 · OneRay Series 首发纪念版</span></h2>
+<p><span data-en="Windows x64 · Four standalone apps. No RayCore installation required.">Windows x64 · 四款独立版，无需安装睿核。</span></p>
+<div class="or-grid"><article style="--tone:#2c9d80"><h3><span data-en="RayGuard-Assoc">睿管</span> <span class="or-ver">v2.5.4</span></h3>
+<p class="or-desc"><span data-en="Review changed file associations and jump to Windows settings.">查看默认应用变动，快速定位系统设置。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayGuard-Assoc/releases/download/v2.5.4/RayGuard-Assoc-2.5.4-win-x64.zip" aria-label="睿管 · RayGuard-Assoc Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayGuard-Assoc"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayGuard-Assoc/releases/tag/v2.5.4"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 10</summary><div>2.5.4-rc.9</div><div>2.5.4-rc.8</div><div>2.5.4-rc.7</div><div>2.5.4-rc.6</div><div>2.5.4-rc.5</div><div>2.5.4-rc.4</div><div>2.5.4-rc.3</div><div>2.5.4-rc.2</div><div>2.5.4-rc.1</div><div>1.0.0-rc.1</div></details></article><article style="--tone:#3287cb"><h3><span data-en="RayDisk">睿存</span> <span class="or-ver">v2.6.4</span></h3>
+<p class="or-desc"><span data-en="Check drive health and see what may be blocking safe eject.">检查磁盘健康，排查安全弹出时的占用。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayDisk/releases/download/v2.6.4/RayDisk-2.6.4-win-x64.zip" aria-label="睿存 · RayDisk Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayDisk"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayDisk/releases/tag/v2.6.4"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 7</summary><div>2.6.4-rc.7</div><div>2.6.4-rc.6</div><div>2.6.4-rc.5</div><div>2.6.4-rc.4</div><div>2.6.4-rc.3</div><div>2.6.4-rc.2</div><div>2.6.4-rc.1</div></details></article><article style="--tone:#8395b0"><h3><span data-en="RayPort">睿港</span> <span class="or-ver">v2.3.23</span></h3>
+<p class="or-desc"><span data-en="Launch apps, watch system resources and connect your services from a glass sidebar.">用玻璃侧栏启动应用、查看资源和接入自己的服务。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayPort/releases/download/v2.3.23/RayPort-2.3.23-win-x64.zip" aria-label="睿港 · RayPort Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayPort"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayPort/releases/tag/v2.3.23"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 11</summary><div>2.3.23-rc.11</div><div>2.3.23-rc.10</div><div>2.3.23-rc.9</div><div>2.3.23-rc.8</div><div>2.3.23-rc.7</div><div>2.3.23-rc.6</div><div>2.3.23-rc.5</div><div>2.3.23-rc.4</div><div>2.3.23-rc.3</div><div>2.3.23-rc.2</div><div>2.3.23-rc.1</div></details></article><article style="--tone:#965ad5"><h3><span data-en="RayOrder-Tracker">睿序</span> <span class="or-ver">v2.8.5</span></h3>
+<p class="or-desc"><span data-en="Track moved photos, check old paths and back up selected folders.">追踪移动过的照片，核对旧路径并备份选定目录。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayOrder-Tracker/releases/download/v2.8.5/RayOrder-Tracker-2.8.5-win-x64.zip" aria-label="睿序 · RayOrder-Tracker Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayOrder-Tracker"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayOrder-Tracker/releases/tag/v2.8.5"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 6</summary><div>2.8.5-rc.6</div><div>2.8.5-rc.5</div><div>2.8.5-rc.4</div><div>2.8.5-rc.3</div><div>2.8.5-rc.2</div><div>2.8.5-rc.1</div></details></article></div>
+<footer><span data-en="© 2026–2027 Maxr · Official binaries are free for personal and workplace use. Source available, rights reserved. Brand and icon rights reserved separately. See USAGE.md in each repository.">© 2026–2027 Maxr · 官方运行包可免费用于个人及工作场景。源码可见，保留权利。品牌和图标单独保留权利。具体条款见各仓库 USAGE.md。</span></footer>
+</section>
+<section id="try-history" aria-labelledby="trial-history-title">
   <div>
    <h2 id="trial-history-title" data-en="OneRay over time">OneRay 的迭代记录</h2>
    <p id="try-stats"></p>
   </div>
-  <div class="trial-plot"><a href="#iterations" id="try-chart" data-inspect="tool">
+  <div class="trial-plot"><a href="#iterations" id="try-chart" data-inspect="all">
    <canvas id="try-dots" aria-hidden="true"></canvas>
    <div id="try-read" role="status"></div>
   </a>
@@ -215,13 +321,27 @@
         </div>
       </div>
       <div class="installation" role="group" aria-label="选择软件后，点中间的图标查看详情" data-label-en="Select an app. Click the central icon for details." id="visual"></div>
-      <a href="#iterations" class="iteration-jump"><strong>822</strong><span data-en="version entries">条版本记录</span><i aria-hidden="true"></i></a><div class="show-controls">
+      <a href="#iterations" class="iteration-jump"><strong>886</strong><span data-en="version entries">条版本记录</span><i aria-hidden="true"></i></a><div class="show-controls">
         <button class="icon-btn" id="previous" aria-label="上一款软件" data-label-en="Previous app"><svg class="ico i-left" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"></use></svg></button>
         <div class="family-picker" role="group" aria-label="切换精选软件" data-label-en="Featured tool"></div><span id="product-number"></span>
         <button class="icon-btn" id="following" aria-label="下一款软件" data-label-en="Next app"><svg class="ico i-right" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"></use></svg></button>
       </div>
     </section>
-    <section id="work" class="inner section-space" aria-labelledby="work-title">
+    <section class="or-launch wrap">
+<div class="or-edition">01 JAN 2027 &nbsp; / &nbsp; FIRST RELEASE</div><h2><span data-en="OneRay Series · New Year’s Day 2027 · Commemorative Launch Edition">2027 元旦 · OneRay Series 首发纪念版</span></h2>
+<p><span data-en="Windows x64 · Four standalone apps. No RayCore installation required.">Windows x64 · 四款独立版，无需安装睿核。</span></p>
+<div class="or-grid"><article style="--tone:#2c9d80"><h3><span data-en="RayGuard-Assoc">睿管</span> <span class="or-ver">v2.5.4</span></h3>
+<p class="or-desc"><span data-en="Review changed file associations and jump to Windows settings.">查看默认应用变动，快速定位系统设置。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayGuard-Assoc/releases/download/v2.5.4/RayGuard-Assoc-2.5.4-win-x64.zip" aria-label="睿管 · RayGuard-Assoc Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayGuard-Assoc"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayGuard-Assoc/releases/tag/v2.5.4"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 10</summary><div>2.5.4-rc.9</div><div>2.5.4-rc.8</div><div>2.5.4-rc.7</div><div>2.5.4-rc.6</div><div>2.5.4-rc.5</div><div>2.5.4-rc.4</div><div>2.5.4-rc.3</div><div>2.5.4-rc.2</div><div>2.5.4-rc.1</div><div>1.0.0-rc.1</div></details></article><article style="--tone:#3287cb"><h3><span data-en="RayDisk">睿存</span> <span class="or-ver">v2.6.4</span></h3>
+<p class="or-desc"><span data-en="Check drive health and see what may be blocking safe eject.">检查磁盘健康，排查安全弹出时的占用。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayDisk/releases/download/v2.6.4/RayDisk-2.6.4-win-x64.zip" aria-label="睿存 · RayDisk Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayDisk"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayDisk/releases/tag/v2.6.4"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 7</summary><div>2.6.4-rc.7</div><div>2.6.4-rc.6</div><div>2.6.4-rc.5</div><div>2.6.4-rc.4</div><div>2.6.4-rc.3</div><div>2.6.4-rc.2</div><div>2.6.4-rc.1</div></details></article><article style="--tone:#8395b0"><h3><span data-en="RayPort">睿港</span> <span class="or-ver">v2.3.23</span></h3>
+<p class="or-desc"><span data-en="Launch apps, watch system resources and connect your services from a glass sidebar.">用玻璃侧栏启动应用、查看资源和接入自己的服务。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayPort/releases/download/v2.3.23/RayPort-2.3.23-win-x64.zip" aria-label="睿港 · RayPort Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayPort"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayPort/releases/tag/v2.3.23"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 11</summary><div>2.3.23-rc.11</div><div>2.3.23-rc.10</div><div>2.3.23-rc.9</div><div>2.3.23-rc.8</div><div>2.3.23-rc.7</div><div>2.3.23-rc.6</div><div>2.3.23-rc.5</div><div>2.3.23-rc.4</div><div>2.3.23-rc.3</div><div>2.3.23-rc.2</div><div>2.3.23-rc.1</div></details></article><article style="--tone:#965ad5"><h3><span data-en="RayOrder-Tracker">睿序</span> <span class="or-ver">v2.8.5</span></h3>
+<p class="or-desc"><span data-en="Track moved photos, check old paths and back up selected folders.">追踪移动过的照片，核对旧路径并备份选定目录。</span></p>
+<div class="or-links"><a href="https://github.com/MaxuRay/RayOrder-Tracker/releases/download/v2.8.5/RayOrder-Tracker-2.8.5-win-x64.zip" aria-label="睿序 · RayOrder-Tracker Windows x64"><span data-en="Download">下载</span> ↓</a><a href="https://github.com/MaxuRay/RayOrder-Tracker"><span data-en="Source">源码</span> ↗</a><a href="https://github.com/MaxuRay/RayOrder-Tracker/releases/tag/v2.8.5"><span data-en="Notes">发布说明</span></a></div><details><summary><span data-en="RC history">候选版本记录</span> · 6</summary><div>2.8.5-rc.6</div><div>2.8.5-rc.5</div><div>2.8.5-rc.4</div><div>2.8.5-rc.3</div><div>2.8.5-rc.2</div><div>2.8.5-rc.1</div></details></article></div>
+<footer><span data-en="© 2026–2027 Maxr · Official binaries are free for personal and workplace use. Source available, rights reserved. Brand and icon rights reserved separately. See USAGE.md in each repository.">© 2026–2027 Maxr · 官方运行包可免费用于个人及工作场景。源码可见，保留权利。品牌和图标单独保留权利。具体条款见各仓库 USAGE.md。</span></footer>
+</section>
+<section id="work" class="inner section-space" aria-labelledby="work-title">
       <div class="section-top">
         <h2 class="section-title" id="work-title"><span data-en="Five Windows tools">五款 Windows 工具</span></h2>
         <div class="tabs" id="groups" role="group" aria-label="按用途筛选" data-label-en="Filter apps">
@@ -238,7 +358,7 @@
       </div>
       <div class="edition-paper">
         <div class="edition-top">
-          <div class="iteration-count"><p id="count-subject" data-en="All of OneRay">OneRay 全家族</p><strong id="iteration-count">822</strong><span data-en="entries">条版本登记</span><p class="range-sub" id="range-sub"></p></div>
+          <div class="iteration-count"><p id="count-subject" data-en="All of OneRay">OneRay 全家族</p><strong id="iteration-count">886</strong><span data-en="entries">条版本登记</span><p class="range-sub" id="range-sub"></p></div>
           <div class="dot-space">
             <canvas id="word-dots" aria-hidden="true"></canvas>
             <div class="day-plot" id="day-plot" hidden></div>
@@ -247,7 +367,12 @@
         </div>
         <div class="series-picks" role="group" aria-label="按软件查看版本" data-label-en="Filter by application"></div>
       </div>
-      <p class="source-note" id="count-note"></p><div class="ray-rail"><button type="button" class="ray-link" data-ray="versions::" id="ray-releases" data-en="Browse selected entries ↗">翻阅所选版本 ↗</button><button type="button" class="ray-link" data-ray="days" data-en="Compare by day">按日对照事件</button><button type="button" class="ray-link" data-ray="stories" data-en="Research notes">考证手记</button></div>
+      <div id="release-view"><div id="release-filters"></div><div id="release-notes"></div></div><div class="site-family-line" id="site-family-line">
+        <span data-en="The site continues the desktop portal’s work">网站承接桌面门户的作品展示与开发手记</span>
+        <div><button type="button" data-ray="versions:F:"><span data-en="OneRay">OneRay 睿</span> <b>64</b></button>
+        <span aria-hidden="true">→</span>
+        <button type="button" data-ray="versions:W:">Maxr.work <b>12</b></button></div>
+      </div><p class="source-note" id="count-note"></p><div class="ray-rail"><button type="button" class="ray-link" data-ray="versions::" id="ray-releases" data-en="Browse selected entries ↗">翻阅所选版本 ↗</button><button type="button" class="ray-link" data-ray="days" data-en="Compare by day">按日对照事件</button><button type="button" class="ray-link" data-ray="stories" data-en="Research notes">考证手记</button></div>
     </section>
     <section id="timeline" class="inner section-space" aria-labelledby="history-title">
       <div class="section-top"><h2 class="section-title" id="history-title" data-en="The OneRay family tree">家族时间树</h2>
